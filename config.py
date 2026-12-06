@@ -211,6 +211,9 @@ ARID_VV_GAIN_DB = 3.8         # aumento persistente fuerte de VV (campamentos, p
 ARID_S2_NDWI_GAIN = 0.14      # nuevas pozas de cianuración / relaveras inundadas
 ARID_S2_BSI_GAIN = 0.10       # remoción masiva fresca de tierra/desmonte en terreno árido
 ARID_NDSI_SNOW_MAX = 0.30     # enmascara nieve y glaciares (Ananea / Cordillera Apolobamba)
+ARID_LOMAS_NDVI_GAIN = 0.06   # enmascara reverdecimiento estacional / lomas costeras (Chala / Atico / Suyo)
+ARID_LOMAS_NDVI_MIN = 0.14
+ARID_LOMAS_BSI_DROP = -0.05
 ARID_MIN_AREA_HA = 0.40
 
 # Filtros anti-falsos-positivos de producción (JRC-GSW + ESA WorldCover + Copernicus DEM 30 m + CNN AMW + puertos)

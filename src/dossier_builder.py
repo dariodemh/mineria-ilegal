@@ -70,7 +70,7 @@ def _render_patch_from_open(
         drg_norm = np.clip(drg * 120.0, 0, 255).astype(np.uint8)
         p2 = cv2.applyColorMap(drg_norm, cv2.COLORMAP_VIRIDIS)
         l2 = "Relavera" if is_arid else "CFAR VV"
-    elif is_arid and s2_base_src is not None and s2_base_tr is not None:
+    elif s2_base_src is not None and s2_base_tr is not None:
         uxb, uyb = s2_base_tr.transform(lon, lat)
         pyb, pxb = s2_base_src.index(uxb, uyb)
         winb = rasterio.windows.Window(pxb - half_px, pyb - half_px, half_px * 2, half_px * 2)
@@ -234,7 +234,7 @@ def build_github_pages_bundle(
             sar_tr = Transformer.from_crs("EPSG:4326", sar_src.crs, always_xy=True)
             s2_src = rasterio.open(s2_tif) if s2_tif.exists() else None
             s2_tr = Transformer.from_crs("EPSG:4326", s2_src.crs, always_xy=True) if s2_src else None
-            s2b_src = rasterio.open(s2_base_tif) if (is_arid and s2_base_tif.exists()) else None
+            s2b_src = rasterio.open(s2_base_tif) if s2_base_tif.exists() else None
             s2b_tr = Transformer.from_crs("EPSG:4326", s2b_src.crs, always_xy=True) if s2b_src else None
 
             try:

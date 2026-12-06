@@ -4,74 +4,39 @@
   "methodology": "Inspección visual directa nacional de las 36 fichas forenses 4-panel (Amazonía + Motor Paralelo Andino/Árido) seleccionadas y auditadas por Opus 5.5.",
   "reviews": [
     {
-      "alert_id": "ard_ananea_rel_0141",
+      "alert_id": "ard_ananea_rel_0063",
       "label": "RELAVERA_MINERA_CONFIRMADA",
       "visual_notes": "S2 RGB muestra gran embalse/poza minera excavada de agua verdosa rodeada de diques y vías de acarreo en la pampa de Ananea.",
       "lat": -14.66374,
       "lon": -69.461362
     },
     {
-      "alert_id": "ard_ananea_rel_0152",
+      "alert_id": "ard_ananea_rel_0074",
       "label": "RELAVERA_MINERA_CONFIRMADA",
       "visual_notes": "Complejo multicelda de pozas de sedimentación y taludes grises excavados en Ananea con fuerte ΔVV+ (+5.26 dB).",
       "lat": -14.685588,
       "lon": -69.433581
     },
     {
-      "alert_id": "ard_ananea_rel_0126",
+      "alert_id": "ard_ananea_rel_0048",
       "label": "RELAVERA_MINERA_CONFIRMADA",
       "visual_notes": "Pozas rectangulares excavadas con bermas junto a La Rinconada visibles en S2 RGB + salto ΔVV+ (+5.55 dB).",
       "lat": -14.651604,
       "lon": -69.451399
     },
     {
-      "alert_id": "ard_ananea_rel_0148",
+      "alert_id": "ard_ananea_rel_0070",
       "label": "RELAVERA_MINERA_CONFIRMADA",
       "visual_notes": "Poza circular verdosa rodeada de relaves claros excavados en el corredor de Ananea.",
       "lat": -14.67287,
       "lon": -69.54219
     },
     {
-      "alert_id": "ard_nasca_inf_0286",
-      "label": "AGRICULTURA_DESERTICA_O_LOTIZACION",
-      "visual_notes": "S2 RGB muestra claramente cuadrícula geométrica de parcelas agrícolas/lotizaciones en el desierto dentro de ámbito SIGDA, no minería.",
-      "lat": -14.94461,
-      "lon": -74.928283
-    },
-    {
-      "alert_id": "ard_nasca_inf_0312",
-      "label": "AGRICULTURA_DESERTICA_O_LOTIZACION",
-      "visual_notes": "Lotes rectangulares regulares con trazado vial en el desierto en S2 RGB; habilitación agrícola o lotización.",
-      "lat": -14.954393,
-      "lon": -74.929333
-    },
-    {
-      "alert_id": "ard_nasca_inf_0317",
-      "label": "PLATAFORMA_O_LOTIZACION_EN_SIGDA",
-      "visual_notes": "Recinto rectangular nivelado de 7.9 ha con divisiones internas dentro de Catastro Minero INGEMMET y polígono SIGDA; amerita verificación.",
-      "lat": -14.959488,
-      "lon": -74.975055
-    },
-    {
-      "alert_id": "ard_secoch_inf_0005",
-      "label": "PLANTA_O_CAMPAMENTO_MINERO_CONFIRMADO",
-      "visual_notes": "S2 RGB muestra fila inequívoca de plantas de beneficio/pozas y campamentos rectangulares en el fondo de quebrada de Secocha con ΔVV+ (+6.08 dB) y NDTI naranja.",
-      "lat": -15.926,
-      "lon": -73.087008
-    },
-    {
       "alert_id": "ard_secoch_inf_0003",
       "label": "PLANTA_O_CAMPAMENTO_MINERO_CONFIRMADO",
-      "visual_notes": "Plataformas rectangulares de procesamiento/quimbaletes alineadas en quebrada árida de Secocha (+6.16 dB) contiguas a 0004.",
-      "lat": -15.925125,
-      "lon": -73.081403
-    },
-    {
-      "alert_id": "ard_secoch_inf_0006",
-      "label": "PLATAFORMA_AISLADA_SIN_CONCESION",
-      "visual_notes": "Pequeño recinto rectangular brillante en quebrada desértica (0.41 ha) fuera de concesiones INGEMMET.",
-      "lat": -16.070912,
-      "lon": -73.020338
+      "visual_notes": "S2 RGB muestra fila inequívoca de plantas de beneficio/pozas y campamentos rectangulares en el fondo de quebrada de Secocha con ΔVV+ (+6.08 dB) y NDTI naranja.",
+      "lat": -15.926153,
+      "lon": -73.087325
     },
     {
       "alert_id": "condorcanq_drg_0113",

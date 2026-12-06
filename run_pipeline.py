@@ -61,16 +61,21 @@ def run_zone(zone_id: str, step: str = "all", force: bool = False) -> None:
             mark_step_done(zone_id, "download_sar", {"orbit": manifest["relative_orbit"]})
 
         min_s2_bands = 7 if zone.biome == "arid_andean" else 6
-        if force or not is_step_done(zone_id, "download_s2") or not s2_optical_tif.exists():
-            print(f"[{zone_id}] 1b/4 Descargando Sentinel-2 L2A multi-tesela (GPU CUDA + SCL + NDWI/NDSI)...")
+        if force or not is_step_done(zone_id, "download_s2") or not s2_optical_tif.exists() or not s2_baseline_tif.exists():
+            print(f"[{zone_id}] 1b/4 Descargando Sentinel-2 L2A multi-tesela 2026 (GPU CUDA + SCL + NDWI/NDSI)...")
             s2_path = download_and_compute_s2_optical(
                 zone, force=force, date_range=S2_CURRENT_DATES, suffix="s2_optical", min_bands=min_s2_bands
             )
-            if zone.biome == "arid_andean":
-                print(f"[{zone_id}] 1b+/4 Descargando Sentinel-2 2024 baseline para motor Andino/Árido...")
-                download_and_compute_s2_optical(
-                    zone, force=force, date_range=S2_BASELINE_DATES, suffix="s2_baseline", min_bands=7
-                )
+            print(f"[{zone_id}] 1b+/4 Descargando Sentinel-2 2024 baseline (antes/después óptico)...")
+            download_and_compute_s2_optical(
+                zone,
+                per_tile=4 if zone.biome == "arid_andean" else 2,
+                max_total=16 if zone.biome == "arid_andean" else 8,
+                force=force,
+                date_range=S2_BASELINE_DATES,
+                suffix="s2_baseline",
+                min_bands=min_s2_bands,
+            )
             mark_step_done(zone_id, "download_s2", {"s2_path": str(s2_path) if s2_path else None})
 
         if (

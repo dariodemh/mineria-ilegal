@@ -16,17 +16,20 @@ Cubre **dos biomas con motores físicos independientes** a lo largo de **20 corr
    - **Máscaras anti-falsos-positivos:** excluye cauces/barras fluviales históricas (**JRC Global Surface Water 1984–2021**), cultivos/pastizales/zonas urbanas preexistentes (**ESA WorldCover 10 m 2021**) y laderas escarpadas (`>= 24°`) derivadas de **Copernicus DEM 30 m (`cop-dem-glo-30`)** para eliminar layover SAR y deslizamientos en selva alta.
    - **Dragas fluviales:** detector **2D CA-CFAR** en pasadas individuales `VV` restringido a agua estable erosionada (captura blancos metálicos en movimiento que las medianas temporales borran) + filtro de proximidad a puertos/poblados (`src/geo_context.py`).
 3. **Motor Paralelo Andino / Árido (`src/arid_detector.py`):**
-   - **Infraestructura, plantas y desmontes:** aumento persistente positivo **`ΔVV >= +3.8 dB`** (doble rebote de techos metálicos, campamentos, maquinaria y taludes frescos en roca/desierto), excluyendo paredes de cañón escarpadas (`>= 30°`, Copernicus DEM 30 m).
+   - **Infraestructura, plantas y desmontes:** aumento persistente positivo **`ΔVV >= +3.8 dB`** corroborado ópticamente (`|ΔRGB| >= 0.025` o `|ΔBSI| >= 0.030`, o salto metálico fuerte `>= 6.0 dB` para suprimir rocío/garúa costera en arena virgen), excluyendo paredes de cañón escarpadas (`>= 30°`, Copernicus DEM 30 m), cultivos (`ESA WorldCover=40`) y floración estacional de **lomas costeras** (`ΔNDVI >= +0.06` / `ΔBSI <= -0.05`).
    - **Relaveras y pozas de cianuración nuevas:** aumento óptico Sentinel-2 **`ΔNDWI >= +0.14`** y remoción de tierra **`ΔBSI >= +0.10`**, enmascarando nieve/glaciares (`NDSI >= 0.30`), lagunas históricas (`JRC-GSW`) y áreas urbanas (`ESA WorldCover`).
-4. **Confirmación óptica Sentinel-2 multi-tesela y CNN local en GPU (`src/s2_confirm.py`, `src/mining_cnn.py`):**
-   - Selecciona escenas balanceadas por tesela MGRS con máscara oficial **SCL**, calcula la mediana en CUDA (`torch.nanmedian`) y genera 7 bandas (`R, G, B, BSI, NDTI, NDWI, NDSI`).
-   - **Clasificador CNN Earthrise / Amazon Mining Watch (`44px_v2.6_rgb_ir`, licencia MIT):** portado a PyTorch puro (`src/mining_cnn.py`, sin dependencia de TensorFlow) con aumentación de 4 rotaciones (TTA) en RTX 5060 CUDA. Recupera el canal NIR desde `NDWI` y evalúa cada alerta amazónica (`cnn_mining_prob`, `0–1`) para degradar automáticamente chacras y palma aceitera seca mientras preserva el 100% de los frentes mineros validados.
-5. **Cruce legal, patrimonio, topografía y novedad (`src/legal_overlay.py`):**
-   - Registra elevación (`m`), pendiente (`°`), puntaje compuesto de confianza (`0–100`) y probabilidad CNN en cada polígono.
-   - Cruce espacial contra capas oficiales del Estado peruano en `data/legal/` y `data/reference/`: **SERNANP** (ANP Nacionales, Zonas Reservadas, ACR, ACP, Zonas de Amortiguamiento, Ecosistemas Frágiles, Bosques Protectores), **Comunidades Nativas**, **Reservas Indígenas/PIACI**, **Catastro Minero INGEMMET**, **padrón georreferenciado REINFO (MINEM, agregados ≤ 500 m sin datos personales)**, **Corredor Minero de Madre de Dios (D.L. 1100)**, **Pasivos Ambientales Mineros (MINEM)**, **Concesiones Forestales (SERFOR)**, **Qhapaq Ñan** y **Monumentos Arqueológicos SIGDA (Ministerio de Cultura)**.
-   - **Cruce de novedad y pistas clandestinas (Amazon Mining Watch):** contrasta cada alerta amazónica 2026 con los polígonos históricos abiertos de Earth Genome / Amazon Mining Watch (`POSIBLE_FOCO_NUEVO_2026` vs `FOCO_CONOCIDO_EN_EXPANSION`) y mide proximidad a pistas clandestinas amazónicas registradas.
-6. **Juez determinista (`src/eval_benchmark.py`):** bloquea el escalado hasta que el piloto en **ACP Panguana / Río Yuyapichis** (verdad de campo independiente 5+5 verificada en Sentinel-2 2024 vs 2026) alcance `Recall >= 0.85` y `FPR <= 0.05` (resultado actual: **`Recall = 1.0`, `FPR = 0.0`**).
-7. **Auditoría escéptica y visor estático (`src/claude_audit.py`, `src/dossier_builder.py`, `docs/`):** genera fichas visuales 4-panel WebP para todas las alertas y el visor interactivo Leaflet (`docs/index.html`) con filtro por probabilidad CNN y exportación CSV filtrada.
+4. **Confirmación óptica antes/después (`S2 2024` vs `S2 2026`), CNN MIT y Fusión SWIR (`src/s2_confirm.py`, `src/mining_cnn.py`, `src/fusion_classifier.py`):**
+   - Genera compuestos medianos libres de nubes (**SCL**) tanto de **2024** como de **2026** en los 20 corredores (Amazonía y Andes/Costa) para inspección visual antes/después en las fichas de 4 paneles.
+   - **Clasificador CNN Earthrise / Amazon Mining Watch (`44px_v2.6_rgb_ir`, licencia MIT):** portado a PyTorch puro (`src/mining_cnn.py`) con 4-rotation TTA en RTX 5060 CUDA (`12/12` recall en minas confirmadas).
+   - **Clasificador Multimodal Fusión `SAR + S2 SWIR/NIR + DEM + Geometría + CNN` (`src/fusion_classifier.py`):** recupera SWIR (`B11`) y NIR (`B08`) algebraicamente desde los compuestos cacheados y clasifica en NumPy puro (`src/fusion_weights.json`, licencia MIT), validado mediante *Leave-One-Basin-Out Spatial CV* en 5 cuencas (`Precision = 0.984`, `Recall = 0.988`, `F1 = 0.986`).
+5. **Cruce legal, estado catastral, REINFO, topografía y novedad (`src/legal_overlay.py`):**
+   - Registra elevación (`m`), pendiente (`°`), puntaje compuesto de confianza (`0–100`), probabilidad CNN y probabilidad Fusión SWIR en cada polígono.
+   - Cruce espacial contra capas oficiales del Estado peruano: **SERNANP** (ANP Nacionales, Zonas Reservadas, ACR, ACP, Zonas de Amortiguamiento, Ecosistemas Frágiles, Bosques Protectores), **Comunidades Nativas**, **Reservas Indígenas/PIACI**, **Catastro Minero INGEMMET** (distinguiendo `TITULADO`, `EN_TRAMITE`, `EXTINGUIDO` y `PLANTA_BENEFICIO`), **padrón georreferenciado REINFO** (agregados ≤ 500 m + tipo de actividad `EXPLOTACION`/`BENEFICIO`, sin datos personales, con enlace al buscador oficial de vigencia del MINEM), **Corredor Minero de Madre de Dios (D.L. 1100)**, **Pasivos Ambientales Mineros**, **Concesiones Forestales (SERFOR)**, **Qhapaq Ñan** y **SIGDA**.
+   - **Cruce de novedad y pistas clandestinas (Amazon Mining Watch):** contrasta cada alerta amazónica 2026 con los polígonos históricos abiertos de Amazon Mining Watch (`POSIBLE_FOCO_NUEVO_2026` vs `FOCO_CONOCIDO_EN_EXPANSION`) y proximidad a pistas clandestinas registradas.
+6. **Jueces deterministas en ambos biomas (`src/eval_benchmark.py`):**
+   - **Amazonía (`pilot_panguana`, 5+5):** **`Recall = 1.0`, `FPR = 0.0`**.
+   - **Andes / Costa Árida (`evaluate_arid_benchmark`, 6+6 en Ananea, Secocha, Chala y Nasca):** **`Recall = 0.833`, `FPR = 0.0`** (3/3 Lomas de Chala, cultivos irrigados, ciudad y glaciar rechazados).
+7. **Monitoreo trimestral y visor estático (`run_quarterly.py`, `src/dossier_builder.py`, `docs/`):** incluye CLI trimestral (`python run_quarterly.py --baseline 2025-Q3 --current 2026-Q3 --all`) y visor Leaflet con fichas WebP antes/después, filtros avanzados (`Fusión SWIR`, `CNN`, `REINFO`) y exportación CSV.
 
 ---
 
@@ -58,13 +61,16 @@ python run_pipeline.py --zone basin_nanay --step all
 python run_pipeline.py --zone basin_lapampa --step all
 python run_pipeline.py --zone arid_ananea --step all
 
-# 3. Auditoría forense escéptica (opcional, requiere Claude Code CLI)
+# 3. Corrida trimestral / actualización periódica (uno o los 20 corredores)
+python run_quarterly.py --baseline 2025-Q3 --current 2026-Q3 --zones basin_lapampa arid_ananea
+
+# 4. Auditoría forense escéptica (opcional, requiere Claude Code CLI)
 python -m src.claude_audit
 
-# 4. Empaquetar GeoJSON y fichas 4-panel en docs/
+# 5. Empaquetar GeoJSON y fichas 4-panel en docs/
 python -m src.dossier_builder
 
-# 5. Previsualizar localmente
+# 6. Previsualizar localmente
 python -m http.server 8080 -d docs
 ```
 

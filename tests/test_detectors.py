@@ -262,3 +262,67 @@ def test_amw_cnn_pytorch_forward_and_pre_triage_downgrade():
     assert cls == "MINERIA_ALUVIAL_CANDIDATA"
     mine_rec["pre_triage_class"] = cls
     assert _compute_confidence_score(mine_rec) >= 80
+
+
+def test_arid_detector_rejects_cropland_lomas_bloom_and_desert_dew():
+    b_vv = np.full((3, 64, 64), 0.04, dtype=np.float32)
+    c_vv = b_vv.copy()
+    # Three +5 dB jumps (0.04 -> 0.13):
+    # 1. Real mining camp (10:20, 10:20) — bare ground, optical RGB changes (+0.08)
+    c_vv[:, 10:20, 10:20] = 0.13
+    # 2. Coastal Lomas green bloom (10:20, 42:52) — NDVI jumps +0.25, BSI drops -0.15
+    c_vv[:, 10:20, 42:52] = 0.13
+    # 3. Untouched desert sand with garua dew (42:52, 10:20) — zero optical RGB/BSI change
+    c_vv[:, 42:52, 10:20] = 0.13
+    # 4. Irrigated cropland WorldCover=40 (42:52, 42:52)
+    c_vv[:, 42:52, 42:52] = 0.13
+
+    wc = np.full((64, 64), 60, dtype=np.uint8)
+    wc[42:52, 42:52] = 40  # Cropland
+    ndvi_b = np.full((64, 64), 0.04, dtype=np.float32)
+    ndvi_c = ndvi_b.copy()
+    ndvi_c[10:20, 42:52] = 0.30  # Lomas bloom
+    bsi_b = np.full((64, 64), 0.14, dtype=np.float32)
+    bsi_c = bsi_b.copy()
+    bsi_c[10:20, 42:52] = -0.02
+    rgb_diff = np.zeros((64, 64), dtype=np.float32)
+    rgb_diff[10:20, 10:20] = 0.08  # real optical surface change at camp
+    rgb_diff[10:20, 42:52] = 0.09
+    rgb_diff[42:52, 42:52] = 0.08
+
+    _, infra, _ = detect_arid_window(
+        b_vv,
+        c_vv,
+        s2_base_bsi=bsi_b,
+        s2_curr_bsi=bsi_c,
+        worldcover=wc,
+        s2_base_ndvi=ndvi_b,
+        s2_curr_ndvi=ndvi_c,
+        s2_abs_rgb_diff=rgb_diff,
+    )
+    assert infra[15, 15] == 1.0, "Campamento minero con cambio óptico debe detectarse"
+    assert infra[15, 47] == 0.0, "Floración de lomas costeras debe rechazarse"
+    assert infra[47, 15] == 0.0, "Rocío/garúa en arena sin cambio óptico debe rechazarse"
+    assert infra[47, 47] == 0.0, "Cultivo WorldCover=40 en corredor árido debe rechazarse"
+
+
+def test_fusion_classifier_and_quarterly_helper():
+    from run_quarterly import quarter_to_date_range
+    from src.fusion_classifier import predict_fusion_probs_from_features
+
+    assert quarter_to_date_range("2026-Q3") == "2026-07-01/2026-09-30"
+    assert quarter_to_date_range("2025-Q1") == "2025-01-01/2025-03-31"
+
+    # Synthetic mining feature vector vs inland rectangular agriculture vector
+    mine_x = np.array(
+        [[-5.5, 0.09, 0.14, 0.07, 0.11, -0.05, 0.05, 0.02, 0.08, 0.05, 0.08, 0.25, 0.18, 0.42, 4.0, 4.0, 1.5, 0.99]],
+        dtype=np.float32,
+    )
+    agro_x = np.array(
+        [[-3.4, -0.06, -0.02, -0.01, 0.01, -0.45, -0.35, -0.25, -0.15, 0.35, 0.45, 0.13, 0.19, 0.82, 8.2, 6.0, 0.5, 0.02]],
+        dtype=np.float32,
+    )
+    probs = predict_fusion_probs_from_features(np.vstack([mine_x, agro_x]))
+    assert probs is not None and len(probs) == 2
+    assert probs[0] > 0.70, f"Mina sintética debe puntuar alto, got {probs[0]}"
+    assert probs[1] < 0.30, f"Chacra sintética debe puntuar bajo, got {probs[1]}"

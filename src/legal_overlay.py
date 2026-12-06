@@ -33,6 +33,7 @@ from config import (
     REF_DIR,
     ZoneConfig,
 )
+from src.fusion_classifier import score_amazonia_fusion
 from src.mining_cnn import score_utm_centroids_cnn
 
 HIGH_PROTECTION_KEYS = (
@@ -264,6 +265,7 @@ def _classify_pre_triage(rec: dict[str, Any]) -> str:
     dist_r = _valid_num(rec.get("dist_to_river_m"))
     dvh = _valid_num(rec.get("delta_vh_db"))
     cnn_p = _valid_num(rec.get("cnn_mining_prob"))
+    fus_p = _valid_num(rec.get("fusion_mining_prob"))
 
     # Strong lateral riverbank erosion / meander migration directly into active river channel (post-2021)
     if (
@@ -275,13 +277,13 @@ def _classify_pre_triage(rec: dict[str, Any]) -> str:
     ):
         return "EROSION_O_MARGEN_FLUVIAL"
 
-    # Strong alluvial mining physical + CNN signature:
-    # (a) Classic optical bare soil + turbidity/water OR (b) High Earthrise/AMW CNN prob (>= 0.65) + bare soil
+    # Strong alluvial mining physical + CNN + SWIR-fusion signature
     is_mining_optical = (
         s2_pct >= 25.0
         and bsi is not None
         and rect < AGRO_RECTANGULARITY_MIN
         and (dist_r is None or dist_r <= 2500.0)
+        and (fus_p is None or fus_p >= 0.40)
         and (
             (
                 bsi >= 0.03
@@ -291,6 +293,7 @@ def _classify_pre_triage(rec: dict[str, Any]) -> str:
             or (
                 cnn_p is not None
                 and cnn_p >= CNN_MINING_HIGH_PROB
+                and (fus_p is None or fus_p >= 0.65)
                 and bsi >= 0.01
                 and ((ndti is not None and ndti >= 0.02) or (ndwi_p90 is not None and ndwi_p90 >= -0.08))
             )
@@ -305,12 +308,14 @@ def _classify_pre_triage(rec: dict[str, Any]) -> str:
     if rect >= AGRO_RECTANGULARITY_MIN and (dist_r is None or dist_r > 300.0):
         return "PROBABLE_AGRICULTURA_O_PALMA"
 
-    # AMW CNN strongly rejects as non-mining on dry/inland optical patch (eliminates chacras & oil palm)
+    # AMW CNN or Multimodal SWIR-Fusion strongly rejects as non-mining on dry/inland patch
     if (
-        cnn_p is not None
-        and cnn_p < CNN_MINING_LOW_PROB
-        and s2_pct >= 25.0
+        s2_pct >= 25.0
         and (dist_r is None or dist_r > 250.0)
+        and (
+            (cnn_p is not None and cnn_p < CNN_MINING_LOW_PROB)
+            or (fus_p is not None and fus_p < 0.25)
+        )
     ):
         return "PROBABLE_AGRICULTURA_O_PALMA"
 
@@ -376,7 +381,10 @@ def _compute_confidence_score(rec: dict[str, Any]) -> int:
     if ndti is not None and ndti >= 0.03:
         score += 12.0
     if cnn_p is not None:
-        score += (float(cnn_p) - 0.35) * 45.0  # up to +29 for 1.0, down to -16 for 0.0
+        score += (float(cnn_p) - 0.35) * 32.0
+    fus_p = _valid_num(rec.get("fusion_mining_prob"))
+    if fus_p is not None:
+        score += (float(fus_p) - 0.45) * 32.0
     if dist_r is not None and dist_r <= 1000.0:
         score += 8.0
     if rect is not None and rect >= AGRO_RECTANGULARITY_MIN:
@@ -576,18 +584,46 @@ def vectorize_and_tag_alerts(
 
     gdf_utm = gpd.GeoDataFrame(records, crs=crs)
 
-    # Spatial join against official SERNANP / Indigenous / INGEMMET / Archaeology layers
+    # Spatial join against official SERNANP / Indigenous / INGEMMET / SERFOR / Archaeology layers
     legal_layers = _load_legal_layers(str(crs))
+    gdf_utm["catastro_estado"] = None
+    gdf_utm["catastro_codigou"] = None
     if legal_layers:
         statuses = []
+        cat_estados = []
+        cat_codes = []
         for geom in gdf_utm.geometry:
             hits = []
+            c_est = set()
+            c_cod = []
             for name, lgdf in legal_layers:
                 cand_idx = list(lgdf.sindex.intersection(geom.bounds))
-                if cand_idx and lgdf.iloc[cand_idx].intersects(geom).any():
-                    hits.append(name)
+                if cand_idx:
+                    sub = lgdf.iloc[cand_idx]
+                    mask_hit = sub.intersects(geom)
+                    if mask_hit.any():
+                        hits.append(name)
+                        if "catastro_minero" in name.lower():
+                            matched = sub[mask_hit]
+                            for _, row in matched.iterrows():
+                                raw_e = str(row.get("D_ESTADO") or row.get("d_estado") or row.get("LEYENDA") or row.get("leyenda") or "").upper()
+                                if "TITUL" in raw_e:
+                                    c_est.add("TITULADO")
+                                elif "TRAM" in raw_e or "TRÁM" in raw_e:
+                                    c_est.add("EN_TRAMITE")
+                                elif "EXTING" in raw_e:
+                                    c_est.add("EXTINGUIDO")
+                                elif "BENEF" in raw_e:
+                                    c_est.add("PLANTA_BENEFICIO")
+                                cod = row.get("CODIGOU") or row.get("codigou")
+                                if cod and str(cod) not in c_cod and len(c_cod) < 3:
+                                    c_cod.append(str(cod))
             statuses.append(" | ".join(hits) if hits else "FUERA_DE_CAPAS_LEGALES")
+            cat_estados.append(" | ".join(sorted(c_est)) if c_est else None)
+            cat_codes.append(",".join(c_cod) if c_cod else None)
         gdf_utm["legal_status"] = statuses
+        gdf_utm["catastro_estado"] = cat_estados
+        gdf_utm["catastro_codigou"] = cat_codes
 
     # Novelty cross-check against Amazon Mining Watch historical Peru catalog (Amazonia zones)
     if zone.biome == "amazonia":
@@ -618,31 +654,36 @@ def vectorize_and_tag_alerts(
         gdf_utm["dist_to_port_m"] = dist_list
         gdf_utm["nearest_port_name"] = name_list
 
-    # Cross-check against official MINEM REINFO declarations (within 500 m; aggregate counts only, no personal data)
+    # Cross-check against official MINEM REINFO declarations (within 500 m; aggregate counts & activity type only, no personal data)
     reinfo_utm = _load_ref_points("minem_reinfo_corridors.geojson", str(crs))
     gdf_utm["reinfo_nearby"] = False
     gdf_utm["reinfo_count_500m"] = 0
     gdf_utm["reinfo_dist_m"] = None
+    gdf_utm["reinfo_tipo_act"] = None
     if reinfo_utm is not None and not reinfo_utm.empty:
-        r_near, r_cnt, r_dist = [], [], []
+        r_near, r_cnt, r_dist, r_act = [], [], [], []
         for geom in gdf_utm.geometry:
             buf = geom.buffer(500.0)
             cidx = list(reinfo_utm.sindex.intersection(buf.bounds))
             if cidx:
                 sub = reinfo_utm.iloc[cidx]
                 dists = [geom.distance(g) for g in sub.geometry]
-                in_500 = [d for d in dists if d <= 500.0]
-                if in_500:
+                in_idx = [j for j, d in enumerate(dists) if d <= 500.0]
+                if in_idx:
                     r_near.append(True)
-                    r_cnt.append(len(in_500))
-                    r_dist.append(round(float(min(in_500)), 1))
+                    r_cnt.append(len(in_idx))
+                    r_dist.append(round(float(min(dists[j] for j in in_idx)), 1))
+                    acts = sorted({str(sub.iloc[j].get("TIPO_ACT") or "").upper() for j in in_idx if sub.iloc[j].get("TIPO_ACT")})
+                    r_act.append(" / ".join(acts) if acts else None)
                     continue
             r_near.append(False)
             r_cnt.append(0)
             r_dist.append(None)
+            r_act.append(None)
         gdf_utm["reinfo_nearby"] = r_near
         gdf_utm["reinfo_count_500m"] = r_cnt
         gdf_utm["reinfo_dist_m"] = r_dist
+        gdf_utm["reinfo_tipo_act"] = r_act
 
     # Cross-check against official MINEM Pasivos Ambientales Mineros (within 300 m)
     pasivos_utm = _load_ref_points("minem_pasivos_corridors.geojson", str(crs))
@@ -668,11 +709,14 @@ def vectorize_and_tag_alerts(
                 a_dists.append(round(float(d_km), 1) if d_km <= 25.0 else None)
             gdf_utm["airstrip_dist_km"] = a_dists
 
-    # Local RTX 5060 PyTorch CNN scoring (Earthrise / Amazon Mining Watch MIT weights) for Amazonia zones
+    # Local RTX 5060 PyTorch CNN + SWIR Multimodal Fusion scoring for Amazonia zones
     gdf_utm["cnn_mining_prob"] = None
+    gdf_utm["fusion_mining_prob"] = None
     if zone.biome == "amazonia" and s2_optical_tif is not None and s2_optical_tif.exists():
         pts_xy = [(float(g.centroid.x), float(g.centroid.y)) for g in gdf_utm.geometry]
         gdf_utm["cnn_mining_prob"] = score_utm_centroids_cnn(s2_optical_tif, pts_xy)
+        rows_for_fus = gdf_utm.drop(columns=["geometry"]).to_dict(orient="records")
+        gdf_utm["fusion_mining_prob"] = score_amazonia_fusion(s2_optical_tif, rows_for_fus, pts_xy)
 
     # Assign automatic deterministic physical + CNN pre-triage class and multi-evidence confidence score
     rows_meta = gdf_utm.drop(columns=["geometry"]).to_dict(orient="records")

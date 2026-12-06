@@ -2,7 +2,7 @@
   "auditor_model": "claude-opus-5-5",
   "verdicts": [
     {
-      "alert_id": "ard_ananea_rel_0141",
+      "alert_id": "ard_ananea_rel_0063",
       "classification": "INCONCLUSO",
       "confidence": "Baja",
       "alternative_explanation": "Laguna natural, bofedal o poza de minería antigua ya decantada y estable, no una actividad nueva.",
@@ -11,7 +11,7 @@
       "lon": -69.461362
     },
     {
-      "alert_id": "ard_ananea_rel_0152",
+      "alert_id": "ard_ananea_rel_0074",
       "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
       "confidence": "Media",
       "alternative_explanation": "Suelo húmedo, deshielo o helada al inicio de la temporada de lluvias en la Puna, o el fondo rugoso de una poza recién vaciada.",
@@ -20,7 +20,7 @@
       "lon": -69.433581
     },
     {
-      "alert_id": "ard_ananea_rel_0126",
+      "alert_id": "ard_ananea_rel_0048",
       "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
       "confidence": "Media",
       "alternative_explanation": "Corral o cerco ganadero de piedra (alpacas), o una pequeña cantera de áridos.",
@@ -29,7 +29,7 @@
       "lon": -69.451399
     },
     {
-      "alert_id": "ard_ananea_rel_0148",
+      "alert_id": "ard_ananea_rel_0070",
       "classification": "INCONCLUSO",
       "confidence": "Baja",
       "alternative_explanation": "El río se desborda o el bofedal se inunda con las primeras lluvias, a 42 m del cauce.",
@@ -38,58 +38,13 @@
       "lon": -69.54219
     },
     {
-      "alert_id": "ard_nasca_inf_0286",
-      "classification": "INCONCLUSO",
-      "confidence": "Baja",
-      "alternative_explanation": "Habilitación de tierras agrícolas en el desierto, obras de carretera o canteras, arena removida por el viento, o un artefacto de calibración/referencia en S1 que afecta a toda la zona.",
-      "rationale": "ΔVV de +7.26 dB en 43.6 ha de forma irregular (0.352), a 3.4 km del río. Las cuatro alertas de Nasca tienen casi los mismos índices (BSI ~0.09, NDTI ~0.05, NDWI ~-0.15), que son los del desierto desnudo de fondo. Por eso S2 no ayuda a distinguir y apunta a un efecto regional o del procesamiento. Que se superponga con SIGDA es una señal legal importante, pero no prueba que sea minería. Es prioritario verificarla en campo o con imágenes de alta resolución por el riesgo patrimonial.",
-      "lat": -14.94461,
-      "lon": -74.928283
-    },
-    {
-      "alert_id": "ard_nasca_inf_0312",
-      "classification": "INCONCLUSO",
-      "confidence": "Baja",
-      "alternative_explanation": "Parcelas agrícolas nuevas en el desierto (lotes de forma regular) o movimiento de tierra para obras civiles.",
-      "rationale": "ΔVV de +6.7 dB en 35.9 ha. La forma es medio regular (0.556), lo que encaja más con lotes agrícolas que con desmontes, que suelen ser irregulares. Los índices ópticos son iguales al fondo desnudo. Comparte firma con 0287 y 0298, así que puede ser un efecto de toda la zona. Está a 2.4 km del río y no está en catastro minero, solo en SIGDA.",
-      "lat": -14.954393,
-      "lon": -74.929333
-    },
-    {
-      "alert_id": "ard_nasca_inf_0317",
-      "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
-      "confidence": "Baja",
-      "alternative_explanation": "Cantera de áridos con autorización municipal u obra vial junto a la Panamericana Sur.",
-      "rationale": "Es la única alerta de Nasca dentro del catastro INGEMMET, y además se superpone con SIGDA. La forma es más compacta (0.665), tiene el BSI más alto del grupo (0.118) y un ΔVV de +5.22 dB en 7.9 ha, lo que encaja con una plataforma o un desmonte nuevo de minería informal (REINFO). Hereda las mismas dudas de firma regional del grupo, por eso la confianza es baja.",
-      "lat": -14.959488,
-      "lon": -74.975055
-    },
-    {
-      "alert_id": "ard_secoch_inf_0005",
+      "alert_id": "ard_secoch_inf_0003",
       "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
       "confidence": "Media",
       "alternative_explanation": "Cantera de áridos para obras viales o una ampliación urbana informal de Secocha.",
       "rationale": "ΔVV de +6.08 dB en 2.66 ha, sobre suelo desnudo (BSI 0.103) con el NDTI más alto del grupo árido (0.094, lo que sugiere material fino o relave). Está dentro de una concesión en el valle de Ocoña, una zona conocida por quimbaletes y plantas informales. No hay agua.",
-      "lat": -15.926,
-      "lon": -73.087008
-    },
-    {
-      "alert_id": "ard_secoch_inf_0003",
-      "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
-      "confidence": "Media",
-      "alternative_explanation": "Habilitación agrícola en el fondo del valle de Ocoña (a 369 m del río) o una cantera de ribera.",
-      "rationale": "ΔVV de +6.16 dB en 0.95 ha dentro de una concesión, sin vegetación (NDWI -0.128, BSI 0.10). Eso no encaja con un cultivo en pie, pero sí con un terreno preparado antes de la siembra. Por su cercanía a 0004, podría formar parte del mismo frente de obras.",
-      "lat": -15.925125,
-      "lon": -73.081403
-    },
-    {
-      "alert_id": "ard_secoch_inf_0006",
-      "classification": "INCONCLUSO",
-      "confidence": "Baja",
-      "alternative_explanation": "Corral, plataforma de antena, pequeña cantera o instalación ajena a la minería en una pampa desértica.",
-      "rationale": "Mide 0.41 ha y es muy rectangular (0.837), con ΔVV de +5.57 dB. Está fuera de toda capa legal, a 12 km del río y a 19.6 km de Secocha. Sin agua cerca es poco probable que haya beneficio de mineral. Si fuera minería sería un caso interesante (invasión sin concesión), pero el tamaño está en el límite del speckle.",
-      "lat": -16.070912,
-      "lon": -73.020338
+      "lat": -15.926153,
+      "lon": -73.087325
     },
     {
       "alert_id": "condorcanq_drg_0113",

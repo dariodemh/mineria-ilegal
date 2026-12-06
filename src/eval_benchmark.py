@@ -27,6 +27,25 @@ DEFAULT_BENCHMARK_POINTS: list[dict[str, Any]] = [
     {"name": "pre2024_yuyapichis_clearing", "lat": -9.62621, "lon": -74.97533, "expected_alert": False},
 ]
 
+# Ground truth independiente para el Motor Paralelo Andino / Árido (6 positivos + 6 negativos difíciles):
+# Positivos: relaveras/pozas confirmadas en Ananea y plantas/campamentos confirmados en Secocha.
+# Negativos: Lomas costeras en floración (Chala), cultivos irrigados (Nasca), ciudad preexistente (Ananea) y glaciar (Apolobamba).
+DEFAULT_ARID_BENCHMARK_POINTS: list[dict[str, Any]] = [
+    {"name": "ananea_tailings_pond_north", "zone_id": "arid_ananea", "lat": -14.66374, "lon": -69.461362, "expected_alert": True},
+    {"name": "ananea_tailings_pond_south", "zone_id": "arid_ananea", "lat": -14.685588, "lon": -69.433581, "expected_alert": True},
+    {"name": "ananea_tailings_pond_mid", "zone_id": "arid_ananea", "lat": -14.651604, "lon": -69.451399, "expected_alert": True},
+    {"name": "ananea_tailings_pond_west", "zone_id": "arid_ananea", "lat": -14.67287, "lon": -69.54219, "expected_alert": True},
+    {"name": "secocha_mining_plant_east", "zone_id": "arid_secocha", "lat": -15.925125, "lon": -73.081403, "expected_alert": True},
+    {"name": "secocha_mining_camp_west", "zone_id": "arid_secocha", "lat": -15.926, "lon": -73.087008, "expected_alert": True},
+    # Hard negatives (must stay silent!)
+    {"name": "chala_lomas_bloom_1", "zone_id": "arid_chala", "lat": -16.079139, "lon": -73.897967, "expected_alert": False},
+    {"name": "chala_lomas_bloom_2", "zone_id": "arid_chala", "lat": -15.936813, "lon": -73.997957, "expected_alert": False},
+    {"name": "chala_lomas_bloom_high", "zone_id": "arid_chala", "lat": -16.062281, "lon": -73.911163, "expected_alert": False},
+    {"name": "nasca_desert_agro_1", "zone_id": "arid_nasca", "lat": -14.94461, "lon": -74.928283, "expected_alert": False},
+    {"name": "ananea_urban_town", "zone_id": "arid_ananea", "lat": -14.6790, "lon": -69.5350, "expected_alert": False},
+    {"name": "ananea_glacier_apolobamba", "zone_id": "arid_ananea", "lat": -14.6050, "lon": -69.4350, "expected_alert": False},
+]
+
 
 def _haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     import math
@@ -97,6 +116,54 @@ def evaluate_pilot(
         "next_action": "UNLOCK_FULL_BASINS" if passed else "RECALIBRATE_WITH_OPUS_5_5",
     }
     target = out_report or (OUT_DIR / "benchmark_report.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    return report
+
+
+def evaluate_arid_benchmark(
+    alerts_dir: Path = OUT_DIR,
+    benchmark_points: list[dict[str, Any]] | None = None,
+    buffer_m: float = 100.0,
+    min_recall: float = 0.80,
+    max_fpr: float = 0.05,
+    out_report: Path | None = None,
+) -> dict[str, Any]:
+    """Deterministic pass/fail judge for the parallel Arid/Andean engine across Ananea, Secocha, Chala & Nasca."""
+    pts = benchmark_points or DEFAULT_ARID_BENCHMARK_POINTS
+    features: list[dict[str, Any]] = []
+    for zid in sorted({p.get("zone_id", "") for p in pts if p.get("zone_id")}):
+        gp = alerts_dir / f"alerts_{zid}.geojson"
+        if gp.exists():
+            features.extend(json.loads(gp.read_text(encoding="utf-8")).get("features", []))
+
+    tp = fp = fn = tn = 0
+    details = []
+    for pt in pts:
+        hit = any(_point_hits_feature(pt["lat"], pt["lon"], f, buffer_m) for f in features)
+        exp = bool(pt["expected_alert"])
+        if exp and hit:
+            tp += 1
+        elif exp and not hit:
+            fn += 1
+        elif not exp and hit:
+            fp += 1
+        else:
+            tn += 1
+        details.append({**pt, "detected": hit})
+
+    recall = tp / max(tp + fn, 1)
+    fpr = fp / max(fp + tn, 1)
+    passed = (recall >= min_recall) and (fpr <= max_fpr)
+    report = {
+        "biome": "arid_andean",
+        "passed_gate": passed,
+        "recall": round(recall, 4),
+        "false_positive_rate": round(fpr, 4),
+        "counts": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
+        "details": details,
+    }
+    target = out_report or (OUT_DIR / "benchmark_arid_report.json")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     return report

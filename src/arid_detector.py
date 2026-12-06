@@ -17,6 +17,9 @@ import numpy as np
 from scipy.ndimage import binary_dilation
 
 from config import (
+    ARID_LOMAS_BSI_DROP,
+    ARID_LOMAS_NDVI_GAIN,
+    ARID_LOMAS_NDVI_MIN,
     ARID_NDSI_SNOW_MAX,
     ARID_S2_BSI_GAIN,
     ARID_S2_NDWI_GAIN,
@@ -44,6 +47,9 @@ def detect_arid_window(
     worldcover: np.ndarray | None = None,
     jrc_occ: np.ndarray | None = None,
     slope_deg: np.ndarray | None = None,
+    s2_base_ndvi: np.ndarray | None = None,
+    s2_curr_ndvi: np.ndarray | None = None,
+    s2_abs_rgb_diff: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
     Run arid/Andean mining expansion detection on one tile window.
@@ -57,11 +63,11 @@ def detect_arid_window(
     T = curr_vv_stack.shape[0]
     struct5 = np.ones((5, 5), dtype=bool)
 
-    # Exclude pre-existing cities (50), snow/ice (70), permanent water (80), historical JRC lakes, and active snow
+    # Exclude pre-existing cropland (40), cities (50), snow/ice (70), permanent water (80), historical JRC lakes, and active snow
     excluded = np.zeros_like(b_vv_db, dtype=bool)
     if worldcover is not None:
-        # Dilate built-up & permanent water slightly so urban edges/shorelines don't trigger
-        wc_mask = np.isin(worldcover, (50, 70, 80))
+        # Dilate cropland, built-up & permanent water so irrigated valley edges/urban borders don't trigger
+        wc_mask = np.isin(worldcover, (40, 50, 70, 80))
         excluded |= binary_dilation(wc_mask, structure=struct5)
     if jrc_occ is not None:
         excluded |= binary_dilation(jrc_occ >= JRC_RIVER_OCCURRENCE_MIN, structure=struct5)
@@ -92,8 +98,35 @@ def detect_arid_window(
     mean_curr_vv_db = 10.0 * np.log10(np.clip(np.nanmean(np.stack(c_vv_lin_lee, axis=0), axis=0), 1e-6, None))
     mean_delta_vv = _norm_vv(mean_curr_vv_db - b_vv_db).astype(np.float32)
 
+    # Suppress seasonal desert vegetation / coastal Lomas bloom (e.g. Lomas de Chala / Atico / Suyo):
+    # Real mining plants/dumps never turn bare desert emerald-green!
+    green_bloom = np.zeros_like(valid_land, dtype=bool)
+    if s2_base_ndvi is not None and s2_curr_ndvi is not None:
+        fin_v = np.isfinite(s2_base_ndvi) & np.isfinite(s2_curr_ndvi)
+        dndvi = s2_curr_ndvi - s2_base_ndvi
+        green_bloom |= fin_v & (dndvi >= ARID_LOMAS_NDVI_GAIN) & (s2_curr_ndvi >= ARID_LOMAS_NDVI_MIN)
+    if s2_base_bsi is not None and s2_curr_bsi is not None:
+        fin_b = np.isfinite(s2_base_bsi) & np.isfinite(s2_curr_bsi)
+        dbsi_check = s2_curr_bsi - s2_base_bsi
+        green_bloom |= fin_b & (dbsi_check <= ARID_LOMAS_BSI_DROP) & (s2_curr_bsi <= 0.08)
+
+    # Optical corroboration for SAR ΔVV+: coastal desert garúa/dew raises bare sand VV by +4..+5.5 dB
+    # with zero optical change (|ΔRGB| < 0.025 & |ΔBSI| < 0.030). Require optical change OR strong metallic jump (>= 6.0 dB).
+    opt_corrob = np.ones_like(valid_land, dtype=bool)
+    if s2_abs_rgb_diff is not None and s2_base_bsi is not None and s2_curr_bsi is not None:
+        fin_opt = np.isfinite(s2_abs_rgb_diff) & np.isfinite(s2_base_bsi) & np.isfinite(s2_curr_bsi)
+        changed = (s2_abs_rgb_diff >= 0.025) | (np.abs(s2_curr_bsi - s2_base_bsi) >= 0.030)
+        # If optical is cloudy/missing (not fin_opt), allow strong SAR; if clear, require change or strong metallic (>= 6.0 dB)
+        opt_corrob = (~fin_opt) | changed | (mean_delta_vv >= 6.0)
+
     # Signal 1: Persistent SAR positive backscatter jump (new camps/plants/machinery/talus)
-    sar_infra = (gain_hits >= min(PERSISTENCE_MIN_PASSES, T)) & (mean_delta_vv >= ARID_VV_GAIN_DB) & valid_land
+    sar_infra = (
+        (gain_hits >= min(PERSISTENCE_MIN_PASSES, T))
+        & (mean_delta_vv >= ARID_VV_GAIN_DB)
+        & valid_land
+        & (~green_bloom)
+        & opt_corrob
+    )
 
     # Signal 2 & 3: Optical Sentinel-2 2024->2026 new tailings ponds & fresh rock/earth excavation
     opt_earth = np.zeros_like(valid_land, dtype=bool)
@@ -174,6 +207,24 @@ def run_tiled_arid_detection(
                     s2c_bsi = s2c_src.read(4, window=win) if (s2c_src and s2c_src.count >= 4) else None
                     s2c_ndwi = s2c_src.read(6, window=win) if (s2c_src and s2c_src.count >= 6) else None
                     s2c_ndsi = s2c_src.read(7, window=win) if (s2c_src and s2c_src.count >= 7) else None
+                    # Recover NDVI & optical RGB delta from cached S2 2024 vs 2026 to suppress coastal lomas & desert dew
+                    s2b_ndvi = s2c_ndvi = s2_rgb_diff = None
+                    if s2b_src and s2b_src.count >= 6 and s2b_ndwi is not None:
+                        rgb_b = s2b_src.read([1, 2, 3], window=win).astype(np.float32)
+                        rb, gb = rgb_b[0], rgb_b[1]
+                        nir_b = np.clip(gb * (1.0 - s2b_ndwi) / np.clip(1.0 + s2b_ndwi, 0.05, 2.0), 0.0, 1.0)
+                        s2b_ndvi = (nir_b - rb) / np.clip(nir_b + rb, 1e-4, None)
+                    else:
+                        rgb_b = None
+                    if s2c_src and s2c_src.count >= 6 and s2c_ndwi is not None:
+                        rgb_c = s2c_src.read([1, 2, 3], window=win).astype(np.float32)
+                        rc, gc = rgb_c[0], rgb_c[1]
+                        nir_c = np.clip(gc * (1.0 - s2c_ndwi) / np.clip(1.0 + s2c_ndwi, 0.05, 2.0), 0.0, 1.0)
+                        s2c_ndvi = (nir_c - rc) / np.clip(nir_c + rc, 1e-4, None)
+                    else:
+                        rgb_c = None
+                    if rgb_b is not None and rgb_c is not None:
+                        s2_rgb_diff = np.nanmean(np.abs(rgb_c - rgb_b), axis=0).astype(np.float32)
                     wc = wc_src.read(1, window=win) if wc_src else None
                     jrc_occ = jrc_src.read(1, window=win) if jrc_src else None
                     slope = dem_src.read(2, window=win) if (dem_src and dem_src.count >= 2) else None
@@ -189,6 +240,9 @@ def run_tiled_arid_detection(
                         worldcover=wc,
                         jrc_occ=jrc_occ,
                         slope_deg=slope,
+                        s2_base_ndvi=s2b_ndvi,
+                        s2_curr_ndvi=s2c_ndvi,
+                        s2_abs_rgb_diff=s2_rgb_diff,
                     )
 
                     tr0, tc0 = row - r0, col - c0
