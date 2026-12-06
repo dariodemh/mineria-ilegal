@@ -1,12 +1,14 @@
 """
-Builds lightweight static assets in docs/ for automatic GitHub Pages deployment:
-- 4-panel evidence PNGs (SAR ΔVH | CFAR VV | Sentinel-2 RGB | NDTI Turbidity)
-- Merged forensic GeoJSON enriched with Opus 5.5 audit & Neon visual review verdicts.
+Builds lightweight static assets in docs/ for automatic GitHub Pages / Hostinger deployment:
+- Ultra-compact 4-panel WebP evidence patches (~7 KB each, 280x280) for ALL alerts across Peru
+  (SAR ΔVH/ΔVV+ | CFAR/Relavera or S2 2024/BSI | S2 RGB | S2 NDTI)
+- Merged compact forensic GeoJSON enriched with Opus 5.5 audit & Neon visual review verdicts.
 """
 
 from __future__ import annotations
 
 import json
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -17,49 +19,43 @@ import numpy as np
 from config import DOCS_DATA_DIR, DOCS_PATCHES_DIR, OUT_DIR, PROC_DIR, ZONES
 
 
-def _render_4panel_patch(
+def _render_patch_from_open(
     alert_id: str,
-    zone_id: str,
+    is_arid: bool,
     alert_type: str,
     lon: float,
     lat: float,
-    sar_tif: Path,
-    s2_tif: Path | None,
-    s2_base_tif: Path | None = None,
+    sar_src: Any,
+    sar_tr: Any,
+    s2_src: Any | None,
+    s2_tr: Any | None,
+    s2_base_src: Any | None,
+    s2_base_tr: Any | None,
     half_px: int = 32,
-) -> str | None:
-    """Render a compact 2x2 forensic evidence PNG into docs/patches/<alert_id>.png (zero empty purple panels)."""
-    if not sar_tif.exists():
-        return None
+) -> str:
+    """Render one 280x280 2x2 forensic WebP (~7 KB) using already-open raster handles."""
     import rasterio
-    from pyproj import Transformer
 
-    is_arid = ZONES.get(zone_id) is not None and ZONES[zone_id].biome == "arid_andean"
-
-    with rasterio.open(sar_tif) as src:
-        tr = Transformer.from_crs("EPSG:4326", src.crs, always_xy=True)
-        ux, uy = tr.transform(lon, lat)
-        py, px = src.index(ux, uy)
-        win = rasterio.windows.Window(px - half_px, py - half_px, half_px * 2, half_px * 2)
-        d_vh = src.read(1, window=win, boundless=True, fill_value=np.nan)
-        drg = src.read(3, window=win, boundless=True, fill_value=0.0)
+    ux, uy = sar_tr.transform(lon, lat)
+    py, px = sar_src.index(ux, uy)
+    win = rasterio.windows.Window(px - half_px, py - half_px, half_px * 2, half_px * 2)
+    d_vh = sar_src.read(1, window=win, boundless=True, fill_value=np.nan)
+    drg = sar_src.read(3, window=win, boundless=True, fill_value=0.0)
 
     # Panel 1: SAR ΔVH (Amazonia) or SAR ΔVV+ (Arid/Andean)
     vh_norm = np.clip((np.nan_to_num(d_vh, nan=0.0) + 6.0) / 12.0 * 255.0, 0, 255).astype(np.uint8)
     p1 = cv2.applyColorMap(vh_norm, cv2.COLORMAP_INFERNO)
     l1 = "SAR dVV+" if is_arid else "SAR dVH"
 
-    # Read Sentinel-2 2026 (RGB + BSI + NDTI)
+    # Sentinel-2 2026 (RGB + BSI + NDTI)
     bsi_arr = None
-    if s2_tif is not None and s2_tif.exists():
-        with rasterio.open(s2_tif) as s2:
-            tr2 = Transformer.from_crs("EPSG:4326", s2.crs, always_xy=True)
-            ux2, uy2 = tr2.transform(lon, lat)
-            py2, px2 = s2.index(ux2, uy2)
-            win2 = rasterio.windows.Window(px2 - half_px, py2 - half_px, half_px * 2, half_px * 2)
-            rgb = np.transpose(s2.read([1, 2, 3], window=win2, boundless=True, fill_value=0.0), (1, 2, 0))
-            bsi_arr = s2.read(4, window=win2, boundless=True, fill_value=0.0)
-            ndti = s2.read(5, window=win2, boundless=True, fill_value=0.0)
+    if s2_src is not None and s2_tr is not None:
+        ux2, uy2 = s2_tr.transform(lon, lat)
+        py2, px2 = s2_src.index(ux2, uy2)
+        win2 = rasterio.windows.Window(px2 - half_px, py2 - half_px, half_px * 2, half_px * 2)
+        rgb = np.transpose(s2_src.read([1, 2, 3], window=win2, boundless=True, fill_value=0.0), (1, 2, 0))
+        bsi_arr = s2_src.read(4, window=win2, boundless=True, fill_value=0.0)
+        ndti = s2_src.read(5, window=win2, boundless=True, fill_value=0.0)
         p3 = cv2.cvtColor(np.clip(np.nan_to_num(rgb) * 3.0 * 255.0, 0, 255).astype(np.uint8), cv2.COLOR_RGB2BGR)
         ndti_norm = np.clip((np.nan_to_num(ndti) + 0.3) / 0.6 * 255.0, 0, 255).astype(np.uint8)
         p4 = cv2.applyColorMap(ndti_norm, cv2.COLORMAP_TURBO)
@@ -67,21 +63,18 @@ def _render_4panel_patch(
         blank = np.full_like(p1, 24)
         p3, p4 = blank.copy(), blank.copy()
 
-    # Panel 2: Show CFAR VV / Relavera ONLY when Band 3 actually has detections;
-    # otherwise show S2 2024 (Before) in arid zones or S2 BSI (bare soil) in Amazonia.
+    # Panel 2: CFAR VV / Relavera only when Band 3 has detections; else S2 2024 (arid) or S2 BSI (Amazonia)
     has_band3 = alert_type in ("posible_draga_cfar", "posible_relavera_o_poza_arida") and bool(np.any(drg >= 1.0))
     l3 = "S2 RGB"
     if has_band3:
         drg_norm = np.clip(drg * 120.0, 0, 255).astype(np.uint8)
         p2 = cv2.applyColorMap(drg_norm, cv2.COLORMAP_VIRIDIS)
         l2 = "Relavera" if is_arid else "CFAR VV"
-    elif is_arid and s2_base_tif is not None and s2_base_tif.exists():
-        with rasterio.open(s2_base_tif) as s2b:
-            trb = Transformer.from_crs("EPSG:4326", s2b.crs, always_xy=True)
-            uxb, uyb = trb.transform(lon, lat)
-            pyb, pxb = s2b.index(uxb, uyb)
-            winb = rasterio.windows.Window(pxb - half_px, pyb - half_px, half_px * 2, half_px * 2)
-            rgb24 = np.transpose(s2b.read([1, 2, 3], window=winb, boundless=True, fill_value=0.0), (1, 2, 0))
+    elif is_arid and s2_base_src is not None and s2_base_tr is not None:
+        uxb, uyb = s2_base_tr.transform(lon, lat)
+        pyb, pxb = s2_base_src.index(uxb, uyb)
+        winb = rasterio.windows.Window(pxb - half_px, pyb - half_px, half_px * 2, half_px * 2)
+        rgb24 = np.transpose(s2_base_src.read([1, 2, 3], window=winb, boundless=True, fill_value=0.0), (1, 2, 0))
         p2 = cv2.cvtColor(np.clip(np.nan_to_num(rgb24) * 3.0 * 255.0, 0, 255).astype(np.uint8), cv2.COLOR_RGB2BGR)
         l2 = "S2 2024"
         l3 = "S2 2026"
@@ -94,32 +87,31 @@ def _render_4panel_patch(
         p2 = cv2.applyColorMap(drg_norm, cv2.COLORMAP_VIRIDIS)
         l2 = "Relavera" if is_arid else "CFAR VV"
 
-    # Resize panels to 200x200 and add crisp labels
+    # Resize each panel to 140x140 (280x280 total — crisp 2x native 64px crop, ~7 KB WebP)
     panels = []
     for img, label in ((p1, l1), (p2, l2), (p3, l3), (p4, "S2 NDTI")):
-        resized = cv2.resize(img, (200, 200), interpolation=cv2.INTER_NEAREST)
-        cv2.rectangle(resized, (0, 0), (108, 22), (20, 20, 20), -1)
-        cv2.putText(resized, label, (6, 15), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (241, 241, 241), 1, cv2.LINE_AA)
+        resized = cv2.resize(img, (140, 140), interpolation=cv2.INTER_NEAREST)
+        cv2.rectangle(resized, (0, 0), (76, 17), (20, 20, 20), -1)
+        cv2.putText(resized, label, (4, 12), cv2.FONT_HERSHEY_SIMPLEX, 0.38, (241, 241, 241), 1, cv2.LINE_AA)
         panels.append(resized)
 
     grid = np.vstack([np.hstack([panels[0], panels[1]]), np.hstack([panels[2], panels[3]])])
-    out_png = DOCS_PATCHES_DIR / f"{alert_id}.png"
-    cv2.imwrite(str(out_png), grid)
-    return f"patches/{alert_id}.png"
+    out_webp = DOCS_PATCHES_DIR / f"{alert_id}.webp"
+    cv2.imwrite(str(out_webp), grid, [cv2.IMWRITE_WEBP_QUALITY, 78])
+    return f"patches/{alert_id}.webp"
 
 
 def build_github_pages_bundle(
     zone_geojsons: list[Path] | None = None,
     audit_json: Path | None = None,
     neon_json: Path | None = None,
-    max_patches: int = 120,
+    max_patches: int = 10000,
     out_dir: Path | None = None,
     docs_data_dir: Path | None = None,
 ) -> Path:
-    """Merge all zone alerts + audit verdicts into docs/data/alerts_forensic.geojson."""
+    """Merge all zone alerts + audit verdicts into docs/data/alerts_forensic.geojson + 4-panel WebPs."""
     files = zone_geojsons or sorted(OUT_DIR.glob("alerts_*.geojson"))
     files = [f for f in files if f.name != "alerts_merged.geojson"]
-    # Excluir pilot_panguana del paquete consolidado cuando basin_huanuco ya cubre exactamente esa zona
     if zone_geojsons is None and any(f.name == "alerts_basin_huanuco.geojson" for f in files):
         files = [f for f in files if f.name != "alerts_pilot_panguana.geojson"]
 
@@ -138,7 +130,6 @@ def build_github_pages_bundle(
             neon_reviews[item["alert_id"]] = item
 
     merged_features: list[dict[str, Any]] = []
-
     for gf in files:
         if not gf.exists():
             continue
@@ -160,7 +151,6 @@ def build_github_pages_bundle(
 
             merged_features.append(feat)
 
-    # Priorizar alertas auditadas, categoría física (Amazonía + Andino/Árido), novedad 2026 y protección legal
     triage_order = {
         "MINERIA_ALUVIAL_CANDIDATA": 5,
         "POSIBLE_DRAGA_AISLADA": 5,
@@ -180,12 +170,12 @@ def build_github_pages_bundle(
     def _neon_tier(p: dict[str, Any]) -> int:
         nl = str(p.get("neon_label") or "")
         if not nl:
-            return 2  # Unaudited: middle tier
+            return 2
         if any(k in nl for k in ("FALSO_POSITIVO", "AGRICULTURA", "CHACRA", "PLATAFORMA_O_CHACRA")):
-            return 0  # Visually discarded -> send to bottom!
+            return 0
         if any(k in nl for k in ("CONFIRMADA", "CONFIRMADO", "POSIBLE_DRAGA", "DESMONTE", "INFRAESTRUCTURA", "PLATAFORMA")):
-            return 4  # Visually confirmed / high-priority finding -> TOP!
-        return 3  # Other reviewed (e.g. claro en ANP / inconcluso)
+            return 4
+        return 3
 
     def _priority(feat: dict[str, Any]) -> tuple[int, int, int, int, float]:
         p = feat.get("properties", {})
@@ -214,41 +204,64 @@ def build_github_pages_bundle(
 
     merged_features.sort(key=_priority, reverse=True)
 
-    # Limpiar fichas obsoletas antes de renderizar las top max_patches priorizadas
-    if max_patches > 0:
-        for old_png in DOCS_PATCHES_DIR.glob("*.png"):
-            old_png.unlink(missing_ok=True)
-
-    # Renderizar primero TODAS las auditadas (incluso descartes para transparencia en filtro "Solo revisadas")
-    # y luego el resto hasta max_patches en orden de prioridad.
-    render_order = [f for f in merged_features if f.get("properties", {}).get("opus_classification")] + [
-        f for f in merged_features if not f.get("properties", {}).get("opus_classification")
-    ]
     patch_count = 0
-    for feat in render_order:
-        if patch_count >= max_patches:
-            break
-        props = feat.get("properties", {})
-        aid = props.get("id", "")
-        zid = props.get("zone_id", "")
-        atype = props.get("alert_type", "")
-        if zid in ZONES and "lat" in props and "lon" in props:
+    if max_patches > 0:
+        import rasterio
+        from pyproj import Transformer
+
+        # Clean obsolete PNG/WebP files
+        for old_img in list(DOCS_PATCHES_DIR.glob("*.png")) + list(DOCS_PATCHES_DIR.glob("*.webp")):
+            old_img.unlink(missing_ok=True)
+
+        # Group features to render by zone_id so each GeoTIFF opens ONCE per zone (20x faster!)
+        to_render = merged_features[:max_patches]
+        by_zone: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for feat in to_render:
+            zid = feat.get("properties", {}).get("zone_id", "")
+            if zid in ZONES:
+                by_zone[zid].append(feat)
+
+        for zid, z_feats in by_zone.items():
             sar_tif = PROC_DIR / f"{zid}_sar_alerts.tif"
+            if not sar_tif.exists():
+                continue
             s2_tif = PROC_DIR / f"{zid}_s2_optical.tif"
             s2_base_tif = PROC_DIR / f"{zid}_s2_baseline.tif"
-            rel_patch = _render_4panel_patch(
-                aid,
-                zid,
-                atype,
-                float(props["lon"]),
-                float(props["lat"]),
-                sar_tif,
-                s2_tif,
-                s2_base_tif=s2_base_tif if s2_base_tif.exists() else None,
-            )
-            if rel_patch:
-                props["patch_url"] = rel_patch
-                patch_count += 1
+            is_arid = ZONES[zid].biome == "arid_andean"
+
+            sar_src = rasterio.open(sar_tif)
+            sar_tr = Transformer.from_crs("EPSG:4326", sar_src.crs, always_xy=True)
+            s2_src = rasterio.open(s2_tif) if s2_tif.exists() else None
+            s2_tr = Transformer.from_crs("EPSG:4326", s2_src.crs, always_xy=True) if s2_src else None
+            s2b_src = rasterio.open(s2_base_tif) if (is_arid and s2_base_tif.exists()) else None
+            s2b_tr = Transformer.from_crs("EPSG:4326", s2b_src.crs, always_xy=True) if s2b_src else None
+
+            try:
+                for feat in z_feats:
+                    props = feat.get("properties", {})
+                    if "lat" not in props or "lon" not in props:
+                        continue
+                    rel = _render_patch_from_open(
+                        props.get("id", ""),
+                        is_arid,
+                        props.get("alert_type", ""),
+                        float(props["lon"]),
+                        float(props["lat"]),
+                        sar_src,
+                        sar_tr,
+                        s2_src,
+                        s2_tr,
+                        s2b_src,
+                        s2b_tr,
+                    )
+                    props["patch_url"] = rel
+                    patch_count += 1
+            finally:
+                sar_src.close()
+                if s2_src:
+                    s2_src.close()
+                if s2b_src:
+                    s2b_src.close()
 
     def _round_coords(obj: Any) -> Any:
         if isinstance(obj, float):
@@ -280,7 +293,10 @@ def build_github_pages_bundle(
     (target_out_dir / "alerts_merged.geojson").write_text(compact_json, encoding="utf-8")
     docs_out = target_docs_data_dir / "alerts_forensic.geojson"
     docs_out.write_text(compact_json, encoding="utf-8")
-    print(f"Paquete GitHub Pages actualizado: {docs_out} ({len(merged_features)} alertas, {patch_count} fichas PNG, {docs_out.stat().st_size/1024/1024:.2f} MB)")
+    print(
+        f"Paquete actualizado: {docs_out} ({len(merged_features)} alertas, {patch_count} fichas WebP, "
+        f"{docs_out.stat().st_size/1024/1024:.2f} MB)"
+    )
     return docs_out
 
 

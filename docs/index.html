@@ -625,7 +625,6 @@
               <p class="card-legal">${escapeHtml(fmtLegal(p.legal_status))}</p>
               ${p.neon_label ? `<p class="card-verdict ${vClass}"><strong>${escapeHtml(fmtLabel(p.neon_label))}</strong>${p.neon_notes ? ` — ${escapeHtml(p.neon_notes)}` : ''}</p>` : ''}
               ${!p.neon_label && p.opus_rationale ? `<p class="card-verdict">${escapeHtml(p.opus_rationale)}</p>` : ''}
-              ${!p.patch_url ? `<p class="card-meta">Sin PNG pre-renderizado (solo las 120 alertas prioritarias generan ficha 4-panel).</p>` : ''}
               <div class="card-foot">
                 <button type="button" class="link-btn mono" onclick="window._focusAlert(${p.lat}, ${p.lon})">${p.lat}, ${p.lon}</button>
                 <a href="${gmaps}" target="_blank" rel="noopener noreferrer">Google Satélite ↗</a>
@@ -734,10 +733,9 @@
         syncZoomLayers();
 
         const gallery = document.getElementById('gallery');
-        const withPatchCount = filtered.filter(f => Boolean(f.properties?.patch_url)).length;
         const slice = filtered.slice(0, visibleLimit);
         document.getElementById('gallery-count').textContent =
-          `Mostrando ${slice.length} de ${filtered.length.toLocaleString('es-PE')} (${withPatchCount} con imagen 4-panel · clic en el mapa para inspeccionar cualquiera)`;
+          `Mostrando ${slice.length} de ${filtered.length.toLocaleString('es-PE')} · clic en cualquier punto del mapa para ver sus 4 paneles`;
 
         const loadMoreWrap = document.getElementById('load-more-wrap');
         loadMoreWrap.hidden = slice.length >= filtered.length;
