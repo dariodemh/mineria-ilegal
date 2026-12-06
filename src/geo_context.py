@@ -66,6 +66,17 @@ FALLBACK_PORTS_PERU: list[dict[str, Any]] = [
     {"name": "Secocha", "lat": -15.9790, "lon": -73.1780, "kind": "town"},
     {"name": "Nasca", "lat": -14.8310, "lon": -74.9380, "kind": "city"},
     {"name": "Ingenio", "lat": -14.6470, "lon": -75.0560, "kind": "town"},
+    # Nuevos corredores v1.2
+    {"name": "Huepetuhe", "lat": -12.9900, "lon": -70.5200, "kind": "town"},
+    {"name": "Delta 1 / Pukiri", "lat": -12.7850, "lon": -70.4500, "kind": "town"},
+    {"name": "Yutupis (Río Santiago)", "lat": -4.1600, "lon": -77.8100, "kind": "village_port"},
+    {"name": "Huamachuco", "lat": -7.8120, "lon": -78.0480, "kind": "city"},
+    {"name": "Quiruvilca", "lat": -7.9920, "lon": -78.3130, "kind": "town"},
+    {"name": "Cajabamba", "lat": -7.6240, "lon": -78.0460, "kind": "city"},
+    {"name": "Suyo", "lat": -4.5130, "lon": -80.0030, "kind": "town"},
+    {"name": "Las Lomas", "lat": -4.6530, "lon": -80.2460, "kind": "town"},
+    {"name": "Chala", "lat": -15.8600, "lon": -74.2490, "kind": "town"},
+    {"name": "Relave (Ayacucho)", "lat": -15.6910, "lon": -74.0000, "kind": "town"},
 ]
 
 

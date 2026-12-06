@@ -50,6 +50,32 @@ HIGH_PROTECTION_KEYS = (
 
 _LEGAL_CACHE: dict[str, list[tuple[str, gpd.GeoDataFrame]]] = {}
 _AMW_CACHE: dict[str, gpd.GeoDataFrame | None] = {}
+_REF_POINTS_CACHE: dict[tuple[str, str], gpd.GeoDataFrame | None] = {}
+
+
+def _load_ref_points(filename: str, target_crs: str) -> gpd.GeoDataFrame | None:
+    """Load and cache optional point reference GeoJSONs from data/reference/ (REINFO, Pasivos, Airstrips)."""
+    key = (filename, target_crs)
+    if key in _REF_POINTS_CACHE:
+        return _REF_POINTS_CACHE[key]
+    path = REF_DIR / filename
+    if not path.exists():
+        _REF_POINTS_CACHE[key] = None
+        return None
+    try:
+        gdf = gpd.read_file(path)
+        if gdf.empty:
+            _REF_POINTS_CACHE[key] = None
+            return None
+        if gdf.crs is None:
+            gdf = gdf.set_crs("EPSG:4326")
+        gdf_utm = gdf.to_crs(target_crs)
+        _REF_POINTS_CACHE[key] = gdf_utm
+        return gdf_utm
+    except Exception as exc:
+        print(f"[legal_overlay] Aviso: no se pudo leer {filename}: {exc}")
+        _REF_POINTS_CACHE[key] = None
+        return None
 
 
 def _load_legal_layers(target_crs: str) -> list[tuple[str, gpd.GeoDataFrame]]:
@@ -591,6 +617,56 @@ def vectorize_and_tag_alerts(
         gdf_utm["near_port"] = near_flags
         gdf_utm["dist_to_port_m"] = dist_list
         gdf_utm["nearest_port_name"] = name_list
+
+    # Cross-check against official MINEM REINFO declarations (within 500 m; aggregate counts only, no personal data)
+    reinfo_utm = _load_ref_points("minem_reinfo_corridors.geojson", str(crs))
+    gdf_utm["reinfo_nearby"] = False
+    gdf_utm["reinfo_count_500m"] = 0
+    gdf_utm["reinfo_dist_m"] = None
+    if reinfo_utm is not None and not reinfo_utm.empty:
+        r_near, r_cnt, r_dist = [], [], []
+        for geom in gdf_utm.geometry:
+            buf = geom.buffer(500.0)
+            cidx = list(reinfo_utm.sindex.intersection(buf.bounds))
+            if cidx:
+                sub = reinfo_utm.iloc[cidx]
+                dists = [geom.distance(g) for g in sub.geometry]
+                in_500 = [d for d in dists if d <= 500.0]
+                if in_500:
+                    r_near.append(True)
+                    r_cnt.append(len(in_500))
+                    r_dist.append(round(float(min(in_500)), 1))
+                    continue
+            r_near.append(False)
+            r_cnt.append(0)
+            r_dist.append(None)
+        gdf_utm["reinfo_nearby"] = r_near
+        gdf_utm["reinfo_count_500m"] = r_cnt
+        gdf_utm["reinfo_dist_m"] = r_dist
+
+    # Cross-check against official MINEM Pasivos Ambientales Mineros (within 300 m)
+    pasivos_utm = _load_ref_points("minem_pasivos_corridors.geojson", str(crs))
+    gdf_utm["pasivo_nearby"] = False
+    if pasivos_utm is not None and not pasivos_utm.empty:
+        p_near = []
+        for geom in gdf_utm.geometry:
+            buf = geom.buffer(300.0)
+            cidx = list(pasivos_utm.sindex.intersection(buf.bounds))
+            hit = bool(cidx and any(geom.distance(g) <= 300.0 for g in pasivos_utm.iloc[cidx].geometry))
+            p_near.append(hit)
+        gdf_utm["pasivo_nearby"] = p_near
+
+    # Distance to nearest clandestine Amazonian airstrip (Earthrise/AMW MIT dataset, within 25 km)
+    gdf_utm["airstrip_dist_km"] = None
+    if zone.biome == "amazonia":
+        air_utm = _load_ref_points("amw_airstrips_peru.geojson", str(crs))
+        if air_utm is not None and not air_utm.empty:
+            air_geoms = list(air_utm.geometry)
+            a_dists = []
+            for geom in gdf_utm.geometry:
+                d_km = min(geom.distance(ag) for ag in air_geoms) / 1000.0
+                a_dists.append(round(float(d_km), 1) if d_km <= 25.0 else None)
+            gdf_utm["airstrip_dist_km"] = a_dists
 
     # Local RTX 5060 PyTorch CNN scoring (Earthrise / Amazon Mining Watch MIT weights) for Amazonia zones
     gdf_utm["cnn_mining_prob"] = None

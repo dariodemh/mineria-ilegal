@@ -108,7 +108,21 @@ ZONES: dict[str, ZoneConfig] = {
         utm_crs="EPSG:32719",
         biome="amazonia",
     ),
-    # --- 4 Corredores Andinos / Áridos (Motor paralelo ΔVV+ + S2 relaveras/desmontes) ---
+    "basin_huepetuhe": ZoneConfig(
+        zone_id="basin_huepetuhe",
+        display_name="Madre de Dios — Huepetuhe / Pukiri / Caychive",
+        bbox_wgs84=(-70.6500, -13.0500, -70.2000, -12.6600),
+        utm_crs="EPSG:32719",
+        biome="amazonia",
+    ),
+    "basin_santiago": ZoneConfig(
+        zone_id="basin_santiago",
+        display_name="Amazonas — Río Santiago / Galilea (Territorio Wampis)",
+        bbox_wgs84=(-77.9800, -4.2400, -77.5500, -3.8200),
+        utm_crs="EPSG:32717",
+        biome="amazonia",
+    ),
+    # --- 8 Corredores Andinos / Áridos (Motor paralelo ΔVV+ + DEM 30m + S2 relaveras/desmontes) ---
     "arid_ananea": ZoneConfig(
         zone_id="arid_ananea",
         display_name="Puno — Ananea / La Rinconada (Puna Altiplánica)",
@@ -123,10 +137,38 @@ ZONES: dict[str, ZoneConfig] = {
         utm_crs="EPSG:32718",
         biome="arid_andean",
     ),
+    "arid_huamachuco": ZoneConfig(
+        zone_id="arid_huamachuco",
+        display_name="La Libertad — Huamachuco / Cerro El Toro / Quiruvilca",
+        bbox_wgs84=(-78.3200, -8.0400, -77.9200, -7.7500),
+        utm_crs="EPSG:32718",
+        biome="arid_andean",
+    ),
+    "arid_algamarca": ZoneConfig(
+        zone_id="arid_algamarca",
+        display_name="Cajamarca — Cajabamba / Algamarca",
+        bbox_wgs84=(-78.3000, -7.7000, -78.0000, -7.4500),
+        utm_crs="EPSG:32717",
+        biome="arid_andean",
+    ),
+    "arid_suyo": ZoneConfig(
+        zone_id="arid_suyo",
+        display_name="Piura — Suyo / Las Lomas / Sapillica",
+        bbox_wgs84=(-80.2800, -4.7600, -79.9200, -4.4400),
+        utm_crs="EPSG:32717",
+        biome="arid_andean",
+    ),
     "arid_secocha": ZoneConfig(
         zone_id="arid_secocha",
         display_name="Arequipa — Secocha / Camaná (Desierto Sur)",
         bbox_wgs84=(-73.2800, -16.0800, -73.0200, -15.8500),
+        utm_crs="EPSG:32718",
+        biome="arid_andean",
+    ),
+    "arid_chala": ZoneConfig(
+        zone_id="arid_chala",
+        display_name="Arequipa / Ayacucho — Chala / Relave / Calpa",
+        bbox_wgs84=(-74.4500, -16.1200, -73.8500, -15.6200),
         utm_crs="EPSG:32718",
         biome="arid_andean",
     ),

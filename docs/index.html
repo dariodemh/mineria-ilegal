@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minería ilegal en el Perú — Dario Morales</title>
-<meta name="description" content="Monitoreo satelital abierto de minería ilegal en 14 corredores amazónicos y andinos del Perú.">
+<meta name="description" content="Monitoreo satelital abierto de minería ilegal en 20 corredores amazónicos y andinos del Perú.">
 <link rel="icon" type="image/png" href="https://dariomorales.com/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Minería ilegal en el Perú">
-<meta property="og:description" content="Monitoreo satelital abierto sobre 14 corredores amazónicos y andinos del Perú.">
+<meta property="og:description" content="Monitoreo satelital abierto sobre 20 corredores amazónicos y andinos del Perú.">
 <meta property="og:url" content="https://mineria.dariomorales.com/">
 <meta property="og:image" content="https://dariomorales.com/og.jpg">
 <link rel="canonical" href="https://mineria.dariomorales.com/">
@@ -337,7 +337,7 @@
 
   <h1>Minería ilegal en el Perú</h1>
   <p class="lead">
-    Detección satelital abierta con radar (Sentinel-1), óptico (Sentinel-2), pendiente topográfica (Copernicus DEM 30 m) y clasificador CNN (Earthrise / Amazon Mining Watch, MIT) sobre 14 corredores amazónicos y andinos, cruzada con áreas protegidas, comunidades nativas, catastro minero y zonas arqueológicas.
+    Detección satelital abierta con radar (Sentinel-1), óptico (Sentinel-2), pendiente topográfica (Copernicus DEM 30 m) y clasificador CNN (Earthrise / Amazon Mining Watch, MIT) sobre 20 corredores amazónicos y andinos, cruzada con SERNANP, comunidades nativas, catastro minero, REINFO (MINEM), concesiones forestales (SERFOR) y zonas arqueológicas.
   </p>
 
   <section class="stats" aria-label="Resumen">
@@ -371,31 +371,37 @@
     <div class="field">
       <label for="filter-biome">Región</label>
       <select id="filter-biome">
-        <option value="all">Todo el Perú (14 corredores)</option>
-        <option value="amazonia">Amazonía y selva alta (10)</option>
-        <option value="arid_andean">Andes y desierto (4)</option>
+        <option value="all">Todo el Perú (20 corredores)</option>
+        <option value="amazonia">Amazonía y selva alta (12)</option>
+        <option value="arid_andean">Andes y costa árida (8)</option>
       </select>
     </div>
     <div class="field">
       <label for="filter-zone">Corredor</label>
       <select id="filter-zone">
         <option value="all">Todos</option>
-        <optgroup label="Amazonía y selva alta">
+        <optgroup label="Amazonía y selva alta (12)">
           <option value="basin_huanuco">Huánuco — Yuyapichis / Pachitea</option>
           <option value="basin_ucayali">Ucayali — Aguaytía / Curimaná</option>
           <option value="basin_condorcanqui">Amazonas — Condorcanqui (Cenepa)</option>
+          <option value="basin_santiago">Amazonas — Río Santiago / Galilea (Wampis)</option>
           <option value="basin_nanay">Loreto — Río Nanay</option>
           <option value="basin_putumayo">Loreto — Putumayo / Yaguas</option>
           <option value="basin_tigre">Loreto — Río Tigre / Corrientes</option>
           <option value="basin_lapampa">Madre de Dios — La Pampa / Malinowski</option>
+          <option value="basin_huepetuhe">Madre de Dios — Huepetuhe / Pukiri</option>
           <option value="basin_pariamanu">Madre de Dios — Pariamanu / Amarakaeri</option>
           <option value="basin_palcazu">Pasco — Palcazú / Oxapampa</option>
           <option value="basin_camanti">Cusco / Puno — Camanti / Inambari</option>
         </optgroup>
-        <optgroup label="Andes y desierto">
+        <optgroup label="Andes y costa árida (8)">
           <option value="arid_ananea">Puno — Ananea / La Rinconada</option>
           <option value="arid_pataz">La Libertad — Pataz / Parcoy</option>
+          <option value="arid_huamachuco">La Libertad — Huamachuco / Cerro El Toro</option>
+          <option value="arid_algamarca">Cajamarca — Cajabamba / Algamarca</option>
+          <option value="arid_suyo">Piura — Suyo / Las Lomas / Sapillica</option>
           <option value="arid_secocha">Arequipa — Secocha / Camaná</option>
+          <option value="arid_chala">Arequipa / Ayacucho — Chala / Relave / Calpa</option>
           <option value="arid_nasca">Ica / Ayacucho — Nasca / Ingenio</option>
         </optgroup>
       </select>
@@ -426,10 +432,12 @@
       </select>
     </div>
     <div class="field">
-      <label for="filter-audit">Revisión / CNN</label>
+      <label for="filter-audit">Filtro avanzado</label>
       <select id="filter-audit">
         <option value="all">Todas</option>
         <option value="cnn_high">CNN minería ≥ 65% (Amazonía)</option>
+        <option value="reinfo_yes">Con REINFO cercano (≤ 500 m)</option>
+        <option value="reinfo_no_catastro">Sin REINFO ni Catastro Minero</option>
         <option value="audited">Solo revisadas</option>
         <option value="with_patch">Con ficha visual</option>
       </select>
@@ -473,8 +481,8 @@
         <p>Copernicus DEM 30 m filtra laderas escarpadas para suprimir falsos positivos por layover SAR y deslizamientos en selva alta y sierra. En Amazonía, el clasificador CNN abierto de Earthrise / Amazon Mining Watch (MIT) evalúa cada parche RGB+NIR para distinguir frentes mineros de chacras o palma.</p>
       </div>
       <div>
-        <p><strong>Cruce legal e histórico</strong></p>
-        <p>Cada polígono se cruza contra capas públicas de SERNANP, Comunidades Nativas, Catastro Minero de INGEMMET, SIGDA (Ministerio de Cultura) y el catálogo histórico de Amazon Mining Watch.</p>
+        <p><strong>Cruce legal, REINFO e histórico</strong></p>
+        <p>Cada polígono se cruza contra capas públicas de SERNANP, Comunidades Nativas, Catastro Minero de INGEMMET, padrón REINFO y Pasivos Ambientales del MINEM (solo agregados geográficos, sin datos personales), Corredor Minero de Madre de Dios (D.L. 1100), Concesiones Forestales (SERFOR), SIGDA y Amazon Mining Watch.</p>
       </div>
     </div>
   </details>
@@ -503,7 +511,7 @@
       <strong>Alcance y límites.</strong> Estas detecciones son alertas satelitales indicativas (10 m de resolución) para priorizar verificación técnica, periodística o en campo. No constituyen prueba judicial ni imputación contra personas, comunidades o titulares mineros. La superposición con el Catastro Minero es referencial y no acredita vigencia ni autorización de actividades.
     </p>
     <p>
-      Datos y modelos abiertos: Copernicus Sentinel-1, Sentinel-2, Copernicus DEM 30 m, JRC Global Surface Water y ESA WorldCover vía Microsoft Planetary Computer; catálogo y pesos CNN MIT de <a href="https://github.com/earthrise-media/mining-detector" target="_blank" rel="noopener noreferrer">Earthrise / Amazon Mining Watch</a>; capas públicas de SERNANP, INGEMMET y Ministerio de Cultura (SIGDA). Código bajo licencia <a href="https://github.com/dariodemh/mineria-ilegal/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>.
+      Datos y modelos abiertos: Copernicus Sentinel-1, Sentinel-2, Copernicus DEM 30 m, JRC Global Surface Water y ESA WorldCover vía Microsoft Planetary Computer; catálogo, pistas y pesos CNN MIT de <a href="https://github.com/earthrise-media/mining-detector" target="_blank" rel="noopener noreferrer">Earthrise / Amazon Mining Watch</a>; capas públicas de SERNANP, INGEMMET/GEOCATMIN (Catastro Minero, REINFO, Pasivos Ambientales, Corredor Minero D.L. 1100), SERFOR y Ministerio de Cultura (SIGDA). Código bajo licencia <a href="https://github.com/dariodemh/mineria-ilegal/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>.
     </p>
   </footer>
 
@@ -554,7 +562,7 @@
 
       function fmtLegal(raw) {
         if (!raw || raw === 'FUERA_DE_CAPAS_LEGALES') return 'Fuera de capas cargadas';
-        return String(raw)
+        const parts = String(raw)
           .replace(/sernanp_anp_nacional_definitiva/g, 'ANP Nacional')
           .replace(/sernanp_zona_amortiguamiento/g, 'Zona de Amortiguamiento')
           .replace(/sernanp_acp_privada/g, 'ACP')
@@ -566,8 +574,15 @@
           .replace(/sernanp_bosques_protectores/g, 'Bosque Protector')
           .replace(/sernanp_ecosistemas_fragiles/g, 'Ecosistema Frágil')
           .replace(/sernanp_qhapaq_nan/g, 'Qhapaq Ñan')
+          .replace(/ingemmet_catastro_minero_v12_ext/g, 'Catastro Minero')
           .replace(/ingemmet_catastro_minero/g, 'Catastro Minero')
-          .replace(/sigda_monumentos_arqueologicos/g, 'Zona Arqueológica (SIGDA)');
+          .replace(/minem_corredor_minero_mdd/g, 'Corredor Minero MDD (D.L. 1100)')
+          .replace(/serfor_concesiones_forestales/g, 'Concesión Forestal (SERFOR)')
+          .replace(/sigda_monumentos_arqueologicos/g, 'Zona Arqueológica (SIGDA)')
+          .split(' | ')
+          .map(s => s.trim())
+          .filter(Boolean);
+        return [...new Set(parts)].join(' | ');
       }
 
       function escapeHtml(s) {
@@ -674,6 +689,15 @@
         if (p.slope_deg != null && p.elevation_m != null) {
           parts.push(`Topografía: pendiente ${p.slope_deg}° a ${Math.round(p.elevation_m)} m s. n. m.`);
         }
+        if (p.reinfo_nearby) {
+          parts.push(`Registra ${p.reinfo_count_500m || 1} declaración(es) REINFO del MINEM a ${Math.round(p.reinfo_dist_m || 0)} m (referencial; no acredita vigencia).`);
+        }
+        if (p.pasivo_nearby) {
+          parts.push('Cercano a un Pasivo Ambiental Minero inventariado por el MINEM (≤ 300 m).');
+        }
+        if (p.airstrip_dist_km != null) {
+          parts.push(`A ${p.airstrip_dist_km} km de una pista clandestina registrada en Amazon Mining Watch.`);
+        }
 
         if (p.novelty_status === 'POSIBLE_FOCO_NUEVO_2026') {
           parts.push('No figura en el catálogo histórico de Amazon Mining Watch.');
@@ -725,6 +749,8 @@
             ['Distancia al río', p.dist_to_river_m != null ? `${Math.round(p.dist_to_river_m).toLocaleString('es-PE')} m` : '—'],
             ['Poblado / puerto cercano', p.dist_to_port_m != null ? `${(p.dist_to_port_m / 1000).toFixed(1)} km (${p.nearest_port_name || 'ref.'})` : '—'],
             ['Cruce Amazon Mining Watch', fmtLabel(p.novelty_status || '—')],
+            ['REINFO MINEM (≤ 500 m)', p.reinfo_nearby ? `Sí (${p.reinfo_count_500m || 1} · ${Math.round(p.reinfo_dist_m || 0)} m)` : 'Sin registro ≤ 500 m'],
+            ['Pasivo Ambiental / Pista AMW', [p.pasivo_nearby ? 'Pasivo MINEM ≤ 300 m' : null, p.airstrip_dist_km != null ? `Pista AMW a ${p.airstrip_dist_km} km` : null].filter(Boolean).join(' · ') || '—'],
             ['Capas legales / patrimonio', fmtLegal(p.legal_status)]
           ];
           detailGrid = `<div class="detail-grid">${items.map(([k, v]) => `<div class="detail-item"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('')}</div>`;
@@ -784,6 +810,11 @@
           }
           if (nVal !== 'all' && p.novelty_status !== nVal) return false;
           if (aVal === 'cnn_high' && (p.cnn_mining_prob == null || Number(p.cnn_mining_prob) < 0.65)) return false;
+          if (aVal === 'reinfo_yes' && !p.reinfo_nearby) return false;
+          if (aVal === 'reinfo_no_catastro') {
+            const leg = String(p.legal_status || '').toLowerCase();
+            if (p.reinfo_nearby || leg.includes('catastro_minero') || leg.includes('concesiones_mineras')) return false;
+          }
           if (aVal === 'audited' && !p.opus_classification && !p.neon_label) return false;
           if (aVal === 'with_patch' && !p.patch_url) return false;
           return true;
@@ -890,6 +921,7 @@
           'id', 'zone_id', 'zone_name', 'biome', 'pre_triage_class', 'confidence_score',
           'cnn_mining_prob', 'area_ha', 'delta_vh_db', 's2_bsi', 's2_ndti', 's2_ndwi_p90',
           'slope_deg', 'elevation_m', 'rectangularity', 'dist_to_river_m',
+          'reinfo_nearby', 'reinfo_count_500m', 'reinfo_dist_m', 'pasivo_nearby', 'airstrip_dist_km',
           'legal_status', 'novelty_status', 'neon_label', 'lat', 'lon'
         ];
         const esc = v => {

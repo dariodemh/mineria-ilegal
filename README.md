@@ -2,9 +2,9 @@
 
 Pipeline **Open Source (MIT)** de teledetección forense reproducible, diseñado para ejecutarse a **costo \$0** en una laptop con GPU (ej. **RTX 5060 8 GB VRAM + 24 GB RAM**) y desplegado en **[mineria.dariomorales.com](https://mineria.dariomorales.com)**.
 
-Cubre **dos biomas con motores físicos independientes** a lo largo de **14 corredores críticos del Perú**:
-- **Motor Amazónico (`src/gpu_detectors.py`) — 10 cuencas:** Huánuco (Yuyapichis/Pachitea), Ucayali (Aguaytía/Curimaná), Amazonas (Condorcanqui/Cenepa), Loreto (Nanay, Putumayo/Yaguas, Tigre), Madre de Dios (La Pampa/Malinowski, Pariamanu/Amarakaeri), Pasco (Palcazú) y Cusco/Puno (Camanti/San Gabán).
-- **Motor Paralelo Andino / Árido (`src/arid_detector.py`) — 4 corredores:** Puno (Ananea/La Rinconada), La Libertad (Pataz/Parcoy), Arequipa (Secocha/Camaná) e Ica/Ayacucho (Nasca/Ingenio).
+Cubre **dos biomas con motores físicos independientes** a lo largo de **20 corredores críticos del Perú**:
+- **Motor Amazónico (`src/gpu_detectors.py`) — 12 cuencas:** Huánuco (Yuyapichis/Pachitea), Ucayali (Aguaytía/Curimaná), Amazonas (Condorcanqui/Cenepa y Río Santiago/Galilea), Loreto (Nanay, Putumayo/Yaguas, Tigre), Madre de Dios (La Pampa/Malinowski, Huepetuhe/Pukiri y Pariamanu/Amarakaeri), Pasco (Palcazú) y Cusco/Puno (Camanti/San Gabán).
+- **Motor Paralelo Andino / Árido (`src/arid_detector.py`) — 8 corredores:** Puno (Ananea/La Rinconada), La Libertad (Pataz/Parcoy y Huamachuco/Cerro El Toro), Cajamarca (Cajabamba/Algamarca), Piura (Suyo/Las Lomas), Arequipa/Ayacucho (Secocha/Camaná y Chala/Relave/Calpa) e Ica/Ayacucho (Nasca/Ingenio).
 
 ---
 
@@ -23,8 +23,8 @@ Cubre **dos biomas con motores físicos independientes** a lo largo de **14 corr
    - **Clasificador CNN Earthrise / Amazon Mining Watch (`44px_v2.6_rgb_ir`, licencia MIT):** portado a PyTorch puro (`src/mining_cnn.py`, sin dependencia de TensorFlow) con aumentación de 4 rotaciones (TTA) en RTX 5060 CUDA. Recupera el canal NIR desde `NDWI` y evalúa cada alerta amazónica (`cnn_mining_prob`, `0–1`) para degradar automáticamente chacras y palma aceitera seca mientras preserva el 100% de los frentes mineros validados.
 5. **Cruce legal, patrimonio, topografía y novedad (`src/legal_overlay.py`):**
    - Registra elevación (`m`), pendiente (`°`), puntaje compuesto de confianza (`0–100`) y probabilidad CNN en cada polígono.
-   - Cruce espacial contra capas oficiales del Estado peruano en `data/legal/`: **SERNANP** (ANP Nacionales, Zonas Reservadas, ACR, ACP, Zonas de Amortiguamiento, Ecosistemas Frágiles, Bosques Protectores), **Comunidades Nativas**, **Reservas Indígenas/PIACI**, **Catastro Minero INGEMMET (Zonas 17S/18S/19S)**, **Qhapaq Ñan** y **Monumentos Arqueológicos SIGDA (Ministerio de Cultura)**.
-   - **Cruce de novedad contra Amazon Mining Watch:** contrasta cada alerta amazónica 2026 con los polígonos históricos abiertos de Earth Genome / Amazon Mining Watch (`data/reference/`) para etiquetar `POSIBLE_FOCO_NUEVO_2026` vs `FOCO_CONOCIDO_EN_EXPANSION`.
+   - Cruce espacial contra capas oficiales del Estado peruano en `data/legal/` y `data/reference/`: **SERNANP** (ANP Nacionales, Zonas Reservadas, ACR, ACP, Zonas de Amortiguamiento, Ecosistemas Frágiles, Bosques Protectores), **Comunidades Nativas**, **Reservas Indígenas/PIACI**, **Catastro Minero INGEMMET**, **padrón georreferenciado REINFO (MINEM, agregados ≤ 500 m sin datos personales)**, **Corredor Minero de Madre de Dios (D.L. 1100)**, **Pasivos Ambientales Mineros (MINEM)**, **Concesiones Forestales (SERFOR)**, **Qhapaq Ñan** y **Monumentos Arqueológicos SIGDA (Ministerio de Cultura)**.
+   - **Cruce de novedad y pistas clandestinas (Amazon Mining Watch):** contrasta cada alerta amazónica 2026 con los polígonos históricos abiertos de Earth Genome / Amazon Mining Watch (`POSIBLE_FOCO_NUEVO_2026` vs `FOCO_CONOCIDO_EN_EXPANSION`) y mide proximidad a pistas clandestinas amazónicas registradas.
 6. **Juez determinista (`src/eval_benchmark.py`):** bloquea el escalado hasta que el piloto en **ACP Panguana / Río Yuyapichis** (verdad de campo independiente 5+5 verificada en Sentinel-2 2024 vs 2026) alcance `Recall >= 0.85` y `FPR <= 0.05` (resultado actual: **`Recall = 1.0`, `FPR = 0.0`**).
 7. **Auditoría escéptica y visor estático (`src/claude_audit.py`, `src/dossier_builder.py`, `docs/`):** genera fichas visuales 4-panel WebP para todas las alertas y el visor interactivo Leaflet (`docs/index.html`) con filtro por probabilidad CNN y exportación CSV filtrada.
 
@@ -76,6 +76,7 @@ python -m http.server 8080 -d docs
 - **Superposición legal:** el cruce con Catastro Minero INGEMMET es referencial (no sustituye la verificación registral de vigencia/REINFO ni autorizaciones de inicio de actividades).
 - **Dragas pequeñas de madera:** a 10 m de resolución Sentinel-1, CA-CFAR detecta bien dragas medianas/grandes con casco o techo metálico y agrupaciones de balsas, pero puede omitir embarcaciones artesanales pequeñas de madera o pegadas al follaje ribereño.
 - **Minería subterránea árida:** el módulo Andino/Árido detecta **relaveras, pozas de cianuración, desmontes, plantas de beneficio y campamentos nuevos**; las bocaminas subterráneas pequeñas (<10 m) sin remoción superficial no son visibles desde sensores de 10 m.
+- **Por qué `44px_v2.6_rgb_ir` y no `48px_v4.22-CNN800kc` todavía:** se evaluó empíricamente `48px_v4.22-CNN800kc` (mayo 2026, 13 bandas Sentinel-2 **L1C**) portado a PyTorch sobre las 12 bandas gratuitas de `sentinel-2-l2a` en Planetary Computer (+ `B10` sintético). Sus 9 capas `BatchNormalization` están calibradas estrictamente a reflectancia TOA (`COPERNICUS/S2_HARMONIZED` en GEE) y colapsaron a `0.000` por *domain shift* `L1C → L2A`; por otro lado, `sentinel-2-l1c` en AWS es *Requester Pays* y CDSE/GEE exigen credenciales OAuth, lo cual rompería la ejecución reproducible a costo \$0 sin API keys. En cambio, `44px_v2.6_rgb_ir` corre en <1 s/cuenca sobre los compuestos L2A ya cacheados y obtuvo **12/12 recall** en frentes mineros confirmados. **Para integrar `v4.22` en v1.3+** se requiere o bien un conector opcional a `S2 L1C` (Copernicus Data Space / GEE con credenciales del usuario) o re-calibración (*BatchNorm adaptation / fine-tuning*) de `v4.22` sobre `sentinel-2-l2a`.
 
 ---
 
@@ -85,6 +86,7 @@ python -m http.server 8080 -d docs
 - **Agregar una nueva cuenca o zona:** añade una entrada `ZoneConfig` en `config.py` (`bbox_wgs84`, `utm_crs`, `biome`) y abre un Pull Request.
 - **Ampliar verdad de campo:** agrega coordenadas verificadas (positivos y negativos difíciles) en `src/eval_benchmark.py`.
 - **Reportar falsos positivos o verificaciones en campo:** abre un Issue indicando el `alert_id` y la evidencia óptica/geográfica.
+- **Integrar `48px_v4.22-CNN800kc` (13 bandas L1C):** PRs bienvenidos para un conector opcional a Sentinel-2 L1C (CDSE/GEE) o adaptación de *BatchNorm* sobre L2A en `src/mining_cnn.py`.
 
 ---
 
@@ -93,6 +95,6 @@ python -m http.server 8080 -d docs
 - **Sentinel-1 RTC, Sentinel-2 L2A, Copernicus DEM 30 m (`cop-dem-glo-30`), JRC Global Surface Water y ESA WorldCover 10 m:** Copernicus / ESA / EC JRC vía [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/).
 - **Catálogo histórico y pesos CNN (MIT):** [Amazon Mining Watch](https://amazonminingwatch.org/) y [`earthrise-media/mining-detector`](https://github.com/earthrise-media/mining-detector) (Earth Genome / Pulitzer Center / Amazon Conservation).
 - **Inspiración de enmascaramiento topográfico SAR:** [`SERVIR-Amazonia/rami-peru`](https://github.com/SERVIR-Amazonia/rami-peru).
-- **Capas oficiales del Perú:** SERNANP (ANP, ACR, ACP, Zonas de Amortiguamiento, Comunidades Nativas, Reservas Indígenas, Qhapaq Ñan, Ecosistemas Frágiles), INGEMMET (Catastro Minero) y Ministerio de Cultura (SIGDA — Monumentos Arqueológicos).
+- **Capas oficiales del Perú:** SERNANP (ANP, ACR, ACP, Zonas de Amortiguamiento, Comunidades Nativas, Reservas Indígenas, Qhapaq Ñan, Ecosistemas Frágiles), INGEMMET / GEOCATMIN (Catastro Minero, padrón REINFO, Pasivos Ambientales Mineros, Corredor Minero de Madre de Dios D.L. 1100), SERFOR (Concesiones Forestales) y Ministerio de Cultura (SIGDA — Monumentos Arqueológicos).
 
 Publicado bajo licencia **[MIT](LICENSE)** — Proyecto mantenido por [Dario Morales](https://dariomorales.com).

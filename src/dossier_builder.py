@@ -105,7 +105,7 @@ def build_github_pages_bundle(
     zone_geojsons: list[Path] | None = None,
     audit_json: Path | None = None,
     neon_json: Path | None = None,
-    max_patches: int = 10000,
+    max_patches: int = 15000,
     out_dir: Path | None = None,
     docs_data_dir: Path | None = None,
 ) -> Path:
