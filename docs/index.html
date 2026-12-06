@@ -266,6 +266,32 @@
   }
   .link-btn:hover { color: var(--link-hover); text-decoration: underline; }
 
+  .selected-wrap {
+    margin-top: 1.5rem;
+    border: 1px solid var(--link);
+    border-radius: 6px;
+    background: var(--surface);
+    padding: 0.9rem 1rem;
+  }
+  .selected-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--link);
+  }
+  .selected-wrap .card { border: 0; background: transparent; flex-direction: row; flex-wrap: wrap; gap: 1rem; }
+  .selected-wrap .card img { width: 280px; max-width: 100%; height: 280px; border: 1px solid var(--border); border-radius: 4px; }
+  .selected-wrap .card-body { padding: 0; min-width: 240px; }
+
+  .load-more-wrap {
+    margin-top: 1.25rem;
+    text-align: center;
+  }
+
   .empty {
     grid-column: 1 / -1;
     border: 1px dashed var(--border);
@@ -418,8 +444,8 @@
         <p>Atraviesa nubes. En Amazonía, las zonas oscuras muestran pérdida persistente de bosque entre 2024 y 2026. En Andes y desierto, las zonas claras muestran nuevas estructuras, plantas o desmontes.</p>
       </div>
       <div>
-        <p><strong>Dragas o relaveras (arriba derecha)</strong></p>
-        <p>En ríos amazónicos resalta ecos metálicos sobre el agua (posibles dragas). En zonas andino-áridas marca nuevas pozas o relaveras detectadas por agua reciente.</p>
+        <p><strong>Panel superior derecho</strong></p>
+        <p>En dragas y relaveras muestra la máscara exacta detectada (<code>CFAR VV</code> / <code>Relavera</code>). En las demás alertas muestra el índice real de suelo desnudo (<code>S2 BSI</code> en Amazonía) o la imagen óptica previa <code>S2 2024</code> (en Andes/Desierto) para comparar antes y después.</p>
       </div>
       <div>
         <p><strong>Óptico y turbidez (abajo)</strong></p>
@@ -432,12 +458,23 @@
     </div>
   </details>
 
+  <section id="selected-section" class="selected-wrap" hidden>
+    <div class="selected-head">
+      <span>Alerta seleccionada en el mapa</span>
+      <button id="btn-clear-sel" type="button" class="link-btn">Cerrar</button>
+    </div>
+    <div id="selected-card"></div>
+  </section>
+
   <section>
     <div class="gallery-head">
       <h2>Fichas visuales</h2>
       <span id="gallery-count" class="gallery-count"></span>
     </div>
     <div id="gallery" class="gallery"></div>
+    <div id="load-more-wrap" class="load-more-wrap" hidden>
+      <button id="btn-load-more" type="button" class="ctrl-btn">Mostrar más fichas</button>
+    </div>
   </section>
 
   <footer>
@@ -465,6 +502,8 @@
       L.control.layers({ 'Satélite': esriSat, 'Mapa (ríos y pueblos)': osmMap }, null, { position: 'topright' }).addTo(map);
 
       const ZOOM_POLYGON_THRESHOLD = 13;
+      const PAGE_SIZE = 36;
+      let visibleLimit = PAGE_SIZE;
       let allFeatures = [];
       let polygonLayer = L.featureGroup().addTo(map);
       let overviewMarkerLayer = L.featureGroup().addTo(map);
@@ -559,7 +598,55 @@
 
       map.on('zoomend', syncZoomLayers);
 
-      function render() {
+      function buildCardHtml(f) {
+        const p = f.properties || {};
+        const isArid = p.biome === 'arid_andean';
+        const gmaps = `https://www.google.com/maps/@${p.lat},${p.lon},16z/data=!3m1!1e3`;
+        const stats = [
+          p.delta_vh_db != null ? `${isArid ? 'ΔVV' : 'ΔVH'} ${p.delta_vh_db} dB` : null,
+          p.s2_bsi != null ? `BSI ${p.s2_bsi}` : null,
+          p.s2_ndti != null ? `NDTI ${p.s2_ndti}` : null,
+          p.dist_to_river_m != null ? `río ${Math.round(p.dist_to_river_m)} m` : null
+        ].filter(Boolean).join(' · ');
+
+        const vClass = p.alert_type === 'posible_draga_cfar' ? 'dredge' : ((p.neon_label || '').includes('CONFIRM') ? 'high' : '');
+
+        return `
+          <article class="card">
+            ${p.patch_url ? `<img src="${escapeHtml(p.patch_url)}" alt="${escapeHtml(p.id)}" loading="lazy">` : ''}
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-id mono">${escapeHtml(p.id)}</span>
+                <span class="card-area">${p.area_ha || 0} ha</span>
+              </div>
+              <p class="card-zone">${escapeHtml(p.zone_name || p.zone_id)}</p>
+              <p class="card-meta">${escapeHtml(fmtLabel(p.pre_triage_class || p.alert_type))}${p.novelty_status === 'POSIBLE_FOCO_NUEVO_2026' ? ' · Nuevo 2026' : ''}</p>
+              ${stats ? `<p class="card-meta mono">${stats}</p>` : ''}
+              <p class="card-legal">${escapeHtml(fmtLegal(p.legal_status))}</p>
+              ${p.neon_label ? `<p class="card-verdict ${vClass}"><strong>${escapeHtml(fmtLabel(p.neon_label))}</strong>${p.neon_notes ? ` — ${escapeHtml(p.neon_notes)}` : ''}</p>` : ''}
+              ${!p.neon_label && p.opus_rationale ? `<p class="card-verdict">${escapeHtml(p.opus_rationale)}</p>` : ''}
+              ${!p.patch_url ? `<p class="card-meta">Sin PNG pre-renderizado (solo las 120 alertas prioritarias generan ficha 4-panel).</p>` : ''}
+              <div class="card-foot">
+                <button type="button" class="link-btn mono" onclick="window._focusAlert(${p.lat}, ${p.lon})">${p.lat}, ${p.lon}</button>
+                <a href="${gmaps}" target="_blank" rel="noopener noreferrer">Google Satélite ↗</a>
+              </div>
+            </div>
+          </article>`;
+      }
+
+      function selectFeature(f) {
+        const sec = document.getElementById('selected-section');
+        document.getElementById('selected-card').innerHTML = buildCardHtml(f);
+        sec.hidden = false;
+      }
+
+      function isVisuallyDiscarded(p) {
+        const nl = String(p.neon_label || '');
+        return nl.includes('FALSO_POSITIVO') || nl.includes('AGRICULTURA') || nl.includes('CHACRA');
+      }
+
+      function render(resetLimit = false) {
+        if (resetLimit) visibleLimit = PAGE_SIZE;
         const bVal = document.getElementById('filter-biome').value;
         const zVal = document.getElementById('filter-zone').value;
         const trVal = document.getElementById('filter-triage').value;
@@ -572,6 +659,7 @@
           if (zVal !== 'all' && p.zone_id !== zVal) return false;
           if (trVal === 'priority') {
             if (['PROBABLE_AGRICULTURA_O_PALMA', 'CERCA_DE_PUERTO_URBANO', 'EROSION_O_MARGEN_FLUVIAL'].includes(p.pre_triage_class)) return false;
+            if (aVal !== 'audited' && isVisuallyDiscarded(p)) return false;
           } else if (trVal !== 'all' && p.pre_triage_class !== trVal) {
             return false;
           }
@@ -602,7 +690,10 @@
             const c = colorForFeature(f.properties || {});
             return { color: c, weight: 2, fillColor: c, fillOpacity: 0.32 };
           },
-          onEachFeature: (f, l) => l.bindPopup(buildPopupHtml(f.properties || {}))
+          onEachFeature: (f, l) => {
+            l.bindPopup(buildPopupHtml(f.properties || {}));
+            l.on('click', () => selectFeature(f));
+          }
         }).addTo(polygonLayer);
 
         filtered.forEach(f => {
@@ -632,6 +723,7 @@
           });
           marker.bindPopup(buildPopupHtml(p));
           marker.on('click', () => {
+            selectFeature(f);
             if (map.getZoom() < ZOOM_POLYGON_THRESHOLD) {
               map.flyTo([p.lat, p.lon], 15, { duration: 0.65 });
             }
@@ -642,47 +734,20 @@
         syncZoomLayers();
 
         const gallery = document.getElementById('gallery');
-        const showing = Math.min(filtered.length, 60);
-        document.getElementById('gallery-count').textContent = `${showing} de ${filtered.length.toLocaleString('es-PE')}`;
+        const withPatchCount = filtered.filter(f => Boolean(f.properties?.patch_url)).length;
+        const slice = filtered.slice(0, visibleLimit);
+        document.getElementById('gallery-count').textContent =
+          `Mostrando ${slice.length} de ${filtered.length.toLocaleString('es-PE')} (${withPatchCount} con imagen 4-panel · clic en el mapa para inspeccionar cualquiera)`;
+
+        const loadMoreWrap = document.getElementById('load-more-wrap');
+        loadMoreWrap.hidden = slice.length >= filtered.length;
 
         if (filtered.length === 0) {
           gallery.innerHTML = `<div class="empty">Sin alertas con los filtros actuales.</div>`;
           return;
         }
 
-        gallery.innerHTML = filtered.slice(0, 60).map(f => {
-          const p = f.properties || {};
-          const isArid = p.biome === 'arid_andean';
-          const gmaps = `https://www.google.com/maps/@${p.lat},${p.lon},16z/data=!3m1!1e3`;
-          const stats = [
-            p.delta_vh_db != null ? `${isArid ? 'ΔVV' : 'ΔVH'} ${p.delta_vh_db} dB` : null,
-            p.s2_bsi != null ? `BSI ${p.s2_bsi}` : null,
-            p.s2_ndti != null ? `NDTI ${p.s2_ndti}` : null
-          ].filter(Boolean).join(' · ');
-
-          const vClass = p.alert_type === 'posible_draga_cfar' ? 'dredge' : ((p.neon_label || '').includes('CONFIRM') ? 'high' : '');
-
-          return `
-            <article class="card">
-              ${p.patch_url ? `<img src="${escapeHtml(p.patch_url)}" alt="${escapeHtml(p.id)}" loading="lazy">` : ''}
-              <div class="card-body">
-                <div class="card-top">
-                  <span class="card-id mono">${escapeHtml(p.id)}</span>
-                  <span class="card-area">${p.area_ha || 0} ha</span>
-                </div>
-                <p class="card-zone">${escapeHtml(p.zone_name || p.zone_id)}</p>
-                <p class="card-meta">${escapeHtml(fmtLabel(p.pre_triage_class || p.alert_type))}${p.novelty_status === 'POSIBLE_FOCO_NUEVO_2026' ? ' · Nuevo 2026' : ''}</p>
-                ${stats ? `<p class="card-meta mono">${stats}</p>` : ''}
-                <p class="card-legal">${escapeHtml(fmtLegal(p.legal_status))}</p>
-                ${p.neon_label ? `<p class="card-verdict ${vClass}"><strong>${escapeHtml(fmtLabel(p.neon_label))}</strong>${p.neon_notes ? ` — ${escapeHtml(p.neon_notes)}` : ''}</p>` : ''}
-                ${!p.neon_label && p.opus_rationale ? `<p class="card-verdict">${escapeHtml(p.opus_rationale)}</p>` : ''}
-                <div class="card-foot">
-                  <button type="button" class="link-btn mono" onclick="window._focusAlert(${p.lat}, ${p.lon})">${p.lat}, ${p.lon}</button>
-                  <a href="${gmaps}" target="_blank" rel="noopener noreferrer">Google Satélite ↗</a>
-                </div>
-              </div>
-            </article>`;
-        }).join('');
+        gallery.innerHTML = slice.map(buildCardHtml).join('');
       }
 
       window._focusAlert = (lat, lon) => {
@@ -691,7 +756,14 @@
       };
 
       ['filter-biome', 'filter-zone', 'filter-triage', 'filter-novelty', 'filter-audit'].forEach(id => {
-        document.getElementById(id).addEventListener('change', render);
+        document.getElementById(id).addEventListener('change', () => render(true));
+      });
+      document.getElementById('btn-load-more').addEventListener('click', () => {
+        visibleLimit += PAGE_SIZE;
+        render(false);
+      });
+      document.getElementById('btn-clear-sel').addEventListener('click', () => {
+        document.getElementById('selected-section').hidden = true;
       });
       document.getElementById('btn-fit').addEventListener('click', () => {
         const bounds = polygonLayer.getBounds();
