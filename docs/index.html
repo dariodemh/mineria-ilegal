@@ -283,9 +283,21 @@
     letter-spacing: 0.08em;
     color: var(--link);
   }
-  .selected-wrap .card { border: 0; background: transparent; flex-direction: row; flex-wrap: wrap; gap: 1rem; }
+  .selected-wrap .card { border: 0; background: transparent; flex-direction: row; flex-wrap: wrap; gap: 1.25rem; }
   .selected-wrap .card img { width: 280px; max-width: 100%; height: 280px; border: 1px solid var(--border); border-radius: 4px; }
-  .selected-wrap .card-body { padding: 0; min-width: 240px; }
+  .selected-wrap .card-body { padding: 0; min-width: 260px; flex: 1; }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.45rem 1rem;
+    margin: 0.35rem 0;
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+  }
+  .detail-item span { display: block; color: var(--muted); font-size: 0.72rem; }
+  .detail-item strong { color: #e8e8e8; font-weight: 500; }
 
   .load-more-wrap {
     margin-top: 1.25rem;
@@ -598,7 +610,60 @@
 
       map.on('zoomend', syncZoomLayers);
 
-      function buildCardHtml(f) {
+      function fmtDates(raw) {
+        if (!raw) return null;
+        const parts = String(raw).split(',').map(s => s.trim()).filter(Boolean);
+        if (!parts.length) return null;
+        return parts.length === 1 ? parts[0] : `${parts[0]} → ${parts[parts.length - 1]} (${parts.length} pasadas)`;
+      }
+
+      function buildAutoInterpretation(p) {
+        const isArid = p.biome === 'arid_andean';
+        const isDredge = p.alert_type === 'posible_draga_cfar';
+        const isPond = p.alert_type === 'posible_relavera_o_poza_arida';
+        const parts = [];
+
+        if (isDredge) {
+          parts.push(`Eco metálico puntual sobre agua estable (${p.area_ha || 0} ha) detectado por CFAR.`);
+          if (p.near_port && p.nearest_port_name) {
+            parts.push(`A ${Math.round(p.dist_to_port_m)} m de ${p.nearest_port_name}: alta probabilidad de embarcación o puerto urbano.`);
+          } else if (p.dist_to_port_m != null) {
+            parts.push(`A ${(p.dist_to_port_m / 1000).toFixed(1)} km del poblado más cercano (${p.nearest_port_name || 'referencia'}).`);
+          }
+        } else if (isArid) {
+          if (isPond) {
+            parts.push(`Nuevo espejo de agua o relavera (${p.area_ha || 0} ha${p.s2_ndwi_p90 != null ? `, NDWI ${p.s2_ndwi_p90}` : ''}) fuera de lagunas históricas y nieve.`);
+          } else {
+            parts.push(`Aumento persistente de retrodispersión radar (${p.delta_vh_db != null ? `+${p.delta_vh_db} dB` : 'ΔVV+'}) en ${p.area_ha || 0} ha, compatible con nueva plataforma, desmonte o campamento.`);
+          }
+          if (p.rectangularity != null && p.rectangularity >= 0.68) {
+            parts.push(`Contorno geométrico regular (rect. ${p.rectangularity}): contrastar con lotización, obra vial o parcela agrícola.`);
+          }
+        } else {
+          const drop = p.delta_vh_db != null ? `${p.delta_vh_db} dB` : 'persistente';
+          parts.push(`Caída persistente de radar (${drop}) en ${p.area_ha || 0} ha de cobertura boscosa.`);
+          if (p.s2_bsi != null) {
+            if (p.s2_bsi >= 0.03) {
+              parts.push(`Sentinel-2 confirma suelo desnudo expuesto (BSI ${p.s2_bsi}${p.s2_ndti != null ? `, NDTI ${p.s2_ndti}` : ''}).`);
+            } else if (p.s2_bsi < -0.05) {
+              parts.push(`En Sentinel-2 previo todavía domina vegetación (BSI ${p.s2_bsi}), indicio de claro muy reciente posterior al estiaje o bajo dosel.`);
+            }
+          }
+          if (p.rectangularity != null) {
+            if (p.rectangularity >= 0.68) parts.push(`Geometría regular (rect. ${p.rectangularity}), más típica de parcela agrícola o palma.`);
+            else if (p.rectangularity <= 0.52) parts.push(`Contorno irregular/ramificado (rect. ${p.rectangularity}), compatible con frente extractivo.`);
+          }
+        }
+
+        if (p.novelty_status === 'POSIBLE_FOCO_NUEVO_2026') {
+          parts.push('No figura en el catálogo histórico de Amazon Mining Watch.');
+        } else if (p.novelty_status === 'FOCO_CONOCIDO_EN_EXPANSION') {
+          parts.push('Expansión sobre un foco ya registrado en Amazon Mining Watch.');
+        }
+        return parts.join(' ');
+      }
+
+      function buildCardHtml(f, detailed = false) {
         const p = f.properties || {};
         const isArid = p.biome === 'arid_andean';
         const gmaps = `https://www.google.com/maps/@${p.lat},${p.lon},16z/data=!3m1!1e3`;
@@ -611,6 +676,35 @@
 
         const vClass = p.alert_type === 'posible_draga_cfar' ? 'dredge' : ((p.neon_label || '').includes('CONFIRM') ? 'high' : '');
 
+        let verdictBlock = '';
+        if (p.neon_label) {
+          verdictBlock = `<p class="card-verdict ${vClass}"><strong>${escapeHtml(fmtLabel(p.neon_label))}</strong>${p.neon_notes ? ` — ${escapeHtml(p.neon_notes)}` : ''}</p>`;
+        } else if (p.opus_rationale) {
+          verdictBlock = `<p class="card-verdict">${escapeHtml(p.opus_rationale)}</p>`;
+        } else {
+          verdictBlock = `<p class="card-verdict"><strong>Lectura automática</strong> — ${escapeHtml(buildAutoInterpretation(p))}</p>`;
+        }
+
+        let opusExtra = '';
+        if (detailed && p.opus_rationale) {
+          opusExtra = `<p class="card-meta"><strong>Auditoría escéptica:</strong> ${escapeHtml(p.opus_rationale)}${p.opus_alt_explanation ? ` (Hipótesis alternativa: ${escapeHtml(p.opus_alt_explanation)})` : ''}</p>`;
+        }
+
+        let detailGrid = '';
+        if (detailed) {
+          const items = [
+            ['Fechas radar (S1)', fmtDates(p.current_dates) || '—'],
+            ['Órbita', p.relative_orbit ? `${p.relative_orbit} (${p.orbit_state || ''})` : '—'],
+            ['NDWI (pozas/agua)', p.s2_ndwi_p90 != null ? String(p.s2_ndwi_p90) : '—'],
+            ['Forma (rectangularidad)', p.rectangularity != null ? String(p.rectangularity) : '—'],
+            ['Distancia al río', p.dist_to_river_m != null ? `${Math.round(p.dist_to_river_m).toLocaleString('es-PE')} m` : '—'],
+            ['Poblado / puerto cercano', p.dist_to_port_m != null ? `${(p.dist_to_port_m / 1000).toFixed(1)} km (${p.nearest_port_name || 'ref.'})` : '—'],
+            ['Cruce Amazon Mining Watch', fmtLabel(p.novelty_status || '—')],
+            ['Capas legales / patrimonio', fmtLegal(p.legal_status)]
+          ];
+          detailGrid = `<div class="detail-grid">${items.map(([k, v]) => `<div class="detail-item"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('')}</div>`;
+        }
+
         return `
           <article class="card">
             ${p.patch_url ? `<img src="${escapeHtml(p.patch_url)}" alt="${escapeHtml(p.id)}" loading="lazy">` : ''}
@@ -622,9 +716,10 @@
               <p class="card-zone">${escapeHtml(p.zone_name || p.zone_id)}</p>
               <p class="card-meta">${escapeHtml(fmtLabel(p.pre_triage_class || p.alert_type))}${p.novelty_status === 'POSIBLE_FOCO_NUEVO_2026' ? ' · Nuevo 2026' : ''}</p>
               ${stats ? `<p class="card-meta mono">${stats}</p>` : ''}
-              <p class="card-legal">${escapeHtml(fmtLegal(p.legal_status))}</p>
-              ${p.neon_label ? `<p class="card-verdict ${vClass}"><strong>${escapeHtml(fmtLabel(p.neon_label))}</strong>${p.neon_notes ? ` — ${escapeHtml(p.neon_notes)}` : ''}</p>` : ''}
-              ${!p.neon_label && p.opus_rationale ? `<p class="card-verdict">${escapeHtml(p.opus_rationale)}</p>` : ''}
+              ${!detailed ? `<p class="card-legal">${escapeHtml(fmtLegal(p.legal_status))}</p>` : ''}
+              ${detailGrid}
+              ${verdictBlock}
+              ${opusExtra}
               <div class="card-foot">
                 <button type="button" class="link-btn mono" onclick="window._focusAlert(${p.lat}, ${p.lon})">${p.lat}, ${p.lon}</button>
                 <a href="${gmaps}" target="_blank" rel="noopener noreferrer">Google Satélite ↗</a>
@@ -635,7 +730,7 @@
 
       function selectFeature(f) {
         const sec = document.getElementById('selected-section');
-        document.getElementById('selected-card').innerHTML = buildCardHtml(f);
+        document.getElementById('selected-card').innerHTML = buildCardHtml(f, true);
         sec.hidden = false;
       }
 
@@ -745,7 +840,7 @@
           return;
         }
 
-        gallery.innerHTML = slice.map(buildCardHtml).join('');
+        gallery.innerHTML = slice.map(f => buildCardHtml(f, false)).join('');
       }
 
       window._focusAlert = (lat, lon) => {
