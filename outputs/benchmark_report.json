@@ -1,0 +1,84 @@
+{
+  "passed_gate": true,
+  "recall": 1.0,
+  "false_positive_rate": 0.0,
+  "counts": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "tn": 5
+  },
+  "details": [
+    {
+      "name": "yuyapichis_acp_panguana_front",
+      "lat": -9.61035,
+      "lon": -74.93484,
+      "expected_alert": true,
+      "detected": true
+    },
+    {
+      "name": "yuyapichis_mid_meander_mining",
+      "lat": -9.61472,
+      "lon": -74.9243,
+      "expected_alert": true,
+      "detected": true
+    },
+    {
+      "name": "yuyapichis_upper_tributary_1",
+      "lat": -9.62435,
+      "lon": -74.89765,
+      "expected_alert": true,
+      "detected": true
+    },
+    {
+      "name": "yuyapichis_upper_tributary_2",
+      "lat": -9.61671,
+      "lon": -74.89458,
+      "expected_alert": true,
+      "detected": true
+    },
+    {
+      "name": "quebrada_norte_yuyapichis_pit",
+      "lat": -9.59193,
+      "lon": -74.9252,
+      "expected_alert": true,
+      "detected": true
+    },
+    {
+      "name": "panguana_primary_forest_south",
+      "lat": -9.62631,
+      "lon": -74.93075,
+      "expected_alert": false,
+      "detected": false
+    },
+    {
+      "name": "nw_primary_forest_control",
+      "lat": -9.58107,
+      "lon": -74.97743,
+      "expected_alert": false,
+      "detected": false
+    },
+    {
+      "name": "pachitea_sandbar_north",
+      "lat": -9.60495,
+      "lon": -74.96448,
+      "expected_alert": false,
+      "detected": false
+    },
+    {
+      "name": "pachitea_sandbar_south",
+      "lat": -9.64484,
+      "lon": -74.97451,
+      "expected_alert": false,
+      "detected": false
+    },
+    {
+      "name": "pre2024_yuyapichis_clearing",
+      "lat": -9.62621,
+      "lon": -74.97533,
+      "expected_alert": false,
+      "detected": false
+    }
+  ],
+  "next_action": "UNLOCK_FULL_BASINS"
+}

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor Forense SAR — Minería Ilegal en el Perú (Amazonía + Andino/Árido)</title>
+  <meta name="description" content="Monitor Open Source (MIT) de teledetección forense SAR + Óptico sobre 14 corredores críticos de la Amazonía y zonas andino-áridas del Perú, con cruce legal SERNANP, Comunidades Nativas, INGEMMET, SIGDA Arqueología y novedad frente a Amazon Mining Watch." />
+  <meta property="og:title" content="Monitor Forense SAR — Minería Ilegal en el Perú" />
+  <meta property="og:description" content="Alertas satelitales reproducibles (Sentinel-1 SAR + Sentinel-2 + JRC-GSW + ESA WorldCover) con cruce legal oficial y fichas forenses 4-panel." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mineria.dariomorales.com/" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #0b0e14; color: #f3f4f6; }
+    #map { width: 100%; height: 580px; border-radius: 0.75rem; background: #141821; }
+    @media (max-width: 768px) { #map { height: 390px; } }
+    .leaflet-popup-content-wrapper { background: #151922; color: #f3f4f6; border: 1px solid #2c3342; border-radius: 0.6rem; }
+    .leaflet-popup-tip { background: #151922; }
+    .leaflet-control-layers { background: #151922 !important; color: #e2e8f0 !important; border: 1px solid #334155 !important; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-[#0b0e14]/95 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <a href="https://dariomorales.com" class="text-xs text-slate-400 hover:text-amber-400 transition">← dariomorales.com</a>
+          <span class="text-slate-700">|</span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-100">Monitor Forense SAR — Minería Ilegal en el Perú</h1>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 border border-emerald-700/60 text-emerald-300 font-medium">Open Source · MIT</span>
+        </div>
+        <p class="text-xs text-slate-400 mt-0.5">Sentinel-1 RTC (ΔVH / ΔVV+ / CA-CFAR) · Sentinel-2 SCL/NDWI · JRC-GSW · ESA WorldCover · SERNANP + CCNN + INGEMMET + SIGDA Arqueología + Amazon Mining Watch</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="meta-updated" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">Cargando datos...</span>
+        <a href="https://github.com/dariodemh/mineria-ilegal" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 font-medium transition">
+          GitHub (MIT) ↗
+        </a>
+        <a href="data/alerts_forensic.geojson" download class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-medium transition">
+          Descargar GeoJSON
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-5 space-y-5 flex-1">
+    <!-- KPIs -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400">Alertas filtradas</p>
+        <p id="kpi-total" class="text-2xl font-bold text-amber-400 mt-1">0</p>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400">Hectáreas estimadas</p>
+        <p id="kpi-ha" class="text-2xl font-bold text-rose-400 mt-1">0.0 ha</p>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400">Dragas aisladas (CFAR)</p>
+        <p id="kpi-dredges" class="text-2xl font-bold text-sky-400 mt-1">0</p>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400">Relaveras / Andino</p>
+        <p id="kpi-arid" class="text-2xl font-bold text-violet-400 mt-1">0</p>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400">Focos nuevos 2026*</p>
+        <p id="kpi-new" class="text-2xl font-bold text-orange-400 mt-1">0</p>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5">
+        <p class="text-[10px] uppercase tracking-wider text-slate-400">Auditadas (Opus + Neon)</p>
+        <p id="kpi-audited" class="text-2xl font-bold text-emerald-400 mt-1">0</p>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 flex flex-wrap items-center gap-3">
+      <div class="flex items-center gap-1.5">
+        <label for="filter-biome" class="text-xs text-slate-400">Bioma:</label>
+        <select id="filter-biome" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+          <option value="all">Todo Perú (Amazonía + Andino/Árido)</option>
+          <option value="amazonia">Solo Amazonía / Selva Alta (10 cuencas)</option>
+          <option value="arid_andean">Solo Andino / Árido (4 corredores)</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <label for="filter-zone" class="text-xs text-slate-400">Corredor:</label>
+        <select id="filter-zone" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 max-w-[230px]">
+          <option value="all">Todos los corredores</option>
+          <optgroup label="Amazonía y Selva Alta">
+            <option value="basin_huanuco">Huánuco — Yuyapichis / Pachitea</option>
+            <option value="basin_ucayali">Ucayali — Aguaytía / Curimaná</option>
+            <option value="basin_condorcanqui">Amazonas — Condorcanqui (Cenepa)</option>
+            <option value="basin_nanay">Loreto — Río Nanay (Iquitos)</option>
+            <option value="basin_putumayo">Loreto — Putumayo / Yaguas</option>
+            <option value="basin_tigre">Loreto — Río Tigre / Corrientes</option>
+            <option value="basin_lapampa">Madre de Dios — La Pampa / Malinowski</option>
+            <option value="basin_pariamanu">Madre de Dios — Pariamanu / Amarakaeri</option>
+            <option value="basin_palcazu">Pasco — Palcazú / Oxapampa</option>
+            <option value="basin_camanti">Cusco / Puno — Camanti / Inambari</option>
+          </optgroup>
+          <optgroup label="Andino / Árido (Motor Paralelo)">
+            <option value="arid_ananea">Puno — Ananea / La Rinconada</option>
+            <option value="arid_pataz">La Libertad — Pataz / Parcoy</option>
+            <option value="arid_secocha">Arequipa — Secocha / Camaná</option>
+            <option value="arid_nasca">Ica / Ayacucho — Nasca / Ingenio</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <label for="filter-triage" class="text-xs text-slate-400">Pre-triaje:</label>
+        <select id="filter-triage" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 max-w-[220px]">
+          <option value="priority">Prioritarias (oculta agro/puertos/erosión)</option>
+          <option value="all">Todas las categorías</option>
+          <option value="MINERIA_ALUVIAL_CANDIDATA">Minería aluvial candidata</option>
+          <option value="POSIBLE_DRAGA_AISLADA">Posible draga aislada (CFAR)</option>
+          <option value="RELAVERA_O_POZA_ANDINA_CANDIDATA">Relavera / poza andina (Árido)</option>
+          <option value="INFRAESTRUCTURA_MINERA_ARIDA">Infraestructura / desmonte árido</option>
+          <option value="TALA_EN_ANP_O_INDIGENA">Tala en ANP / CCNN / Arqueología</option>
+          <option value="DEFORESTACION_RECIENTE_POST_S2">Deforestación reciente post-S2</option>
+          <option value="PROBABLE_AGRICULTURA_O_PALMA">Probable agricultura / palma</option>
+          <option value="EROSION_O_MARGEN_FLUVIAL">Erosión / margen fluvial</option>
+          <option value="CERCA_DE_PUERTO_URBANO">Cerca de puerto urbano</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <label for="filter-novelty" class="text-xs text-slate-400">Novedad AMW:</label>
+        <select id="filter-novelty" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+          <option value="all">Todas</option>
+          <option value="POSIBLE_FOCO_NUEVO_2026">Posibles focos nuevos 2026</option>
+          <option value="FOCO_CONOCIDO_EN_EXPANSION">Focos conocidos en expansión</option>
+          <option value="CORREDOR_ANDINO_ARIDO">Corredor Andino/Árido</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <label for="filter-audit" class="text-xs text-slate-400">Auditoría:</label>
+        <select id="filter-audit" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+          <option value="all">Todas</option>
+          <option value="audited">Solo auditadas (Opus + Neon)</option>
+          <option value="with_patch">Con ficha 4-panel PNG</option>
+        </select>
+      </div>
+      <button id="btn-fit" type="button" class="ml-auto px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition">
+        Ajustar vista
+      </button>
+    </section>
+
+    <!-- Map + Legend bar -->
+    <section class="rounded-xl border border-slate-800 overflow-hidden bg-slate-950 relative">
+      <div id="map"></div>
+      <div class="px-3.5 py-2.5 border-t border-slate-800 bg-slate-900/90 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+        <div class="flex flex-wrap items-center gap-3.5">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block ring-2 ring-sky-200/70"></span>Draga fluvial aislada (CFAR)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>Minería aluvial candidata</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-400 inline-block ring-2 ring-violet-200/60"></span>Relavera / infraestructura Andina-Árida</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>Tala en ANP / CCNN / Arqueología</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400 inline-block"></span>Agricultura / Puerto / Erosión</span>
+        </div>
+        <span id="zoom-hint" class="text-slate-400 font-mono">Zoom 6 · Marcadores guía visibles (acércate ≥13 o haz clic para ver el polígono exacto)</span>
+      </div>
+    </section>
+
+    <!-- Guide & Legend Accordion -->
+    <section class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3 text-xs text-slate-300">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-semibold text-slate-100">Cómo leer este mapa y las fichas forenses 4-panel</h2>
+        <span class="text-[11px] text-slate-400">Benchmark piloto ACP Panguana: <strong class="text-emerald-400">Recall 1.0 · FPR 0.0</strong></span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-lg border border-slate-800 bg-slate-950/70 p-3">
+          <p class="font-semibold text-amber-300 mb-1">1. Panel SAR dVH / dVV+</p>
+          <p class="text-slate-400 leading-relaxed">Radar Sentinel-1 atraviesa nubes. En <strong>Amazonía</strong> los tonos oscuros/negros indican pérdida persistente de bosque (<code>ΔVH ≤ -3.0 dB</code>). En <strong>Andes/Desierto</strong> los tonos brillantes indican nueva infraestructura/campamentos/desmontes (<code>ΔVV ≥ +3.8 dB</code>).</p>
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-950/70 p-3">
+          <p class="font-semibold text-sky-300 mb-1">2. Panel CFAR VV / Relavera</p>
+          <p class="text-slate-400 leading-relaxed">En ríos amazónicos, <strong>2D CA-CFAR</strong> aísla ecos metálicos puntuales (dragas) sobre agua estable. En zonas andino-áridas marca <strong>nuevas pozas de cianuración/relaveras</strong> detectadas por salto óptico <code>ΔNDWI</code>.</p>
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-950/70 p-3">
+          <p class="font-semibold text-emerald-300 mb-1">3. Panel S2 RGB y S2 NDTI</p>
+          <p class="text-slate-400 leading-relaxed">Compuesto Sentinel-2 libre de nubes (máscara SCL). <strong>RGB</strong> distingue relaves dendríticos blancos de parcelas rectangulares de palma/chacra. <strong>NDTI</strong> (naranja/rojo) resalta sedimentos y turbidez en pozas y quebradas.</p>
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-950/70 p-3">
+          <p class="font-semibold text-rose-300 mb-1">4. Cruce Legal y Novedad*</p>
+          <p class="text-slate-400 leading-relaxed">Cruza automáticamente contra SERNANP (ANP, ACR, ACP, ZA), Comunidades Nativas, PIACI, Catastro Minero INGEMMET, Qhapaq Ñan y SIGDA Arqueología. <em>*Focos nuevos 2026</em> señala alertas amazónicas fuera del catálogo histórico de Amazon Mining Watch.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forensic Evidence Gallery -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-semibold text-slate-100">Fichas de Evidencia 4-Panel</h2>
+        <span id="gallery-count" class="text-xs text-slate-400"></span>
+      </div>
+      <div id="gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Ethical & Methodological Disclaimer -->
+    <footer class="rounded-xl border border-slate-800/80 bg-slate-950/80 p-4 text-[11px] text-slate-400 space-y-1.5">
+      <p class="text-slate-300 font-semibold">Nota metodológica y descargo de responsabilidad</p>
+      <p>
+        Las alertas mostradas son <strong>indicadores satelitales automatizados de teledetección</strong> (10 m de resolución nativa) diseñados para priorizar verificación técnica, periodística o en campo. <strong>No constituyen prueba judicial definitiva ni imputación legal</strong> contra personas, comunidades o titulares mineros. La superposición con el Catastro Minero de INGEMMET es referencial y no acredita por sí sola vigencia, REINFO ni autorización de inicio de actividades.
+      </p>
+      <p>
+        Fuentes abiertas: Copernicus Sentinel-1 RTC, Sentinel-2 L2A, EC JRC Global Surface Water y ESA WorldCover 10 m vía Microsoft Planetary Computer; catálogo histórico de referencia Amazon Mining Watch (Earth Genome / Pulitzer / ACCA); capas públicas de SERNANP, INGEMMET y Ministerio de Cultura (SIGDA). Código y metodología abiertos bajo licencia <a href="https://github.com/dariodemh/mineria-ilegal/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">MIT</a> · <a href="https://dariomorales.com" class="text-sky-400 hover:underline">dariomorales.com</a>.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (async function () {
+      const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxNativeZoom: 15,
+        maxZoom: 19
+      });
+      const osmMap = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19
+      });
+
+      const map = L.map('map', { layers: [esriSat] }).setView([-9.5, -74.5], 5);
+      L.control.layers({ 'Esri Satélite': esriSat, 'OpenStreetMap (ríos y pueblos)': osmMap }, null, { position: 'topright' }).addTo(map);
+
+      const ZOOM_POLYGON_THRESHOLD = 13;
+      let allFeatures = [];
+      let polygonLayer = L.featureGroup().addTo(map);
+      let overviewMarkerLayer = L.featureGroup().addTo(map);
+
+      function escapeHtml(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function colorForFeature(p) {
+        const tr = p.pre_triage_class || '';
+        if (p.biome === 'arid_andean') {
+          if (tr === 'RELAVERA_O_POZA_ANDINA_CANDIDATA') return '#a78bfa';
+          if (tr === 'EXPANSION_ARIDA_EN_PATRIMONIO_O_ANP') return '#f59e0b';
+          return '#c084fc';
+        }
+        if (p.alert_type === 'posible_draga_cfar') {
+          return tr === 'CERCA_DE_PUERTO_URBANO' ? '#94a3b8' : '#38bdf8';
+        }
+        if (tr === 'MINERIA_ALUVIAL_CANDIDATA' || p.neon_label === 'MINERIA_ALUVIAL_CONFIRMADA') return '#f43f5e';
+        if (tr === 'TALA_EN_ANP_O_INDIGENA') return '#f59e0b';
+        if (tr === 'DEFORESTACION_RECIENTE_POST_S2') return '#fb923c';
+        if (['PROBABLE_AGRICULTURA_O_PALMA', 'EROSION_O_MARGEN_FLUVIAL'].includes(tr)) return '#94a3b8';
+        return '#e11d48';
+      }
+
+      function buildPopupHtml(p) {
+        const isArid = p.biome === 'arid_andean';
+        const metrics = [
+          p.delta_vh_db != null ? `${isArid ? 'ΔVV' : 'ΔVH'}: ${p.delta_vh_db} dB` : null,
+          p.s2_bsi != null ? `BSI: ${p.s2_bsi}` : null,
+          p.s2_ndti != null ? `NDTI: ${p.s2_ndti}` : null,
+          p.s2_ndwi_p90 != null ? `NDWI p90: ${p.s2_ndwi_p90}` : null,
+          p.rectangularity != null ? `Rect: ${p.rectangularity}` : null,
+          p.dist_to_river_m != null ? `Río: ${Math.round(p.dist_to_river_m)} m` : null,
+          p.dist_to_port_m != null ? `Poblado: ${Math.round(p.dist_to_port_m)} m (${escapeHtml(p.nearest_port_name || '')})` : null
+        ].filter(Boolean).join(' · ');
+
+        return `
+          <div style="font-size:12px;line-height:1.45;max-width:300px">
+            <strong>${escapeHtml(p.id)}</strong> (${p.area_ha || 0} ha)<br/>
+            <span style="color:#cbd5e1">${escapeHtml(p.zone_name || p.zone_id)}</span><br/>
+            Pre-triaje: <b>${escapeHtml(p.pre_triage_class || p.alert_type)}</b><br/>
+            ${p.novelty_status ? `Novedad AMW: <b style="color:#fdba74">${escapeHtml(p.novelty_status)}</b><br/>` : ''}
+            Legal: ${escapeHtml(p.legal_status || 'N/A')}<br/>
+            ${metrics ? `<span style="color:#94a3b8;font-size:11px">${metrics}</span><br/>` : ''}
+            ${p.opus_classification ? `Opus 5.5: <b style="color:#6ee7b7">${escapeHtml(p.opus_classification)}</b> (${escapeHtml(p.opus_confidence)})<br/>` : ''}
+            ${p.neon_label ? `Neon Visual: <b style="color:#7dd3fc">${escapeHtml(p.neon_label)}</b><br/>` : ''}
+            <span style="font-family:monospace;color:#94a3b8">${p.lat}, ${p.lon}</span>
+          </div>
+        `;
+      }
+
+      function syncZoomLayers() {
+        const z = map.getZoom();
+        const hint = document.getElementById('zoom-hint');
+        if (z < ZOOM_POLYGON_THRESHOLD) {
+          if (!map.hasLayer(overviewMarkerLayer)) map.addLayer(overviewMarkerLayer);
+          hint.textContent = `Zoom ${z} · Marcadores guía visibles (acércate ≥${ZOOM_POLYGON_THRESHOLD} o haz clic para ver el polígono exacto)`;
+        } else {
+          if (map.hasLayer(overviewMarkerLayer)) map.removeLayer(overviewMarkerLayer);
+          hint.textContent = `Zoom ${z} · Mostrando polígonos exactos de 10 m (marcadores guía ocultos)`;
+        }
+      }
+
+      map.on('zoomend', syncZoomLayers);
+
+      function render() {
+        const bVal = document.getElementById('filter-biome').value;
+        const zVal = document.getElementById('filter-zone').value;
+        const trVal = document.getElementById('filter-triage').value;
+        const nVal = document.getElementById('filter-novelty').value;
+        const aVal = document.getElementById('filter-audit').value;
+
+        const filtered = allFeatures.filter(f => {
+          const p = f.properties || {};
+          if (bVal !== 'all' && (p.biome || 'amazonia') !== bVal) return false;
+          if (zVal !== 'all' && p.zone_id !== zVal) return false;
+          if (trVal === 'priority') {
+            if (['PROBABLE_AGRICULTURA_O_PALMA', 'CERCA_DE_PUERTO_URBANO', 'EROSION_O_MARGEN_FLUVIAL'].includes(p.pre_triage_class)) return false;
+          } else if (trVal !== 'all' && p.pre_triage_class !== trVal) {
+            return false;
+          }
+          if (nVal !== 'all' && p.novelty_status !== nVal) return false;
+          if (aVal === 'audited' && !p.opus_classification && !p.neon_label) return false;
+          if (aVal === 'with_patch' && !p.patch_url) return false;
+          return true;
+        });
+
+        const totalHa = filtered.reduce((acc, f) => acc + (Number(f.properties?.area_ha) || 0), 0);
+        const dredges = filtered.filter(f => f.properties?.alert_type === 'posible_draga_cfar' && f.properties?.pre_triage_class !== 'CERCA_DE_PUERTO_URBANO').length;
+        const aridN = filtered.filter(f => f.properties?.biome === 'arid_andean').length;
+        const newN = filtered.filter(f => f.properties?.novelty_status === 'POSIBLE_FOCO_NUEVO_2026').length;
+        const audited = filtered.filter(f => Boolean(f.properties?.opus_classification)).length;
+
+        document.getElementById('kpi-total').textContent = String(filtered.length);
+        document.getElementById('kpi-ha').textContent = totalHa.toFixed(1) + ' ha';
+        document.getElementById('kpi-dredges').textContent = String(dredges);
+        document.getElementById('kpi-arid').textContent = String(aridN);
+        document.getElementById('kpi-new').textContent = String(newN);
+        document.getElementById('kpi-audited').textContent = String(audited);
+
+        polygonLayer.clearLayers();
+        overviewMarkerLayer.clearLayers();
+
+        // 1. Exact 10 m polygons (crystal-clear at close zoom)
+        L.geoJSON({ type: 'FeatureCollection', features: filtered }, {
+          style: f => {
+            const c = colorForFeature(f.properties || {});
+            return { color: c, weight: 2, fillColor: c, fillOpacity: 0.35 };
+          },
+          onEachFeature: (f, l) => l.bindPopup(buildPopupHtml(f.properties || {}))
+        }).addTo(polygonLayer);
+
+        // 2. Fixed-screen-size overview markers at Peru-wide zoom (< 13)
+        filtered.forEach(f => {
+          const p = f.properties || {};
+          if (p.lat == null || p.lon == null) return;
+          const isDredge = p.alert_type === 'posible_draga_cfar';
+          const isPond = p.alert_type === 'posible_relavera_o_poza_arida';
+          const isAudited = Boolean(p.opus_classification);
+          const col = colorForFeature(p);
+
+          if (isDredge || isPond) {
+            L.circleMarker([p.lat, p.lon], {
+              radius: isDredge ? 11 : 9,
+              color: col,
+              weight: 2,
+              opacity: 0.8,
+              fillOpacity: 0.14,
+              interactive: false
+            }).addTo(overviewMarkerLayer);
+          }
+
+          const marker = L.circleMarker([p.lat, p.lon], {
+            radius: isDredge ? 6.5 : (isPond || isAudited ? 5.5 : 3.8),
+            color: '#ffffff',
+            weight: (isDredge || isPond || isAudited) ? 1.6 : 0.7,
+            fillColor: col,
+            fillOpacity: (isDredge || isPond || isAudited) ? 0.95 : 0.62
+          });
+          marker.bindPopup(buildPopupHtml(p));
+          marker.on('click', () => {
+            if (map.getZoom() < ZOOM_POLYGON_THRESHOLD) {
+              map.flyTo([p.lat, p.lon], 15, { duration: 0.7 });
+            }
+          });
+          marker.addTo(overviewMarkerLayer);
+        });
+
+        syncZoomLayers();
+
+        const gallery = document.getElementById('gallery');
+        const showing = Math.min(filtered.length, 60);
+        document.getElementById('gallery-count').textContent = `Mostrando ${showing} de ${filtered.length} alertas filtradas`;
+
+        if (filtered.length === 0) {
+          gallery.innerHTML = `
+            <div class="col-span-full rounded-xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">
+              No hay alertas para esta combinación de filtros. Prueba seleccionando "Todas las categorías" en Pre-triaje.
+            </div>`;
+          return;
+        }
+
+        gallery.innerHTML = filtered.slice(0, 60).map(f => {
+          const p = f.properties || {};
+          const isArid = p.biome === 'arid_andean';
+          const gmaps = `https://www.google.com/maps/@${p.lat},${p.lon},16z/data=!3m1!1e3`;
+          const statsLine = [
+            p.delta_vh_db != null ? `${isArid ? 'ΔVV' : 'ΔVH'} ${p.delta_vh_db} dB` : null,
+            p.s2_bsi != null ? `BSI ${p.s2_bsi}` : null,
+            p.s2_ndti != null ? `NDTI ${p.s2_ndti}` : null,
+            p.s2_ndwi_p90 != null ? `NDWI ${p.s2_ndwi_p90}` : null
+          ].filter(Boolean).join(' · ');
+
+          return `
+            <article class="rounded-xl border border-slate-800 bg-slate-900/70 overflow-hidden flex flex-col">
+              ${p.patch_url ? `<img src="${escapeHtml(p.patch_url)}" alt="${escapeHtml(p.id)}" class="w-full h-56 object-contain bg-black" loading="lazy" />` : ''}
+              <div class="p-4 space-y-2 flex-1 flex flex-col">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-mono font-semibold text-amber-300">${escapeHtml(p.id)}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">${p.area_ha || 0} ha</span>
+                </div>
+                <p class="text-xs text-slate-300">${escapeHtml(p.zone_name || p.zone_id)}</p>
+                <div class="flex flex-wrap gap-1.5 text-[10px]">
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-200 font-medium">${escapeHtml(p.pre_triage_class || p.alert_type)}</span>
+                  ${p.novelty_status === 'POSIBLE_FOCO_NUEVO_2026' ? `<span class="px-2 py-0.5 rounded bg-orange-950 border border-orange-700/60 text-orange-300 font-medium">Posible foco nuevo 2026</span>` : ''}
+                  ${p.novelty_status === 'FOCO_CONOCIDO_EN_EXPANSION' ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Expansión de foco AMW</span>` : ''}
+                  ${isArid ? `<span class="px-2 py-0.5 rounded bg-violet-950 border border-violet-700/60 text-violet-300">Motor Andino/Árido</span>` : ''}
+                </div>
+                ${statsLine ? `<p class="text-[11px] font-mono text-slate-400">${statsLine}</p>` : ''}
+                <p class="text-[11px] text-slate-400">Legal: <strong class="text-slate-200">${escapeHtml(p.legal_status || 'N/A')}</strong></p>
+                ${p.opus_classification ? `<p class="text-[11px] text-emerald-300">Opus 5.5: ${escapeHtml(p.opus_classification)} (${escapeHtml(p.opus_confidence)})</p>` : ''}
+                ${p.neon_label ? `<p class="text-[11px] text-sky-300">Validación visual Neon: <strong>${escapeHtml(p.neon_label)}</strong>${p.neon_notes ? ` — ${escapeHtml(p.neon_notes)}` : ''}</p>` : ''}
+                ${p.opus_rationale ? `<p class="text-[11px] text-slate-400">${escapeHtml(p.opus_rationale)}</p>` : ''}
+                <div class="pt-2 mt-auto flex items-center justify-between text-xs border-t border-slate-800">
+                  <button type="button" onclick="window._focusAlert(${p.lat}, ${p.lon})" class="font-mono text-amber-400 hover:underline">${p.lat}, ${p.lon} (ver en mapa)</button>
+                  <a href="${gmaps}" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">Google Satélite ↗</a>
+                </div>
+              </div>
+            </article>`;
+        }).join('');
+      }
+
+      window._focusAlert = (lat, lon) => {
+        map.flyTo([lat, lon], 15, { duration: 0.7 });
+        document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+
+      ['filter-biome', 'filter-zone', 'filter-triage', 'filter-novelty', 'filter-audit'].forEach(id => {
+        document.getElementById(id).addEventListener('change', render);
+      });
+      document.getElementById('btn-fit').addEventListener('click', () => {
+        const bounds = polygonLayer.getBounds();
+        if (bounds && bounds.isValid()) map.fitBounds(bounds, { padding: [35, 35], maxZoom: 15 });
+      });
+
+      try {
+        const resp = await fetch('data/alerts_forensic.geojson');
+        const data = await resp.json();
+        allFeatures = data.features || [];
+        const genAt = data.metadata?.generated_at ? new Date(data.metadata.generated_at).toLocaleString('es-PE') : 'Inicial';
+        document.getElementById('meta-updated').textContent = 'Actualizado: ' + genAt;
+      } catch (err) {
+        document.getElementById('meta-updated').textContent = 'Sin datos aún';
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

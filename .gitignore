@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/processed/
+data/legal/
+data/reference/
+outputs/*.tif
+outputs/alerts_*.geojson
+outputs/manifest_*.json
+pipeline_state.json
+*.log
+.DS_Store
+Thumbs.db
+# NOTA: docs/ NO se ignora porque GitHub Pages publica automáticamente desde docs/
+.env

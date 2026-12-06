@@ -1,0 +1,15 @@
+# Hostinger / Apache root routing for mineria.dariomorales.com:
+# Serves the static web app from docs/ at "/" and blocks direct HTTP access to Python/internal repo files.
+Options -Indexes
+RewriteEngine On
+
+# Block internal source, tests, outputs, git metadata, and non-public file extensions
+# Note: "data/" is NOT blocked here because docs/index.html fetches "data/alerts_forensic.geojson"
+# (repo's raw data/ is gitignored and never deployed to Hostinger).
+RewriteRule ^(\.git|\.github|src|tests|outputs|\.venv)(/|$) - [F,L,NC]
+RewriteRule \.(py|pyc|ini|txt|md|env|example|yml|yaml|log|tmp)$ - [F,L,NC]
+RewriteRule ^(pipeline_state\.json|LICENSE)$ - [F,L,NC]
+
+# Route root and public assets directly into docs/
+RewriteCond %{REQUEST_URI} !^/docs/
+RewriteRule ^(.*)$ docs/$1 [L]
