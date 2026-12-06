@@ -13,17 +13,20 @@ Cubre **dos biomas con motores físicos independientes** a lo largo de **14 corr
 1. **Bloqueo de órbita SAR y emparejamiento estacional (`src/sar_io.py`):** consulta Sentinel-1 RTC en Microsoft Planetary Computer fijando una única `sat:relative_orbit` y empareja cada pasada actual con la pasada baseline más cercana en **día del año** (`±2–12 días`) mediante descargas paralelas `WarpedVRT` a **10 m métricos UTM**.
 2. **Motor Amazónico en GPU (`src/gpu_detectors.py`, tiles `1024×1024`):**
    - **Pozas y tala aluvial persistente:** filtro de speckle **Lee** + normalización radiométrica relativa por pasada + caída `ΔVH <= -3.0 dB` confirmada en `>= 3` pasadas sobre bosque cerrado (`VH base >= -15.5 dB`).
-   - **Máscaras anti-falsos-positivos:** excluye cauces/barras fluviales históricas (**JRC Global Surface Water 1984–2021**) y cultivos/pastizales/zonas urbanas preexistentes (**ESA WorldCover 10 m 2021**).
+   - **Máscaras anti-falsos-positivos:** excluye cauces/barras fluviales históricas (**JRC Global Surface Water 1984–2021**), cultivos/pastizales/zonas urbanas preexistentes (**ESA WorldCover 10 m 2021**) y laderas escarpadas (`>= 24°`) derivadas de **Copernicus DEM 30 m (`cop-dem-glo-30`)** para eliminar layover SAR y deslizamientos en selva alta.
    - **Dragas fluviales:** detector **2D CA-CFAR** en pasadas individuales `VV` restringido a agua estable erosionada (captura blancos metálicos en movimiento que las medianas temporales borran) + filtro de proximidad a puertos/poblados (`src/geo_context.py`).
 3. **Motor Paralelo Andino / Árido (`src/arid_detector.py`):**
-   - **Infraestructura, plantas y desmontes:** aumento persistente positivo **`ΔVV >= +2.6 dB`** (doble rebote de techos metálicos, campamentos, maquinaria y taludes frescos en roca/desierto).
+   - **Infraestructura, plantas y desmontes:** aumento persistente positivo **`ΔVV >= +3.8 dB`** (doble rebote de techos metálicos, campamentos, maquinaria y taludes frescos en roca/desierto), excluyendo paredes de cañón escarpadas (`>= 30°`, Copernicus DEM 30 m).
    - **Relaveras y pozas de cianuración nuevas:** aumento óptico Sentinel-2 **`ΔNDWI >= +0.14`** y remoción de tierra **`ΔBSI >= +0.10`**, enmascarando nieve/glaciares (`NDSI >= 0.30`), lagunas históricas (`JRC-GSW`) y áreas urbanas (`ESA WorldCover`).
-4. **Confirmación óptica Sentinel-2 multi-tesela en GPU (`src/s2_confirm.py`):** selecciona escenas balanceadas por tesela MGRS con máscara oficial **SCL**, calcula la mediana en CUDA (`torch.nanmedian`) y genera 7 bandas (`R, G, B, BSI, NDTI, NDWI, NDSI`).
-5. **Cruce legal, patrimonio y novedad (`src/legal_overlay.py`):**
+4. **Confirmación óptica Sentinel-2 multi-tesela y CNN local en GPU (`src/s2_confirm.py`, `src/mining_cnn.py`):**
+   - Selecciona escenas balanceadas por tesela MGRS con máscara oficial **SCL**, calcula la mediana en CUDA (`torch.nanmedian`) y genera 7 bandas (`R, G, B, BSI, NDTI, NDWI, NDSI`).
+   - **Clasificador CNN Earthrise / Amazon Mining Watch (`44px_v2.6_rgb_ir`, licencia MIT):** portado a PyTorch puro (`src/mining_cnn.py`, sin dependencia de TensorFlow) con aumentación de 4 rotaciones (TTA) en RTX 5060 CUDA. Recupera el canal NIR desde `NDWI` y evalúa cada alerta amazónica (`cnn_mining_prob`, `0–1`) para degradar automáticamente chacras y palma aceitera seca mientras preserva el 100% de los frentes mineros validados.
+5. **Cruce legal, patrimonio, topografía y novedad (`src/legal_overlay.py`):**
+   - Registra elevación (`m`), pendiente (`°`), puntaje compuesto de confianza (`0–100`) y probabilidad CNN en cada polígono.
    - Cruce espacial contra capas oficiales del Estado peruano en `data/legal/`: **SERNANP** (ANP Nacionales, Zonas Reservadas, ACR, ACP, Zonas de Amortiguamiento, Ecosistemas Frágiles, Bosques Protectores), **Comunidades Nativas**, **Reservas Indígenas/PIACI**, **Catastro Minero INGEMMET (Zonas 17S/18S/19S)**, **Qhapaq Ñan** y **Monumentos Arqueológicos SIGDA (Ministerio de Cultura)**.
    - **Cruce de novedad contra Amazon Mining Watch:** contrasta cada alerta amazónica 2026 con los polígonos históricos abiertos de Earth Genome / Amazon Mining Watch (`data/reference/`) para etiquetar `POSIBLE_FOCO_NUEVO_2026` vs `FOCO_CONOCIDO_EN_EXPANSION`.
 6. **Juez determinista (`src/eval_benchmark.py`):** bloquea el escalado hasta que el piloto en **ACP Panguana / Río Yuyapichis** (verdad de campo independiente 5+5 verificada en Sentinel-2 2024 vs 2026) alcance `Recall >= 0.85` y `FPR <= 0.05` (resultado actual: **`Recall = 1.0`, `FPR = 0.0`**).
-7. **Auditoría escéptica y visor estático (`src/claude_audit.py`, `src/dossier_builder.py`, `docs/`):** genera fichas visuales 4-panel PNG y el visor interactivo Leaflet + Tailwind en `docs/index.html`.
+7. **Auditoría escéptica y visor estático (`src/claude_audit.py`, `src/dossier_builder.py`, `docs/`):** genera fichas visuales 4-panel WebP para todas las alertas y el visor interactivo Leaflet (`docs/index.html`) con filtro por probabilidad CNN y exportación CSV filtrada.
 
 ---
 
@@ -87,8 +90,9 @@ python -m http.server 8080 -d docs
 
 ## Fuentes de datos y créditos
 
-- **Sentinel-1 RTC, Sentinel-2 L2A, JRC Global Surface Water y ESA WorldCover 10 m:** Copernicus / ESA / EC JRC vía [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/).
-- **Catálogo histórico de referencia:** [Amazon Mining Watch](https://amazonminingwatch.org/) (Earth Genome / Pulitzer Center / Amazon Conservation) vía Source Cooperative.
+- **Sentinel-1 RTC, Sentinel-2 L2A, Copernicus DEM 30 m (`cop-dem-glo-30`), JRC Global Surface Water y ESA WorldCover 10 m:** Copernicus / ESA / EC JRC vía [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/).
+- **Catálogo histórico y pesos CNN (MIT):** [Amazon Mining Watch](https://amazonminingwatch.org/) y [`earthrise-media/mining-detector`](https://github.com/earthrise-media/mining-detector) (Earth Genome / Pulitzer Center / Amazon Conservation).
+- **Inspiración de enmascaramiento topográfico SAR:** [`SERVIR-Amazonia/rami-peru`](https://github.com/SERVIR-Amazonia/rami-peru).
 - **Capas oficiales del Perú:** SERNANP (ANP, ACR, ACP, Zonas de Amortiguamiento, Comunidades Nativas, Reservas Indígenas, Qhapaq Ñan, Ecosistemas Frágiles), INGEMMET (Catastro Minero) y Ministerio de Cultura (SIGDA — Monumentos Arqueológicos).
 
 Publicado bajo licencia **[MIT](LICENSE)** — Proyecto mantenido por [Dario Morales](https://dariomorales.com).

@@ -23,6 +23,8 @@ from config import (
     AGRO_RECTANGULARITY_MIN,
     AMW_KNOWN_BUFFER_M,
     ARID_MIN_AREA_HA,
+    CNN_MINING_HIGH_PROB,
+    CNN_MINING_LOW_PROB,
     LEGAL_DIR,
     MAX_DREDGE_AREA_M2,
     MIN_DREDGE_AREA_M2,
@@ -31,6 +33,7 @@ from config import (
     REF_DIR,
     ZoneConfig,
 )
+from src.mining_cnn import score_utm_centroids_cnn
 
 HIGH_PROTECTION_KEYS = (
     "anp_nacional",
@@ -117,6 +120,8 @@ def _poly_stats(
     s2_ndti: np.ndarray | None,
     s2_ndwi: np.ndarray | None,
     dist_river_m: np.ndarray | None,
+    dem_elev: np.ndarray | None = None,
+    dem_slope: np.ndarray | None = None,
 ) -> dict[str, Any]:
     """Fast windowed raster stats inside one UTM polygon."""
     minx, miny, maxx, maxy = poly.bounds
@@ -171,11 +176,35 @@ def _poly_stats(
     else:
         out["dist_to_river_m"] = None
 
+    if dem_elev is not None:
+        el_vals = dem_elev[r0:r1, c0:c1][mask]
+        el_fin = el_vals[np.isfinite(el_vals)]
+        out["elevation_m"] = round(float(np.median(el_fin)), 1) if len(el_fin) else None
+    else:
+        out["elevation_m"] = None
+
+    if dem_slope is not None:
+        sl_vals = dem_slope[r0:r1, c0:c1][mask]
+        sl_fin = sl_vals[np.isfinite(sl_vals)]
+        out["slope_deg"] = round(float(np.median(sl_fin)), 1) if len(sl_fin) else None
+    else:
+        out["slope_deg"] = None
+
     return out
 
 
+def _valid_num(v: Any) -> float | None:
+    if v is None:
+        return None
+    try:
+        fv = float(v)
+    except (TypeError, ValueError):
+        return None
+    return fv if np.isfinite(fv) else None
+
+
 def _classify_pre_triage(rec: dict[str, Any]) -> str:
-    """Deterministic physical + optical + geometric pre-triage class for Amazonia and Arid/Andean biomes."""
+    """Deterministic physical + optical + geometric + CNN pre-triage class for Amazonia and Arid/Andean biomes."""
     atype = rec.get("alert_type", "")
     biome = rec.get("biome", "amazonia")
     leg = str(rec.get("legal_status", "")).lower()
@@ -187,8 +216,8 @@ def _classify_pre_triage(rec: dict[str, Any]) -> str:
             return "RELAVERA_O_POZA_ANDINA_CANDIDATA"
         if in_protected:
             return "EXPANSION_ARIDA_EN_PATRIMONIO_O_ANP"
-        d_vv = rec.get("delta_vh_db")  # stores ΔVV for arid biome
-        bsi = rec.get("s2_bsi")
+        d_vv = _valid_num(rec.get("delta_vh_db"))  # stores ΔVV for arid biome
+        bsi = _valid_num(rec.get("s2_bsi"))
         if d_vv is not None and d_vv >= 3.8:
             return "INFRAESTRUCTURA_MINERA_ARIDA"
         if bsi is not None and bsi >= 0.10:
@@ -201,13 +230,14 @@ def _classify_pre_triage(rec: dict[str, Any]) -> str:
             return "CERCA_DE_PUERTO_URBANO"
         return "POSIBLE_DRAGA_AISLADA"
 
-    bsi = rec.get("s2_bsi")
-    ndti = rec.get("s2_ndti")
-    ndwi_p90 = rec.get("s2_ndwi_p90")
-    s2_pct = float(rec.get("s2_valid_pct") or 0.0)
-    rect = float(rec.get("rectangularity") or 0.0)
-    dist_r = rec.get("dist_to_river_m")
-    dvh = rec.get("delta_vh_db")
+    bsi = _valid_num(rec.get("s2_bsi"))
+    ndti = _valid_num(rec.get("s2_ndti"))
+    ndwi_p90 = _valid_num(rec.get("s2_ndwi_p90"))
+    s2_pct = _valid_num(rec.get("s2_valid_pct")) or 0.0
+    rect = _valid_num(rec.get("rectangularity")) or 0.0
+    dist_r = _valid_num(rec.get("dist_to_river_m"))
+    dvh = _valid_num(rec.get("delta_vh_db"))
+    cnn_p = _valid_num(rec.get("cnn_mining_prob"))
 
     # Strong lateral riverbank erosion / meander migration directly into active river channel (post-2021)
     if (
@@ -219,14 +249,26 @@ def _classify_pre_triage(rec: dict[str, Any]) -> str:
     ):
         return "EROSION_O_MARGEN_FLUVIAL"
 
-    # Strong alluvial mining physical signature: high bare soil + turbidity/water + non-rectangular + river corridor
+    # Strong alluvial mining physical + CNN signature:
+    # (a) Classic optical bare soil + turbidity/water OR (b) High Earthrise/AMW CNN prob (>= 0.65) + bare soil
     is_mining_optical = (
         s2_pct >= 25.0
         and bsi is not None
-        and bsi >= 0.03
-        and ((ndti is not None and ndti >= 0.03) or (ndwi_p90 is not None and ndwi_p90 >= -0.05))
         and rect < AGRO_RECTANGULARITY_MIN
-        and (dist_r is None or dist_r <= 2000.0)
+        and (dist_r is None or dist_r <= 2500.0)
+        and (
+            (
+                bsi >= 0.03
+                and ((ndti is not None and ndti >= 0.03) or (ndwi_p90 is not None and ndwi_p90 >= -0.05))
+                and (cnn_p is None or cnn_p >= CNN_MINING_LOW_PROB)
+            )
+            or (
+                cnn_p is not None
+                and cnn_p >= CNN_MINING_HIGH_PROB
+                and bsi >= 0.01
+                and ((ndti is not None and ndti >= 0.02) or (ndwi_p90 is not None and ndwi_p90 >= -0.08))
+            )
+        )
     )
     if is_mining_optical:
         return "MINERIA_ALUVIAL_CANDIDATA"
@@ -235,6 +277,15 @@ def _classify_pre_triage(rec: dict[str, Any]) -> str:
         return "TALA_EN_ANP_O_INDIGENA"
 
     if rect >= AGRO_RECTANGULARITY_MIN and (dist_r is None or dist_r > 300.0):
+        return "PROBABLE_AGRICULTURA_O_PALMA"
+
+    # AMW CNN strongly rejects as non-mining on dry/inland optical patch (eliminates chacras & oil palm)
+    if (
+        cnn_p is not None
+        and cnn_p < CNN_MINING_LOW_PROB
+        and s2_pct >= 25.0
+        and (dist_r is None or dist_r > 250.0)
+    ):
         return "PROBABLE_AGRICULTURA_O_PALMA"
 
     if s2_pct >= 25.0 and bsi is not None and bsi < -0.05 and dvh is not None and dvh <= -3.5:
@@ -252,6 +303,65 @@ def _classify_pre_triage(rec: dict[str, Any]) -> str:
     return "CAMBIO_COBERTURA_POR_VERIFICAR"
 
 
+def _compute_confidence_score(rec: dict[str, Any]) -> int:
+    """
+    Deterministic multi-evidence forensic confidence score (0-100) combining SAR intensity,
+    Sentinel-2 spectral indices, Earthrise/AMW CNN probability, topography, and geometry.
+    """
+    biome = rec.get("biome", "amazonia")
+    atype = rec.get("alert_type", "")
+    d_sar = _valid_num(rec.get("delta_vh_db"))
+    bsi = _valid_num(rec.get("s2_bsi"))
+    ndti = _valid_num(rec.get("s2_ndti"))
+    cnn_p = _valid_num(rec.get("cnn_mining_prob"))
+    rect = _valid_num(rec.get("rectangularity"))
+    dist_r = _valid_num(rec.get("dist_to_river_m"))
+    slope = _valid_num(rec.get("slope_deg"))
+
+    if biome == "arid_andean":
+        score = 35.0
+        if atype == "posible_relavera_o_poza_arida":
+            score += 35.0
+        elif d_sar is not None and d_sar >= 4.5:
+            score += 25.0
+        elif d_sar is not None and d_sar >= 3.8:
+            score += 15.0
+        if bsi is not None and bsi >= 0.10:
+            score += 15.0
+        if slope is not None and slope <= 15.0:
+            score += 10.0
+        elif slope is not None and slope >= 24.0:
+            score -= 15.0
+        return int(np.clip(round(score), 5, 98))
+
+    if atype == "posible_draga_cfar":
+        score = 72.0 if not rec.get("near_port") else 22.0
+        return int(score)
+
+    score = 25.0
+    if d_sar is not None and d_sar <= -4.5:
+        score += 15.0
+    elif d_sar is not None and d_sar <= -3.5:
+        score += 8.0
+    if bsi is not None and bsi >= 0.04:
+        score += 18.0
+    elif bsi is not None and bsi < -0.02:
+        score -= 8.0
+    if ndti is not None and ndti >= 0.03:
+        score += 12.0
+    if cnn_p is not None:
+        score += (float(cnn_p) - 0.35) * 45.0  # up to +29 for 1.0, down to -16 for 0.0
+    if dist_r is not None and dist_r <= 1000.0:
+        score += 8.0
+    if rect is not None and rect >= AGRO_RECTANGULARITY_MIN:
+        score -= 20.0
+    if slope is not None and slope >= 18.0:
+        score -= 15.0
+    if rec.get("pre_triage_class") in ("PROBABLE_AGRICULTURA_O_PALMA", "EROSION_O_MARGEN_FLUVIAL"):
+        score = min(score, 32.0)
+    return int(np.clip(round(score), 5, 99))
+
+
 def vectorize_and_tag_alerts(
     zone: ZoneConfig,
     sar_alerts_tif: Path,
@@ -260,8 +370,9 @@ def vectorize_and_tag_alerts(
     s2_optical_tif: Path | None = None,
     jrc_water_tif: Path | None = None,
     osm_ports_geojson: Path | None = None,
+    dem_slope_tif: Path | None = None,
 ) -> Path:
-    """Convert SAR/Optical raster alerts to GeoJSON (WGS84) with hectares, physical stats, legal overlap, and AMW novelty."""
+    """Convert SAR/Optical raster alerts to GeoJSON (WGS84) with hectares, physical/DEM/CNN stats, legal overlap, and AMW novelty."""
     with rasterio.open(sar_alerts_tif) as src:
         delta_sar = src.read(1)
         band2_mask = (src.read(2) > 0.5).astype(np.uint8)
@@ -288,6 +399,14 @@ def vectorize_and_tag_alerts(
                 if np.any(river_ch):
                     dist_river_m = distance_transform_edt(~river_ch).astype(np.float32) * float(zone.pixel_size_m)
 
+    dem_elev = dem_slope = None
+    if dem_slope_tif is not None and dem_slope_tif.exists():
+        with rasterio.open(dem_slope_tif) as dem:
+            if dem.height == H and dem.width == W:
+                dem_elev = dem.read(1)
+                if dem.count >= 2:
+                    dem_slope = dem.read(2)
+
     kernel = np.ones((3, 3), np.uint8)
     band2_mask = cv2.morphologyEx(band2_mask, cv2.MORPH_OPEN, kernel)
     if zone.biome == "arid_andean":
@@ -304,7 +423,9 @@ def vectorize_and_tag_alerts(
             if area_ha >= ARID_MIN_AREA_HA:
                 mrr_area = max(poly.minimum_rotated_rectangle.area, 1e-6)
                 rect = round(float(poly.area / mrr_area), 3)
-                stats = _poly_stats(poly, transform, H, W, delta_sar, s2_bsi, s2_ndti, s2_ndwi, dist_river_m)
+                stats = _poly_stats(
+                    poly, transform, H, W, delta_sar, s2_bsi, s2_ndti, s2_ndwi, dist_river_m, dem_elev, dem_slope
+                )
                 records.append(
                     {
                         "id": f"{prefix}_inf_{len(records)+1:04d}",
@@ -334,7 +455,9 @@ def vectorize_and_tag_alerts(
             if area_ha >= 0.15:
                 mrr_area = max(poly.minimum_rotated_rectangle.area, 1e-6)
                 rect = round(float(poly.area / mrr_area), 3)
-                stats = _poly_stats(poly, transform, H, W, delta_sar, s2_bsi, s2_ndti, s2_ndwi, dist_river_m)
+                stats = _poly_stats(
+                    poly, transform, H, W, delta_sar, s2_bsi, s2_ndti, s2_ndwi, dist_river_m, dem_elev, dem_slope
+                )
                 records.append(
                     {
                         "id": f"{prefix}_rel_{len(records)+1:04d}",
@@ -364,7 +487,9 @@ def vectorize_and_tag_alerts(
             if area_ha >= MIN_PIT_AREA_HA:
                 mrr_area = max(poly.minimum_rotated_rectangle.area, 1e-6)
                 rect = round(float(poly.area / mrr_area), 3)
-                stats = _poly_stats(poly, transform, H, W, delta_sar, s2_bsi, s2_ndti, s2_ndwi, dist_river_m)
+                stats = _poly_stats(
+                    poly, transform, H, W, delta_sar, s2_bsi, s2_ndti, s2_ndwi, dist_river_m, dem_elev, dem_slope
+                )
                 records.append(
                     {
                         "id": f"{prefix}_pit_{len(records)+1:04d}",
@@ -392,7 +517,9 @@ def vectorize_and_tag_alerts(
             poly = shape(geom)
             area_m2 = poly.area
             if MIN_DREDGE_AREA_M2 <= area_m2 <= MAX_DREDGE_AREA_M2:
-                stats = _poly_stats(poly, transform, H, W, delta_sar, s2_bsi, s2_ndti, s2_ndwi, dist_river_m)
+                stats = _poly_stats(
+                    poly, transform, H, W, delta_sar, s2_bsi, s2_ndti, s2_ndwi, dist_river_m, dem_elev, dem_slope
+                )
                 records.append(
                     {
                         "id": f"{prefix}_drg_{len(records)+1:04d}",
@@ -465,10 +592,19 @@ def vectorize_and_tag_alerts(
         gdf_utm["dist_to_port_m"] = dist_list
         gdf_utm["nearest_port_name"] = name_list
 
-    # Assign automatic deterministic physical pre-triage class
-    gdf_utm["pre_triage_class"] = [
-        _classify_pre_triage(row) for row in gdf_utm.drop(columns=["geometry"]).to_dict(orient="records")
-    ]
+    # Local RTX 5060 PyTorch CNN scoring (Earthrise / Amazon Mining Watch MIT weights) for Amazonia zones
+    gdf_utm["cnn_mining_prob"] = None
+    if zone.biome == "amazonia" and s2_optical_tif is not None and s2_optical_tif.exists():
+        pts_xy = [(float(g.centroid.x), float(g.centroid.y)) for g in gdf_utm.geometry]
+        gdf_utm["cnn_mining_prob"] = score_utm_centroids_cnn(s2_optical_tif, pts_xy)
+
+    # Assign automatic deterministic physical + CNN pre-triage class and multi-evidence confidence score
+    rows_meta = gdf_utm.drop(columns=["geometry"]).to_dict(orient="records")
+    pre_classes = [_classify_pre_triage(row) for row in rows_meta]
+    gdf_utm["pre_triage_class"] = pre_classes
+    for row, cls in zip(rows_meta, pre_classes):
+        row["pre_triage_class"] = cls
+    gdf_utm["confidence_score"] = [_compute_confidence_score(row) for row in rows_meta]
 
     centroids_wgs = gdf_utm.geometry.centroid.to_crs("EPSG:4326")
     gdf_wgs = gdf_utm.to_crs("EPSG:4326")

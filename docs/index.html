@@ -120,7 +120,8 @@
     font: 0.85rem/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
   select:focus, button.ctrl-btn:focus { outline: none; border-color: var(--link); }
-  button.ctrl-btn { cursor: pointer; margin-left: auto; }
+  .ctrl-actions { display: flex; gap: 0.5rem; margin-left: auto; flex-wrap: wrap; }
+  button.ctrl-btn { cursor: pointer; }
   button.ctrl-btn:hover { background: #242424; border-color: var(--link); }
 
   .map-wrap {
@@ -336,7 +337,7 @@
 
   <h1>Minería ilegal en el Perú</h1>
   <p class="lead">
-    Detección satelital abierta con radar y óptico sobre 14 corredores amazónicos y andinos, cruzada con áreas protegidas, comunidades nativas, catastro minero, zonas arqueológicas y el catálogo histórico de Amazon Mining Watch.
+    Detección satelital abierta con radar (Sentinel-1), óptico (Sentinel-2), pendiente topográfica (Copernicus DEM 30 m) y clasificador CNN (Earthrise / Amazon Mining Watch, MIT) sobre 14 corredores amazónicos y andinos, cruzada con áreas protegidas, comunidades nativas, catastro minero y zonas arqueológicas.
   </p>
 
   <section class="stats" aria-label="Resumen">
@@ -425,14 +426,18 @@
       </select>
     </div>
     <div class="field">
-      <label for="filter-audit">Revisión</label>
+      <label for="filter-audit">Revisión / CNN</label>
       <select id="filter-audit">
         <option value="all">Todas</option>
-        <option value="audited">Solo revisadas (36)</option>
+        <option value="cnn_high">CNN minería ≥ 65% (Amazonía)</option>
+        <option value="audited">Solo revisadas</option>
         <option value="with_patch">Con ficha visual</option>
       </select>
     </div>
-    <button id="btn-fit" type="button" class="ctrl-btn">Ajustar mapa</button>
+    <div class="ctrl-actions">
+      <button id="btn-export-csv" type="button" class="ctrl-btn">Exportar CSV</button>
+      <button id="btn-fit" type="button" class="ctrl-btn">Ajustar mapa</button>
+    </div>
   </section>
 
   <section class="map-wrap">
@@ -462,6 +467,10 @@
       <div>
         <p><strong>Óptico y turbidez (abajo)</strong></p>
         <p>Imagen satelital libre de nubes en color real (izquierda) y mapa de sedimentos/suelo removido (derecha). Permite distinguir frentes mineros irregulares de parcelas agrícolas rectangulares o barras de arena.</p>
+      </div>
+      <div>
+        <p><strong>Pendiente DEM 30 m y CNN</strong></p>
+        <p>Copernicus DEM 30 m filtra laderas escarpadas para suprimir falsos positivos por layover SAR y deslizamientos en selva alta y sierra. En Amazonía, el clasificador CNN abierto de Earthrise / Amazon Mining Watch (MIT) evalúa cada parche RGB+NIR para distinguir frentes mineros de chacras o palma.</p>
       </div>
       <div>
         <p><strong>Cruce legal e histórico</strong></p>
@@ -494,7 +503,7 @@
       <strong>Alcance y límites.</strong> Estas detecciones son alertas satelitales indicativas (10 m de resolución) para priorizar verificación técnica, periodística o en campo. No constituyen prueba judicial ni imputación contra personas, comunidades o titulares mineros. La superposición con el Catastro Minero es referencial y no acredita vigencia ni autorización de actividades.
     </p>
     <p>
-      Datos abiertos: Copernicus Sentinel-1 y Sentinel-2, JRC Global Surface Water y ESA WorldCover vía Microsoft Planetary Computer; Amazon Mining Watch; capas públicas de SERNANP, INGEMMET y Ministerio de Cultura (SIGDA). Código bajo licencia <a href="https://github.com/dariodemh/mineria-ilegal/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>.
+      Datos y modelos abiertos: Copernicus Sentinel-1, Sentinel-2, Copernicus DEM 30 m, JRC Global Surface Water y ESA WorldCover vía Microsoft Planetary Computer; catálogo y pesos CNN MIT de <a href="https://github.com/earthrise-media/mining-detector" target="_blank" rel="noopener noreferrer">Earthrise / Amazon Mining Watch</a>; capas públicas de SERNANP, INGEMMET y Ministerio de Cultura (SIGDA). Código bajo licencia <a href="https://github.com/dariodemh/mineria-ilegal/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>.
     </p>
   </footer>
 
@@ -517,6 +526,7 @@
       const PAGE_SIZE = 36;
       let visibleLimit = PAGE_SIZE;
       let allFeatures = [];
+      let lastFiltered = [];
       let polygonLayer = L.featureGroup().addTo(map);
       let overviewMarkerLayer = L.featureGroup().addTo(map);
 
@@ -579,7 +589,8 @@
         const metrics = [
           p.delta_vh_db != null ? `${isArid ? 'ΔVV' : 'ΔVH'} ${p.delta_vh_db} dB` : null,
           p.s2_bsi != null ? `BSI ${p.s2_bsi}` : null,
-          p.s2_ndti != null ? `NDTI ${p.s2_ndti}` : null,
+          p.cnn_mining_prob != null ? `CNN ${Math.round(p.cnn_mining_prob * 100)}%` : null,
+          p.slope_deg != null ? `${p.slope_deg}°` : null,
           p.dist_to_river_m != null ? `río ${Math.round(p.dist_to_river_m)} m` : null
         ].filter(Boolean).join(' · ');
 
@@ -653,6 +664,15 @@
             if (p.rectangularity >= 0.68) parts.push(`Geometría regular (rect. ${p.rectangularity}), más típica de parcela agrícola o palma.`);
             else if (p.rectangularity <= 0.52) parts.push(`Contorno irregular/ramificado (rect. ${p.rectangularity}), compatible con frente extractivo.`);
           }
+          if (p.cnn_mining_prob != null) {
+            const pct = Math.round(p.cnn_mining_prob * 100);
+            if (pct >= 65) parts.push(`El clasificador CNN (Earthrise/AMW) asigna ${pct}% de probabilidad minera.`);
+            else if (pct < 25) parts.push(`El clasificador CNN (Earthrise/AMW) asigna solo ${pct}% de probabilidad minera (más compatible con claro agrícola o vegetación seca).`);
+          }
+        }
+
+        if (p.slope_deg != null && p.elevation_m != null) {
+          parts.push(`Topografía: pendiente ${p.slope_deg}° a ${Math.round(p.elevation_m)} m s. n. m.`);
         }
 
         if (p.novelty_status === 'POSIBLE_FOCO_NUEVO_2026') {
@@ -671,6 +691,8 @@
           p.delta_vh_db != null ? `${isArid ? 'ΔVV' : 'ΔVH'} ${p.delta_vh_db} dB` : null,
           p.s2_bsi != null ? `BSI ${p.s2_bsi}` : null,
           p.s2_ndti != null ? `NDTI ${p.s2_ndti}` : null,
+          p.cnn_mining_prob != null ? `CNN ${Math.round(p.cnn_mining_prob * 100)}%` : null,
+          p.slope_deg != null ? `${p.slope_deg}°` : null,
           p.dist_to_river_m != null ? `río ${Math.round(p.dist_to_river_m)} m` : null
         ].filter(Boolean).join(' · ');
 
@@ -695,6 +717,9 @@
           const items = [
             ['Fechas radar (S1)', fmtDates(p.current_dates) || '—'],
             ['Órbita', p.relative_orbit ? `${p.relative_orbit} (${p.orbit_state || ''})` : '—'],
+            ['Prob. CNN (Earthrise/AMW)', p.cnn_mining_prob != null ? `${Math.round(p.cnn_mining_prob * 100)}%` : (isArid ? 'N/A (árido)' : 'Nube S2')],
+            ['Confianza compuesta', p.confidence_score != null ? `${p.confidence_score} / 100` : '—'],
+            ['Pendiente / Elevación (DEM)', p.slope_deg != null ? `${p.slope_deg}° · ${p.elevation_m != null ? Math.round(p.elevation_m) + ' m' : '—'}` : '—'],
             ['NDWI (pozas/agua)', p.s2_ndwi_p90 != null ? String(p.s2_ndwi_p90) : '—'],
             ['Forma (rectangularidad)', p.rectangularity != null ? String(p.rectangularity) : '—'],
             ['Distancia al río', p.dist_to_river_m != null ? `${Math.round(p.dist_to_river_m).toLocaleString('es-PE')} m` : '—'],
@@ -758,10 +783,12 @@
             return false;
           }
           if (nVal !== 'all' && p.novelty_status !== nVal) return false;
+          if (aVal === 'cnn_high' && (p.cnn_mining_prob == null || Number(p.cnn_mining_prob) < 0.65)) return false;
           if (aVal === 'audited' && !p.opus_classification && !p.neon_label) return false;
           if (aVal === 'with_patch' && !p.patch_url) return false;
           return true;
         });
+        lastFiltered = filtered;
 
         const totalHa = filtered.reduce((acc, f) => acc + (Number(f.properties?.area_ha) || 0), 0);
         const dredges = filtered.filter(f => f.properties?.alert_type === 'posible_draga_cfar' && f.properties?.pre_triage_class !== 'CERCA_DE_PUERTO_URBANO').length;
@@ -857,6 +884,30 @@
       });
       document.getElementById('btn-clear-sel').addEventListener('click', () => {
         document.getElementById('selected-section').hidden = true;
+      });
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const cols = [
+          'id', 'zone_id', 'zone_name', 'biome', 'pre_triage_class', 'confidence_score',
+          'cnn_mining_prob', 'area_ha', 'delta_vh_db', 's2_bsi', 's2_ndti', 's2_ndwi_p90',
+          'slope_deg', 'elevation_m', 'rectangularity', 'dist_to_river_m',
+          'legal_status', 'novelty_status', 'neon_label', 'lat', 'lon'
+        ];
+        const esc = v => {
+          const s = v == null ? '' : String(v);
+          return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+        const rows = [cols.concat(['google_maps_url']).join(',')];
+        lastFiltered.forEach(f => {
+          const p = f.properties || {};
+          const url = (p.lat != null && p.lon != null) ? `https://www.google.com/maps/@${p.lat},${p.lon},16z/data=!3m1!1e3` : '';
+          rows.push(cols.map(k => esc(p[k])).concat([esc(url)]).join(','));
+        });
+        const blob = new Blob(['\ufeff' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `alertas_mineria_peru_${lastFiltered.length}.csv`;
+        a.click();
+        URL.revokeObjectURL(a.href);
       });
       document.getElementById('btn-fit').addEventListener('click', () => {
         const bounds = polygonLayer.getBounds();

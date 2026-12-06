@@ -18,6 +18,7 @@ from src.arid_detector import run_tiled_arid_detection
 from src.dossier_builder import build_github_pages_bundle
 from src.eval_benchmark import evaluate_pilot
 from src.geo_context import (
+    download_dem_slope_context,
     download_jrc_water_context,
     download_osm_settlements_ports,
     download_worldcover_context,
@@ -47,6 +48,7 @@ def run_zone(zone_id: str, step: str = "all", force: bool = False) -> None:
     s2_baseline_tif = PROC_DIR / f"{zone_id}_s2_baseline.tif"
     jrc_water_tif = PROC_DIR / f"{zone_id}_jrc_water.tif"
     worldcover_tif = PROC_DIR / f"{zone_id}_worldcover.tif"
+    dem_slope_tif = PROC_DIR / f"{zone_id}_dem_slope.tif"
     osm_ports_geojson = PROC_DIR / f"{zone_id}_osm_ports.geojson"
     zone_geojson = OUT_DIR / f"alerts_{zone_id}.geojson"
 
@@ -76,16 +78,23 @@ def run_zone(zone_id: str, step: str = "all", force: bool = False) -> None:
             or not is_step_done(zone_id, "download_context")
             or not jrc_water_tif.exists()
             or not worldcover_tif.exists()
+            or not dem_slope_tif.exists()
             or not osm_ports_geojson.exists()
         ):
-            print(f"[{zone_id}] 1c/4 Descargando JRC-GSW, ESA WorldCover 10 m y puertos/poblados...")
+            print(f"[{zone_id}] 1c/4 Descargando JRC-GSW, ESA WorldCover 10 m, Copernicus DEM 30 m y puertos...")
             jrc_p = download_jrc_water_context(zone)
             wc_p = download_worldcover_context(zone)
+            dem_p = download_dem_slope_context(zone)
             osm_p = download_osm_settlements_ports(zone)
             mark_step_done(
                 zone_id,
                 "download_context",
-                {"jrc": str(jrc_p) if jrc_p else None, "wc": str(wc_p) if wc_p else None, "osm": str(osm_p)},
+                {
+                    "jrc": str(jrc_p) if jrc_p else None,
+                    "wc": str(wc_p) if wc_p else None,
+                    "dem": str(dem_p) if dem_p else None,
+                    "osm": str(osm_p),
+                },
             )
 
     # 2. Detección por ventanas en RTX 5060 (Amazonía vs Motor Paralelo Andino/Árido)
@@ -93,7 +102,7 @@ def run_zone(zone_id: str, step: str = "all", force: bool = False) -> None:
         if force or not is_step_done(zone_id, "detect_sar") or not sar_alerts_tif.exists():
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             if zone.biome == "arid_andean":
-                print(f"[{zone_id}] 2/4 Corriendo Motor Andino/Árido (ΔVV+ + S2 relaveras/desmontes) en RTX 5060...")
+                print(f"[{zone_id}] 2/4 Corriendo Motor Andino/Árido (ΔVV+ + DEM 30m + S2 relaveras) en RTX 5060...")
                 run_tiled_arid_detection(
                     manifest["baseline_files"],
                     manifest["current_files"],
@@ -102,23 +111,25 @@ def run_zone(zone_id: str, step: str = "all", force: bool = False) -> None:
                     s2_curr_tif=s2_optical_tif if s2_optical_tif.exists() else None,
                     worldcover_tif=worldcover_tif if worldcover_tif.exists() else None,
                     jrc_water_tif=jrc_water_tif if jrc_water_tif.exists() else None,
+                    dem_slope_tif=dem_slope_tif if dem_slope_tif.exists() else None,
                 )
             else:
-                print(f"[{zone_id}] 2/4 Corriendo Motor Amazónico (Lee + ΔVH + JRC + WorldCover + CA-CFAR) en RTX 5060...")
+                print(f"[{zone_id}] 2/4 Corriendo Motor Amazónico (Lee + ΔVH + DEM 30m + JRC + WorldCover + CFAR)...")
                 run_tiled_sar_detection(
                     manifest["baseline_files"],
                     manifest["current_files"],
                     sar_alerts_tif,
                     jrc_water_tif=jrc_water_tif if jrc_water_tif.exists() else None,
                     worldcover_tif=worldcover_tif if worldcover_tif.exists() else None,
+                    dem_slope_tif=dem_slope_tif if dem_slope_tif.exists() else None,
                 )
             mark_step_done(zone_id, "detect_sar", {"out_tif": str(sar_alerts_tif), "biome": zone.biome})
 
-    # 3. Vectorización métrica, métricas S2/geométricas, cruce legal nacional y novedad AMW
+    # 3. Vectorización métrica, métricas S2/DEM/CNN/geométricas, cruce legal nacional y novedad AMW
     if step in ("all", "vectorize"):
         if force or not is_step_done(zone_id, "vectorize") or not zone_geojson.exists():
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            print(f"[{zone_id}] 3/4 Vectorizando alertas, cruzando capas legales/arqueológicas y novedad AMW...")
+            print(f"[{zone_id}] 3/4 Vectorizando alertas, CNN AMW (GPU), DEM 30m, cruce legal y novedad AMW...")
             vectorize_and_tag_alerts(
                 zone,
                 sar_alerts_tif,
@@ -127,6 +138,7 @@ def run_zone(zone_id: str, step: str = "all", force: bool = False) -> None:
                 s2_optical_tif=s2_optical_tif if s2_optical_tif.exists() else None,
                 jrc_water_tif=jrc_water_tif if jrc_water_tif.exists() else None,
                 osm_ports_geojson=osm_ports_geojson if osm_ports_geojson.exists() else None,
+                dem_slope_tif=dem_slope_tif if dem_slope_tif.exists() else None,
             )
             mark_step_done(zone_id, "vectorize", {"geojson": str(zone_geojson)})
 

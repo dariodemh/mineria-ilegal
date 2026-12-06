@@ -177,11 +177,12 @@ def build_github_pages_bundle(
             return 4
         return 3
 
-    def _priority(feat: dict[str, Any]) -> tuple[int, int, int, int, float]:
+    def _priority(feat: dict[str, Any]) -> tuple[int, int, int, int, int, float]:
         p = feat.get("properties", {})
         nt = _neon_tier(p)
         has_audit = 1 if (p.get("opus_classification") and nt > 0) else 0
         tr = triage_order.get(str(p.get("pre_triage_class", "")), 2)
+        conf = int(p.get("confidence_score") or 0)
         leg = str(p.get("legal_status", "")).lower()
         legal_rank = (
             2
@@ -200,7 +201,7 @@ def build_github_pages_bundle(
             )
             else (1 if "amortiguamiento" in leg else 0)
         )
-        return (nt, has_audit, tr, legal_rank, float(p.get("area_ha") or 0.0))
+        return (nt, has_audit, tr, legal_rank, conf, float(p.get("area_ha") or 0.0))
 
     merged_features.sort(key=_priority, reverse=True)
 

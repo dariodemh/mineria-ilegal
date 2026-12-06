@@ -202,3 +202,63 @@ def test_state_checkpoint_and_dossier_merge(tmp_path: Path):
     )
     merged = json.loads(out.read_text(encoding="utf-8"))
     assert merged["metadata"]["total_alerts"] == 1
+
+
+def test_dem_slope_rejects_steep_layover_in_both_biomes():
+    # Amazonia: steep piedmont slope (35°) vs flat terrace (4°)
+    base_vv = np.full((3, 48, 48), 0.16, dtype=np.float32)
+    base_vh = np.full((3, 48, 48), 0.05, dtype=np.float32)
+    curr_vv = base_vv.copy()
+    curr_vh = base_vh.copy()
+    curr_vh[:, 6:16, 6:16] = 0.015    # steep slope landslide / layover
+    curr_vh[:, 28:38, 28:38] = 0.015  # flat alluvial terrace
+    slope = np.full((48, 48), 4.0, dtype=np.float32)
+    slope[6:16, 6:16] = 35.0
+    _, pit_mask, _ = detect_window(base_vv, base_vh, curr_vv, curr_vh, slope_deg=slope)
+    assert pit_mask[11, 11] == 0.0, "Ladera escarpada (>24°) debe rechazarse en Amazonía"
+    assert pit_mask[33, 33] == 1.0, "Terraza plana (4°) debe mantenerse activa"
+
+    # Arid/Andean: steep canyon wall (38°) vs flat bench (8°)
+    b_vv = np.full((3, 48, 48), 0.04, dtype=np.float32)
+    c_vv = b_vv.copy()
+    c_vv[:, 6:16, 6:16] = 0.14    # canyon layover
+    c_vv[:, 28:38, 28:38] = 0.14  # flat camp/dump
+    slope_a = np.full((48, 48), 8.0, dtype=np.float32)
+    slope_a[6:16, 6:16] = 38.0
+    _, infra, _ = detect_arid_window(b_vv, c_vv, slope_deg=slope_a)
+    assert infra[11, 11] == 0.0, "Pared de cañón (>30°) debe rechazarse en motor Árido"
+    assert infra[33, 33] == 1.0, "Plataforma en terreno moderado (8°) debe detectarse"
+
+
+def test_amw_cnn_pytorch_forward_and_pre_triage_downgrade():
+    from src.legal_overlay import _classify_pre_triage, _compute_confidence_score
+    from src.mining_cnn import _prepare_bgrn_patch
+
+    # Synthetic 4-band (R, G, B, NDWI) window must produce valid standardized (4, 44, 44) patch
+    arr = np.zeros((4, 44, 44), dtype=np.float32)
+    arr[0], arr[1], arr[2], arr[3] = 0.14, 0.16, 0.13, -0.35
+    patch = _prepare_bgrn_patch(arr)
+    assert patch is not None and patch.shape == (4, 44, 44) and np.isfinite(patch).all()
+
+    # Dry inland clearing rejected by AMW CNN (prob=0.02) -> downgraded to agriculture/palm
+    agro_rec = {
+        "biome": "amazonia",
+        "alert_type": "poza_o_tala_persistente",
+        "legal_status": "FUERA_DE_CAPAS_LEGALES",
+        "s2_valid_pct": 100.0,
+        "s2_bsi": 0.01,
+        "s2_ndti": 0.01,
+        "rectangularity": 0.55,
+        "dist_to_river_m": 1500.0,
+        "delta_vh_db": -4.1,
+        "cnn_mining_prob": 0.02,
+        "slope_deg": 6.0,
+    }
+    assert _classify_pre_triage(agro_rec) == "PROBABLE_AGRICULTURA_O_PALMA"
+
+    # Non-rectangular river-corridor scar confirmed by AMW CNN (prob=0.95) -> candidate + high confidence
+    mine_rec = {**agro_rec, "s2_bsi": 0.07, "s2_ndti": 0.06, "dist_to_river_m": 120.0, "cnn_mining_prob": 0.95}
+    cls = _classify_pre_triage(mine_rec)
+    assert cls == "MINERIA_ALUVIAL_CANDIDATA"
+    mine_rec["pre_triage_class"] = cls
+    assert _compute_confidence_score(mine_rec) >= 80

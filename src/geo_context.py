@@ -123,6 +123,72 @@ def download_worldcover_context(zone: ZoneConfig) -> Path | None:
     return out_path
 
 
+def download_dem_slope_context(zone: ZoneConfig) -> Path | None:
+    """
+    Download Copernicus DEM 30 m (cop-dem-glo-30) from Planetary Computer aligned to the exact
+    10 m UTM grid, compute terrain slope in degrees, and save a 2-band GeoTIFF:
+      Band 1: elevation_m (float32)
+      Band 2: slope_deg   (float32, 0-90 deg)
+    Used to suppress SAR layover/foreshortening and steep-hillside landslides (inspired by SERVIR RAMI).
+    """
+    out_path = PROC_DIR / f"{zone.zone_id}_dem_slope.tif"
+    if out_path.exists():
+        return out_path
+
+    grid = build_metric_grid(zone)
+    catalog = pystac_client.Client.open(STAC_URL, modifier=pc.sign_inplace)
+    items = list(catalog.search(collections=["cop-dem-glo-30"], bbox=list(zone.bbox_wgs84)).items())
+    if not items:
+        return None
+
+    elev = np.full((grid["height"], grid["width"]), np.nan, dtype=np.float32)
+    for item in items:
+        if "data" not in item.assets:
+            continue
+        with rasterio.open(item.assets["data"].href) as src, WarpedVRT(
+            src,
+            crs=grid["crs"],
+            transform=grid["transform"],
+            width=grid["width"],
+            height=grid["height"],
+            resampling=Resampling.bilinear,
+            nodata=np.nan,
+        ) as vrt:
+            arr = vrt.read(1).astype(np.float32)
+            fill = np.isnan(elev) & np.isfinite(arr)
+            elev[fill] = arr[fill]
+
+    if not np.isfinite(elev).any():
+        return None
+
+    # Fill isolated edge NaNs before computing finite-difference slope
+    elev_filled = np.nan_to_num(elev, nan=float(np.nanmedian(elev)))
+    px = float(zone.pixel_size_m)
+    dz_dy, dz_dx = np.gradient(elev_filled, px, px)
+    slope_deg = np.degrees(np.arctan(np.hypot(dz_dx, dz_dy))).astype(np.float32)
+    slope_deg[~np.isfinite(elev)] = np.nan
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with rasterio.open(
+        out_path,
+        "w",
+        driver="GTiff",
+        height=grid["height"],
+        width=grid["width"],
+        count=2,
+        dtype="float32",
+        crs=grid["crs"],
+        transform=grid["transform"],
+        nodata=np.nan,
+        compress="deflate",
+        tiled=True,
+    ) as dst:
+        dst.write(elev, 1)
+        dst.write(slope_deg, 2)
+        dst.descriptions = ("elevation_m", "slope_deg")
+    return out_path
+
+
 def download_jrc_water_context(zone: ZoneConfig) -> Path | None:
     """
     Download JRC Global Surface Water (occurrence 0-100%, max_extent 0/1) from Planetary Computer

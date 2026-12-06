@@ -23,6 +23,7 @@ from config import (
     ARID_VV_GAIN_DB,
     JRC_RIVER_OCCURRENCE_MIN,
     PERSISTENCE_MIN_PASSES,
+    SLOPE_MAX_DEG_ARID,
     TILE_OVERLAP,
     TILE_SIZE,
 )
@@ -42,6 +43,7 @@ def detect_arid_window(
     s2_curr_ndsi: np.ndarray | None = None,
     worldcover: np.ndarray | None = None,
     jrc_occ: np.ndarray | None = None,
+    slope_deg: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
     Run arid/Andean mining expansion detection on one tile window.
@@ -66,6 +68,9 @@ def detect_arid_window(
     if s2_curr_ndsi is not None:
         snow = np.isfinite(s2_curr_ndsi) & (s2_curr_ndsi >= ARID_NDSI_SNOW_MAX)
         excluded |= binary_dilation(snow, structure=struct5)
+    if slope_deg is not None:
+        # Exclude steep canyon walls (> 30°) to suppress SAR layover/foreshortening in Pataz / Secocha / Ananea
+        excluded |= np.isfinite(slope_deg) & (slope_deg >= SLOPE_MAX_DEG_ARID)
 
     valid_land = ~excluded
 
@@ -129,6 +134,7 @@ def run_tiled_arid_detection(
     s2_curr_tif: Path | None = None,
     worldcover_tif: Path | None = None,
     jrc_water_tif: Path | None = None,
+    dem_slope_tif: Path | None = None,
 ) -> Path:
     """Process full arid/Andean corridor GeoTIFFs in 1024x1024 overlapping tiles on RTX 5060."""
     import rasterio
@@ -147,6 +153,7 @@ def run_tiled_arid_detection(
     s2c_src = rasterio.open(s2_curr_tif) if (s2_curr_tif and s2_curr_tif.exists()) else None
     wc_src = rasterio.open(worldcover_tif) if (worldcover_tif and worldcover_tif.exists()) else None
     jrc_src = rasterio.open(jrc_water_tif) if (jrc_water_tif and jrc_water_tif.exists()) else None
+    dem_src = rasterio.open(dem_slope_tif) if (dem_slope_tif and dem_slope_tif.exists()) else None
 
     try:
         with rasterio.open(out_path, "w", **profile) as dst:
@@ -169,6 +176,7 @@ def run_tiled_arid_detection(
                     s2c_ndsi = s2c_src.read(7, window=win) if (s2c_src and s2c_src.count >= 7) else None
                     wc = wc_src.read(1, window=win) if wc_src else None
                     jrc_occ = jrc_src.read(1, window=win) if jrc_src else None
+                    slope = dem_src.read(2, window=win) if (dem_src and dem_src.count >= 2) else None
 
                     d_vv, infra_m, pond_m = detect_arid_window(
                         b_vv,
@@ -180,6 +188,7 @@ def run_tiled_arid_detection(
                         s2_curr_ndsi=s2c_ndsi,
                         worldcover=wc,
                         jrc_occ=jrc_occ,
+                        slope_deg=slope,
                     )
 
                     tr0, tc0 = row - r0, col - c0
@@ -192,7 +201,7 @@ def run_tiled_arid_detection(
     finally:
         for s in base_srcs + curr_srcs:
             s.close()
-        for s in (s2b_src, s2c_src, wc_src, jrc_src):
+        for s in (s2b_src, s2c_src, wc_src, jrc_src, dem_src):
             if s is not None:
                 s.close()
         if HAS_TORCH and torch.cuda.is_available():

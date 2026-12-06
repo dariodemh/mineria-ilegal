@@ -11,5 +11,6 @@ planetary-computer>=1.0.0
 pydantic>=2.8.0
 pytest>=8.2.0
 tqdm>=4.66.0
+h5py>=3.10.0
 paramiko>=3.4.0
 python-dotenv>=1.0.1

@@ -6,252 +6,270 @@
       "classification": "INCONCLUSO",
       "confidence": "Baja",
       "alternative_explanation": "Laguna natural, bofedal o poza de minería antigua ya decantada y estable, no una actividad nueva.",
-      "rationale": "ΔVV de +0.42 dB, dentro del ruido del speckle: no hay cambio en la superficie. NDWI_p90 0.239 con NDTI -0.179 indica agua clara y quieta, no relave turbio en uso. Está dentro del catastro INGEMMET en la pampa de Ananea, donde abundan pozas mineras, pero sin cambio temporal no sirve como evidencia de actividad nueva. Hay que comparar con la serie histórica de S2 para ver si es una laguna natural."
+      "rationale": "ΔVV de +0.42 dB, dentro del ruido del speckle: no hay cambio en la superficie. NDWI_p90 0.239 con NDTI -0.179 indica agua clara y quieta, no relave turbio en uso. Está dentro del catastro INGEMMET en la pampa de Ananea, donde abundan pozas mineras, pero sin cambio temporal no sirve como evidencia de actividad nueva. Hay que comparar con la serie histórica de S2 para ver si es una laguna natural.",
+      "lat": -14.66374,
+      "lon": -69.461362
     },
     {
       "alert_id": "ard_ananea_rel_0152",
       "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
       "confidence": "Media",
       "alternative_explanation": "Suelo húmedo, deshielo o helada al inicio de la temporada de lluvias en la Puna, o el fondo rugoso de una poza recién vaciada.",
-      "rationale": "ΔVV de +5.26 dB en 0.69 ha. Es demasiado para explicarlo solo por humedad del suelo, que suele dar 2-3 dB, y encaja con un desmonte o un movimiento de tierra nuevo. Hay suelo desnudo leve (BSI 0.045), queda poca agua (NDWI 0.069) y está a 300 m de un río dentro de una concesión del corredor aurífero de Ananea. La zona es pequeña (unos 70 píxeles), así que el speckle pesa."
+      "rationale": "ΔVV de +5.26 dB en 0.69 ha. Es demasiado para explicarlo solo por humedad del suelo, que suele dar 2-3 dB, y encaja con un desmonte o un movimiento de tierra nuevo. Hay suelo desnudo leve (BSI 0.045), queda poca agua (NDWI 0.069) y está a 300 m de un río dentro de una concesión del corredor aurífero de Ananea. La zona es pequeña (unos 70 píxeles), así que el speckle pesa.",
+      "lat": -14.685588,
+      "lon": -69.433581
     },
     {
       "alert_id": "ard_ananea_rel_0126",
       "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
       "confidence": "Media",
       "alternative_explanation": "Corral o cerco ganadero de piedra (alpacas), o una pequeña cantera de áridos.",
-      "rationale": "La forma es bastante rectangular (0.80), lo que sugiere una poza excavada con bermas. ΔVV de +5.55 dB por bermas o material nuevo. Mezcla agua (NDWI 0.223) y suelo desnudo (BSI 0.091), y está dentro de una concesión a 2.3 km de La Rinconada. Mide solo 0.4 ha, en el límite de resolución de S1, así que conviene confirmar con imágenes de alta resolución."
+      "rationale": "La forma es bastante rectangular (0.80), lo que sugiere una poza excavada con bermas. ΔVV de +5.55 dB por bermas o material nuevo. Mezcla agua (NDWI 0.223) y suelo desnudo (BSI 0.091), y está dentro de una concesión a 2.3 km de La Rinconada. Mide solo 0.4 ha, en el límite de resolución de S1, así que conviene confirmar con imágenes de alta resolución.",
+      "lat": -14.651604,
+      "lon": -69.451399
     },
     {
       "alert_id": "ard_ananea_rel_0148",
       "classification": "INCONCLUSO",
       "confidence": "Baja",
       "alternative_explanation": "El río se desborda o el bofedal se inunda con las primeras lluvias, a 42 m del cauce.",
-      "rationale": "ΔVV de -1.81 dB, al revés del signo esperado para infraestructura árida: indica una superficie más lisa, es decir, agua nueva. Eso cuadra tanto con una poza llenándose como con una inundación del río, que está a 42 m. NDWI de 0.302 con agua clara. A 1 km del poblado de Ananea. No se puede distinguir una relavera nueva de la dinámica del río sin un perfil temporal."
+      "rationale": "ΔVV de -1.81 dB, al revés del signo esperado para infraestructura árida: indica una superficie más lisa, es decir, agua nueva. Eso cuadra tanto con una poza llenándose como con una inundación del río, que está a 42 m. NDWI de 0.302 con agua clara. A 1 km del poblado de Ananea. No se puede distinguir una relavera nueva de la dinámica del río sin un perfil temporal.",
+      "lat": -14.67287,
+      "lon": -69.54219
     },
     {
-      "alert_id": "ard_nasca_inf_0287",
+      "alert_id": "ard_nasca_inf_0286",
       "classification": "INCONCLUSO",
       "confidence": "Baja",
       "alternative_explanation": "Habilitación de tierras agrícolas en el desierto, obras de carretera o canteras, arena removida por el viento, o un artefacto de calibración/referencia en S1 que afecta a toda la zona.",
-      "rationale": "ΔVV de +7.26 dB en 43.6 ha de forma irregular (0.352), a 3.4 km del río. Las cuatro alertas de Nasca tienen casi los mismos índices (BSI ~0.09, NDTI ~0.05, NDWI ~-0.15), que son los del desierto desnudo de fondo. Por eso S2 no ayuda a distinguir y apunta a un efecto regional o del procesamiento. Que se superponga con SIGDA es una señal legal importante, pero no prueba que sea minería. Es prioritario verificarla en campo o con imágenes de alta resolución por el riesgo patrimonial."
+      "rationale": "ΔVV de +7.26 dB en 43.6 ha de forma irregular (0.352), a 3.4 km del río. Las cuatro alertas de Nasca tienen casi los mismos índices (BSI ~0.09, NDTI ~0.05, NDWI ~-0.15), que son los del desierto desnudo de fondo. Por eso S2 no ayuda a distinguir y apunta a un efecto regional o del procesamiento. Que se superponga con SIGDA es una señal legal importante, pero no prueba que sea minería. Es prioritario verificarla en campo o con imágenes de alta resolución por el riesgo patrimonial.",
+      "lat": -14.94461,
+      "lon": -74.928283
     },
     {
       "alert_id": "ard_nasca_inf_0312",
       "classification": "INCONCLUSO",
       "confidence": "Baja",
       "alternative_explanation": "Parcelas agrícolas nuevas en el desierto (lotes de forma regular) o movimiento de tierra para obras civiles.",
-      "rationale": "ΔVV de +6.7 dB en 35.9 ha. La forma es medio regular (0.556), lo que encaja más con lotes agrícolas que con desmontes, que suelen ser irregulares. Los índices ópticos son iguales al fondo desnudo. Comparte firma con 0287 y 0298, así que puede ser un efecto de toda la zona. Está a 2.4 km del río y no está en catastro minero, solo en SIGDA."
-    },
-    {
-      "alert_id": "ard_nasca_inf_0298",
-      "classification": "INCONCLUSO",
-      "confidence": "Baja",
-      "alternative_explanation": "Habilitación agrícola o vial, removilización eólica o un artefacto del procesamiento de S1.",
-      "rationale": "ΔVV de +7.04 dB en 27.3 ha irregulares. El NDTI de 0.067 es algo más alto, pero sin agua (NDWI -0.121). No está en catastro INGEMMET. Tiene la misma firma uniforme que el resto del grupo de Nasca. No hay ningún elemento que permita distinguir minería informal de obra civil o agrícola."
+      "rationale": "ΔVV de +6.7 dB en 35.9 ha. La forma es medio regular (0.556), lo que encaja más con lotes agrícolas que con desmontes, que suelen ser irregulares. Los índices ópticos son iguales al fondo desnudo. Comparte firma con 0287 y 0298, así que puede ser un efecto de toda la zona. Está a 2.4 km del río y no está en catastro minero, solo en SIGDA.",
+      "lat": -14.954393,
+      "lon": -74.929333
     },
     {
       "alert_id": "ard_nasca_inf_0317",
       "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
       "confidence": "Baja",
       "alternative_explanation": "Cantera de áridos con autorización municipal u obra vial junto a la Panamericana Sur.",
-      "rationale": "Es la única alerta de Nasca dentro del catastro INGEMMET, y además se superpone con SIGDA. La forma es más compacta (0.665), tiene el BSI más alto del grupo (0.118) y un ΔVV de +5.22 dB en 7.9 ha, lo que encaja con una plataforma o un desmonte nuevo de minería informal (REINFO). Hereda las mismas dudas de firma regional del grupo, por eso la confianza es baja."
-    },
-    {
-      "alert_id": "ard_pataz_inf_0106",
-      "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
-      "confidence": "Media",
-      "alternative_explanation": "Deslizamiento o huaico de la temporada de lluvias en una ladera empinada, o un trazo de carretera.",
-      "rationale": "ΔVV de +5.98 dB y BSI de 0.123 en 0.95 ha, compatible con un desmonte junto a una bocamina, dentro de una concesión y en la zona de amortiguamiento del Qhapaq Ñan. Ojo: Pataz no es árida, es sierra húmeda, y noviembre es temporada de lluvias. En la órbita ascendente 18, sobre un relieve abrupto, hay riesgo de foreshortening/layover, así que hay que revisar la geometría."
-    },
-    {
-      "alert_id": "ard_pataz_rel_1007",
-      "classification": "INCONCLUSO",
-      "confidence": "Baja",
-      "alternative_explanation": "Relavera o poza antigua y estable, o un reservorio de agua en una zona de pastos.",
-      "rationale": "ΔVV de -0.03 dB: no hay ningún cambio en el radar. Agua débil (NDWI 0.048) y BSI de 0.055. Está a 8 km del río, en plena montaña. Dentro de una concesión, pero sin señal temporal no hay nada que permita afirmar actividad nueva."
-    },
-    {
-      "alert_id": "ard_pataz_inf_0421",
-      "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
-      "confidence": "Media",
-      "alternative_explanation": "Obras de la minera formal titular de la concesión, un deslizamiento o una carretera.",
-      "rationale": "ΔVV de +7.04 dB en 7.85 ha de forma bastante compacta (0.634), sobre suelo desnudo (BSI 0.101) dentro de una concesión y una zona de amortiguamiento. Encaja con una cancha de desmonte o una plataforma de planta. Advertencia: en Pataz casi todo el territorio está concesionado a mineras formales y hay informales operando dentro. Estar en INGEMMET no distingue lo legal de lo ilegal: hay que cruzarlo con los IGAFOM/IGAC aprobados."
-    },
-    {
-      "alert_id": "ard_pataz_inf_0148",
-      "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
-      "confidence": "Media",
-      "alternative_explanation": "Campamento o planta de una minera formal, un deslizamiento que deja roca expuesta de cara al sensor, o layover en una pendiente fuerte.",
-      "rationale": "ΔVV de +10.34 dB es muy fuerte y apunta a doble rebote en estructuras nuevas: techos metálicos, planta de beneficio o campamento. BSI de 0.103 en 4.24 ha, dentro de una concesión. Puede ser una instalación minera, pero que sea ilegal depende de quién es el titular. También hay que descartar un artefacto del relieve."
-    },
-    {
-      "alert_id": "ard_secoch_inf_0004",
-      "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
-      "confidence": "Media",
-      "alternative_explanation": "Cantera de áridos para obras viales o una ampliación urbana informal de Secocha.",
-      "rationale": "ΔVV de +6.08 dB en 2.66 ha, sobre suelo desnudo (BSI 0.103) con el NDTI más alto del grupo árido (0.094, lo que sugiere material fino o relave). Está dentro de una concesión en el valle de Ocoña, una zona conocida por quimbaletes y plantas informales. No hay agua."
-    },
-    {
-      "alert_id": "ard_secoch_inf_0002",
-      "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
-      "confidence": "Media",
-      "alternative_explanation": "Habilitación agrícola en el fondo del valle de Ocoña (a 369 m del río) o una cantera de ribera.",
-      "rationale": "ΔVV de +6.16 dB en 0.95 ha dentro de una concesión, sin vegetación (NDWI -0.128, BSI 0.10). Eso no encaja con un cultivo en pie, pero sí con un terreno preparado antes de la siembra. Por su cercanía a 0004, podría formar parte del mismo frente de obras."
+      "rationale": "Es la única alerta de Nasca dentro del catastro INGEMMET, y además se superpone con SIGDA. La forma es más compacta (0.665), tiene el BSI más alto del grupo (0.118) y un ΔVV de +5.22 dB en 7.9 ha, lo que encaja con una plataforma o un desmonte nuevo de minería informal (REINFO). Hereda las mismas dudas de firma regional del grupo, por eso la confianza es baja.",
+      "lat": -14.959488,
+      "lon": -74.975055
     },
     {
       "alert_id": "ard_secoch_inf_0005",
+      "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
+      "confidence": "Media",
+      "alternative_explanation": "Cantera de áridos para obras viales o una ampliación urbana informal de Secocha.",
+      "rationale": "ΔVV de +6.08 dB en 2.66 ha, sobre suelo desnudo (BSI 0.103) con el NDTI más alto del grupo árido (0.094, lo que sugiere material fino o relave). Está dentro de una concesión en el valle de Ocoña, una zona conocida por quimbaletes y plantas informales. No hay agua.",
+      "lat": -15.926,
+      "lon": -73.087008
+    },
+    {
+      "alert_id": "ard_secoch_inf_0003",
+      "classification": "MINERIA_ANDINA_O_RELAVERA_PROB",
+      "confidence": "Media",
+      "alternative_explanation": "Habilitación agrícola en el fondo del valle de Ocoña (a 369 m del río) o una cantera de ribera.",
+      "rationale": "ΔVV de +6.16 dB en 0.95 ha dentro de una concesión, sin vegetación (NDWI -0.128, BSI 0.10). Eso no encaja con un cultivo en pie, pero sí con un terreno preparado antes de la siembra. Por su cercanía a 0004, podría formar parte del mismo frente de obras.",
+      "lat": -15.925125,
+      "lon": -73.081403
+    },
+    {
+      "alert_id": "ard_secoch_inf_0006",
       "classification": "INCONCLUSO",
       "confidence": "Baja",
       "alternative_explanation": "Corral, plataforma de antena, pequeña cantera o instalación ajena a la minería en una pampa desértica.",
-      "rationale": "Mide 0.41 ha y es muy rectangular (0.837), con ΔVV de +5.57 dB. Está fuera de toda capa legal, a 12 km del río y a 19.6 km de Secocha. Sin agua cerca es poco probable que haya beneficio de mineral. Si fuera minería sería un caso interesante (invasión sin concesión), pero el tamaño está en el límite del speckle."
+      "rationale": "Mide 0.41 ha y es muy rectangular (0.837), con ΔVV de +5.57 dB. Está fuera de toda capa legal, a 12 km del río y a 19.6 km de Secocha. Sin agua cerca es poco probable que haya beneficio de mineral. Si fuera minería sería un caso interesante (invasión sin concesión), pero el tamaño está en el límite del speckle.",
+      "lat": -16.070912,
+      "lon": -73.020338
     },
     {
-      "alert_id": "condorcanq_drg_0127",
+      "alert_id": "condorcanq_drg_0113",
       "classification": "INCONCLUSO",
       "confidence": "Media",
       "alternative_explanation": "Falsa alarma del CFAR por un techo, una antena o un claro en el bosque, o una máscara de río mal ubicada en el Cenepa.",
-      "rationale": "La refuto como draga. Está a 1085 m del río, con vegetación densa (NDWI -0.346, BSI -0.177) y un ΔVH débil (-1.13 dB). Una draga necesita estar sobre agua. Que la alerta sea nueva y caiga en una comunidad nativa no compensa esta contradicción física. Hay que revisar la máscara hidrográfica del Cenepa."
+      "rationale": "La refuto como draga. Está a 1085 m del río, con vegetación densa (NDWI -0.346, BSI -0.177) y un ΔVH débil (-1.13 dB). Una draga necesita estar sobre agua. Que la alerta sea nueva y caiga en una comunidad nativa no compensa esta contradicción física. Hay que revisar la máscara hidrográfica del Cenepa.",
+      "lat": -4.29939,
+      "lon": -78.224179
     },
     {
       "alert_id": "tigre_drg_0033",
       "classification": "POSIBLE_DRAGA_FLUVIAL",
       "confidence": "Baja",
       "alternative_explanation": "Embarcación fluvial o barcaza petrolera (lotes de la cuenca Tigre-Corrientes) o una palizada flotante con la creciente.",
-      "rationale": "Un blanco puntual de 0.05 ha sobre el cauce (distancia al río 0). La señal óptica es mezcla de píxeles y no aporta. No hay datos de puerto. Sin pruebas de que el blanco siga en el mismo lugar en las 4 fechas, no se puede descartar una embarcación de paso. Lo único que la sostiene es la persistencia en el mismo punto: hay que comprobarla escena por escena."
+      "rationale": "Un blanco puntual de 0.05 ha sobre el cauce (distancia al río 0). La señal óptica es mezcla de píxeles y no aporta. No hay datos de puerto. Sin pruebas de que el blanco siga en el mismo lugar en las 4 fechas, no se puede descartar una embarcación de paso. Lo único que la sostiene es la persistencia en el mismo punto: hay que comprobarla escena por escena.",
+      "lat": -3.786593,
+      "lon": -74.858858
     },
     {
-      "alert_id": "camanti_pit_0155",
+      "alert_id": "camanti_pit_0058",
       "classification": "MINERIA_ALUVIAL_ALTA_PROB",
       "confidence": "Media",
       "alternative_explanation": "Chacra o claro junto a la Interoceánica en Quincemil.",
-      "rationale": "ΔVH de -4.55 dB (pérdida de bosque) en 0.8 ha a 166 m del río, dentro de una concesión y un bosque protector, en el foco minero de Camanti. Hay suelo desnudo (BSI 0.072) pero todavía no hay poza turbia (NDTI 0.014, NDWI ~0). Encaja con la fase de desbroce previa a la explotación, y también con una chacra."
+      "rationale": "ΔVH de -4.55 dB (pérdida de bosque) en 0.8 ha a 166 m del río, dentro de una concesión y un bosque protector, en el foco minero de Camanti. Hay suelo desnudo (BSI 0.072) pero todavía no hay poza turbia (NDTI 0.014, NDWI ~0). Encaja con la fase de desbroce previa a la explotación, y también con una chacra.",
+      "lat": -13.243055,
+      "lon": -70.673276
     },
     {
-      "alert_id": "camanti_pit_0116",
-      "classification": "INCONCLUSO",
-      "confidence": "Media",
-      "alternative_explanation": "Deslizamiento en una ladera del piedemonte andino, caída de árboles por viento, tala selectiva o un compuesto S2 anterior al cambio.",
-      "rationale": "ΔVH de -6.17 dB, pero la óptica muestra bosque (BSI -0.136, NDWI -0.382). Está a 2 km del río, sin agua ni suelo desnudo. Nada encaja con minería aluvial. La alerta está dentro de un ANP y es prioritaria por eso, pero el mecanismo más probable es natural o tala. Hay que ver S2 sin nubes o Planet."
-    },
-    {
-      "alert_id": "condorcanq_pit_0046",
+      "alert_id": "condorcanq_pit_0041",
       "classification": "INCONCLUSO",
       "confidence": "Media",
       "alternative_explanation": "Dinámica del río al inicio de la creciente: erosión de la orilla por migración de meandros e inundación de la ribera con agua turbia del Nieva/Marañón.",
-      "rationale": "ΔVH de -10.3 dB en 9.64 ha con agua turbia (NDWI 0.158, NDTI 0.065), a 92 m del río y de forma irregular (0.402). Una caída tan grande supone que antes había vegetación, no un banco de arena. Pero la firma es la misma que la de un río cargado de sedimentos que se lleva la orilla, y también la de una poza minera. No está en capas legales. Hay que comparar con una imagen de agosto o septiembre, en época seca."
+      "rationale": "ΔVH de -10.3 dB en 9.64 ha con agua turbia (NDWI 0.158, NDTI 0.065), a 92 m del río y de forma irregular (0.402). Una caída tan grande supone que antes había vegetación, no un banco de arena. Pero la firma es la misma que la de un río cargado de sedimentos que se lleva la orilla, y también la de una poza minera. No está en capas legales. Hay que comparar con una imagen de agosto o septiembre, en época seca.",
+      "lat": -4.513313,
+      "lon": -77.807053
     },
     {
-      "alert_id": "condorcanq_pit_0043",
+      "alert_id": "condorcanq_pit_0039",
       "classification": "INCONCLUSO",
       "confidence": "Media",
       "alternative_explanation": "Erosión de la orilla o inundación estacional de la ribera; está a 30 m del cauce.",
-      "rationale": "Tiene la misma firma que 0046, a 1.8 km: ΔVH de -7.51 dB y agua turbia (NDWI 0.148, NDTI 0.061). Está aún más cerca del río (30 m). La forma algo más regular (0.533) y la ubicación en una comunidad nativa le dan más prioridad, pero la creciente de noviembre explica igual de bien la señal."
+      "rationale": "Tiene la misma firma que 0046, a 1.8 km: ΔVH de -7.51 dB y agua turbia (NDWI 0.148, NDTI 0.061). Está aún más cerca del río (30 m). La forma algo más regular (0.533) y la ubicación en una comunidad nativa le dan más prioridad, pero la creciente de noviembre explica igual de bien la señal.",
+      "lat": -4.507879,
+      "lon": -77.790324
     },
     {
-      "alert_id": "huanuco_pit_0404",
+      "alert_id": "huanuco_pit_0394",
       "classification": "MINERIA_ALUVIAL_ALTA_PROB",
       "confidence": "Media",
       "alternative_explanation": "Desbroce para pasto o cacao, que es la principal causa de deforestación en Puerto Inca.",
-      "rationale": "ΔVH de -4.46 dB en 5.84 ha de suelo desnudo (BSI 0.097, NDTI 0.061) dentro de una concesión, una comunidad nativa y la zona de amortiguamiento de El Sira, en un foco conocido en expansión. No hay pozas con agua (NDWI -0.065). Que siga un frente minero ya existente pesa más que la explicación agrícola, pero esta sigue siendo plausible."
+      "rationale": "ΔVH de -4.46 dB en 5.84 ha de suelo desnudo (BSI 0.097, NDTI 0.061) dentro de una concesión, una comunidad nativa y la zona de amortiguamiento de El Sira, en un foco conocido en expansión. No hay pozas con agua (NDWI -0.065). Que siga un frente minero ya existente pesa más que la explicación agrícola, pero esta sigue siendo plausible.",
+      "lat": -9.59862,
+      "lon": -74.9215
     },
     {
-      "alert_id": "huanuco_pit_0402",
+      "alert_id": "huanuco_pit_0392",
       "classification": "PROBABLE_AGRICULTURA",
       "confidence": "Media",
       "alternative_explanation": "Frente minero nuevo en su fase inicial de desbroce.",
-      "rationale": "Suelo desnudo y seco (BSI 0.123, NDWI -0.256) a 1.6 km del río, sin concesión y a 2.3 km de un centro poblado. Coincide con la quema agrícola de agosto a octubre seguida de siembra. No hay agua ni sedimento que apunte a minería."
+      "rationale": "Suelo desnudo y seco (BSI 0.123, NDWI -0.256) a 1.6 km del río, sin concesión y a 2.3 km de un centro poblado. Coincide con la quema agrícola de agosto a octubre seguida de siembra. No hay agua ni sedimento que apunte a minería.",
+      "lat": -9.600226,
+      "lon": -74.983074
     },
     {
       "alert_id": "lapampa_pit_1512",
       "classification": "MINERIA_ALUVIAL_ALTA_PROB",
       "confidence": "Alta",
       "alternative_explanation": "Claro agrícola, poco probable dentro de un ANP en el entorno de La Pampa.",
-      "rationale": "ΔVH de -8.39 dB con suelo desnudo (BSI 0.129) y la turbidez más alta del conjunto (NDTI 0.107), que es típico de sedimentos y relaves húmedos de minería aluvial. Está a 314 m del río, dentro de un ANP, en el entorno de La Pampa y el Malinowski. Las explicaciones alternativas tienen poco sustento."
+      "rationale": "ΔVH de -8.39 dB con suelo desnudo (BSI 0.129) y la turbidez más alta del conjunto (NDTI 0.107), que es típico de sedimentos y relaves húmedos de minería aluvial. Está a 314 m del río, dentro de un ANP, en el entorno de La Pampa y el Malinowski. Las explicaciones alternativas tienen poco sustento.",
+      "lat": -13.037972,
+      "lon": -69.795799
     },
     {
       "alert_id": "lapampa_pit_1506",
       "classification": "MINERIA_ALUVIAL_ALTA_PROB",
       "confidence": "Media",
       "alternative_explanation": "Parte del polígono puede ser cauce del Malinowski o una playa que la creciente sumergió.",
-      "rationale": "ΔVH de -5.73 dB con BSI de 0.088 y NDTI de 0.075 en un foco conocido en expansión dentro del ANP y su zona de amortiguamiento. Es muy probable que sea minería, pero el polígono es grande e irregular (24.6 ha, 0.309) y está a 40 m del río, así que puede incluir dinámica del río y sobrestimar el área afectada."
+      "rationale": "ΔVH de -5.73 dB con BSI de 0.088 y NDTI de 0.075 en un foco conocido en expansión dentro del ANP y su zona de amortiguamiento. Es muy probable que sea minería, pero el polígono es grande e irregular (24.6 ha, 0.309) y está a 40 m del río, así que puede incluir dinámica del río y sobrestimar el área afectada.",
+      "lat": -13.034857,
+      "lon": -69.885059
     },
     {
-      "alert_id": "lapampa_pit_1449",
+      "alert_id": "lapampa_pit_1450",
       "classification": "MINERIA_ALUVIAL_ALTA_PROB",
       "confidence": "Media",
       "alternative_explanation": "Puede incluir parte del cauce y playas inundadas por la creciente.",
-      "rationale": "ΔVH de -6.16 dB con suelo desnudo, agua turbia (BSI 0.106, NDTI 0.078, NDWI 0.07) y superposición de concesión con ANP en un foco en expansión. Cumple la firma de pozas con desbroce. La confianza es media porque son 20.8 ha irregulares a 61 m del río."
+      "rationale": "ΔVH de -6.16 dB con suelo desnudo, agua turbia (BSI 0.106, NDTI 0.078, NDWI 0.07) y superposición de concesión con ANP en un foco en expansión. Cumple la firma de pozas con desbroce. La confianza es media porque son 20.8 ha irregulares a 61 m del río.",
+      "lat": -13.024914,
+      "lon": -70.025208
     },
     {
       "alert_id": "nanay_pit_0049",
       "classification": "PROBABLE_AGRICULTURA",
       "confidence": "Media",
       "alternative_explanation": "Pequeño claro para infraestructura, como una parcela de investigación en Allpahuayo-Mishana, o speckle en un polígono muy pequeño.",
-      "rationale": "Mide 0.22 ha y es casi un rectángulo perfecto (0.917): una forma geométrica que apunta a una chacra o un claro hecho por personas. La óptica muestra vegetación (NDWI -0.344) y no hay sedimento (NDTI 0.004). En el Nanay la minería es con dragas en el río, no con pozas a 810 m del cauce. La alerta es relevante por estar en un ANP, pero no como minería."
+      "rationale": "Mide 0.22 ha y es casi un rectángulo perfecto (0.917): una forma geométrica que apunta a una chacra o un claro hecho por personas. La óptica muestra vegetación (NDWI -0.344) y no hay sedimento (NDTI 0.004). En el Nanay la minería es con dragas en el río, no con pozas a 810 m del cauce. La alerta es relevante por estar en un ANP, pero no como minería.",
+      "lat": -3.887986,
+      "lon": -73.489249
     },
     {
       "alert_id": "nanay_pit_0047",
       "classification": "PROBABLE_AGRICULTURA",
       "confidence": "Media",
       "alternative_explanation": "Claro para vivienda o infraestructura comunal.",
-      "rationale": "Suelo desnudo rectangular (0.857) de 0.54 ha a 1.7 km del río, dentro de una comunidad nativa, sin agua (NDWI -0.298). Encaja con una chacra de roza y quema en la temporada que corresponde. No encaja con el modelo minero del Nanay, que es con dragas en el río."
+      "rationale": "Suelo desnudo rectangular (0.857) de 0.54 ha a 1.7 km del río, dentro de una comunidad nativa, sin agua (NDWI -0.298). Encaja con una chacra de roza y quema en la temporada que corresponde. No encaja con el modelo minero del Nanay, que es con dragas en el río.",
+      "lat": -3.887636,
+      "lon": -73.803748
     },
     {
-      "alert_id": "palcazu_pit_0239",
+      "alert_id": "palcazu_pit_0232",
       "classification": "PROBABLE_AGRICULTURA",
       "confidence": "Media",
       "alternative_explanation": "Claro aislado para minería aluvial en una quebrada que no aparece en la red hidrográfica.",
-      "rationale": "Suelo desnudo y seco (BSI 0.122, NDWI -0.268) en 0.63 ha a 1.8 km del río, dentro de una comunidad nativa y una zona de amortiguamiento. El Palcazú es un frente de ganadería y agricultura. No hay agua ni turbidez que lo relacione con minería."
+      "rationale": "Suelo desnudo y seco (BSI 0.122, NDWI -0.268) en 0.63 ha a 1.8 km del río, dentro de una comunidad nativa y una zona de amortiguamiento. El Palcazú es un frente de ganadería y agricultura. No hay agua ni turbidez que lo relacione con minería.",
+      "lat": -10.229031,
+      "lon": -75.233711
     },
     {
-      "alert_id": "palcazu_pit_0220",
+      "alert_id": "palcazu_pit_0215",
       "classification": "PROBABLE_AGRICULTURA",
       "confidence": "Media",
       "alternative_explanation": "Tala selectiva o un compuesto S2 anterior al desbroce.",
-      "rationale": "La forma es regular (0.735) y la óptica muestra vegetación (BSI -0.013, NDWI -0.317). Está a 2.9 km del río. Encaja con un cambio de bosque a pasto o cultivo con rebrote. No hay ninguna evidencia de minería."
+      "rationale": "La forma es regular (0.735) y la óptica muestra vegetación (BSI -0.013, NDWI -0.317). Está a 2.9 km del río. Encaja con un cambio de bosque a pasto o cultivo con rebrote. No hay ninguna evidencia de minería.",
+      "lat": -10.207763,
+      "lon": -75.215457
     },
     {
-      "alert_id": "pariamanu_pit_0386",
+      "alert_id": "pariamanu_pit_0381",
       "classification": "MINERIA_ALUVIAL_ALTA_PROB",
       "confidence": "Media",
       "alternative_explanation": "Chacra en la orilla del río.",
-      "rationale": "ΔVH de -5.47 dB con suelo muy desnudo (BSI 0.135) a 64 m del río, dentro de una concesión y a 8.8 km de Boca Colorado, en el núcleo minero de Madre de Dios. Todavía no hay poza con agua (NDWI -0.169), lo que apunta a un desbroce inicial o a una caranchera seca."
+      "rationale": "ΔVH de -5.47 dB con suelo muy desnudo (BSI 0.135) a 64 m del río, dentro de una concesión y a 8.8 km de Boca Colorado, en el núcleo minero de Madre de Dios. Todavía no hay poza con agua (NDWI -0.169), lo que apunta a un desbroce inicial o a una caranchera seca.",
+      "lat": -12.618021,
+      "lon": -70.320565
     },
     {
-      "alert_id": "pariamanu_pit_0562",
+      "alert_id": "pariamanu_pit_0556",
       "classification": "MINERIA_ALUVIAL_ALTA_PROB",
       "confidence": "Media",
       "alternative_explanation": "Desbroce agrícola junto a un frente minero.",
-      "rationale": "ΔVH de -5.19 dB en 10.3 ha dentro de una concesión, en un foco conocido en expansión en el corredor de Boca Colorado. Los índices son mixtos (BSI 0.038, NDTI 0.041, NDWI ~0), lo que encaja con un mosaico de pozas, desmontes y vegetación que queda. La firma espectral no es fuerte, así que la confianza es media."
+      "rationale": "ΔVH de -5.19 dB en 10.3 ha dentro de una concesión, en un foco conocido en expansión en el corredor de Boca Colorado. Los índices son mixtos (BSI 0.038, NDTI 0.041, NDWI ~0), lo que encaja con un mosaico de pozas, desmontes y vegetación que queda. La firma espectral no es fuerte, así que la confianza es media.",
+      "lat": -12.638498,
+      "lon": -70.236051
     },
     {
       "alert_id": "tigre_pit_0017",
       "classification": "PROBABLE_AGRICULTURA",
       "confidence": "Baja",
       "alternative_explanation": "Plataforma o helipuerto petrolero en la cuenca Tigre-Corrientes (lotes de hidrocarburos), o un claro para vivienda.",
-      "rationale": "Forma rectangular (0.769) de 0.8 ha a 6.9 km del río, con óptica casi vegetada (NDWI -0.319, BSI 0.025), dentro de una comunidad nativa. Sin río cerca no hay minería aluvial posible. Las plataformas petroleras tienen la misma forma geométrica que una chacra: hay que cruzarla con la capa de PERUPETRO."
+      "rationale": "Forma rectangular (0.769) de 0.8 ha a 6.9 km del río, con óptica casi vegetada (NDWI -0.319, BSI 0.025), dentro de una comunidad nativa. Sin río cerca no hay minería aluvial posible. Las plataformas petroleras tienen la misma forma geométrica que una chacra: hay que cruzarla con la capa de PERUPETRO.",
+      "lat": -3.699025,
+      "lon": -74.678917
     },
     {
       "alert_id": "tigre_pit_0009",
       "classification": "INCONCLUSO",
       "confidence": "Media",
       "alternative_explanation": "Plataforma de pozo petrolero o cantera de laterita para carreteras de servicio, o una chacra nueva.",
-      "rationale": "Es el suelo más desnudo del conjunto amazónico (BSI 0.168), en 1.06 ha regulares (0.679), pero a 14.5 km del río más cercano. Eso descarta la minería aluvial salvo que haya una quebrada sin cartografiar. El suelo compactado tan desnudo encaja mejor con una plataforma de laterita o grava. Hay que cruzarla con los lotes de hidrocarburos."
+      "rationale": "Es el suelo más desnudo del conjunto amazónico (BSI 0.168), en 1.06 ha regulares (0.679), pero a 14.5 km del río más cercano. Eso descarta la minería aluvial salvo que haya una quebrada sin cartografiar. El suelo compactado tan desnudo encaja mejor con una plataforma de laterita o grava. Hay que cruzarla con los lotes de hidrocarburos.",
+      "lat": -3.639357,
+      "lon": -74.864141
     },
     {
-      "alert_id": "ucayali_pit_0500",
+      "alert_id": "ucayali_pit_0487",
       "classification": "PROBABLE_AGRICULTURA",
       "confidence": "Media",
       "alternative_explanation": "Minería aluvial no registrada en un afluente del Aguaytía.",
-      "rationale": "Suelo desnudo y seco (BSI 0.119, NDWI -0.267) en 4.45 ha a 1.6 km del río y a 4.8 km de Curimaná, una zona de expansión de palma aceitera, cacao y coca. Coincide con la temporada de quema. No hay agua ni turbidez, y está fuera de capas legales."
+      "rationale": "Suelo desnudo y seco (BSI 0.119, NDWI -0.267) en 4.45 ha a 1.6 km del río y a 4.8 km de Curimaná, una zona de expansión de palma aceitera, cacao y coca. Coincide con la temporada de quema. No hay agua ni turbidez, y está fuera de capas legales.",
+      "lat": -8.469284,
+      "lon": -75.186794
     },
     {
-      "alert_id": "ucayali_pit_0327",
+      "alert_id": "ucayali_pit_0318",
       "classification": "INCONCLUSO",
       "confidence": "Media",
       "alternative_explanation": "Piscigranja (muy común en Aguaytía), una cocha formada por la creciente o una poza minera abandonada ya decantada.",
-      "rationale": "ΔVH de -8.43 dB por un cuerpo de agua nuevo (NDWI 0.176) a 202 m del río, pero el agua es clara (NDTI 0.003). Una poza minera en uso suele estar turbia. La forma medio regular (0.583) encaja con un estanque de acuicultura. Está fuera de capas legales. Hay que revisar si tiene bermas regulares (piscigranja) o un contorno irregular con montículos de grava."
+      "rationale": "ΔVH de -8.43 dB por un cuerpo de agua nuevo (NDWI 0.176) a 202 m del río, pero el agua es clara (NDTI 0.003). Una poza minera en uso suele estar turbia. La forma medio regular (0.583) encaja con un estanque de acuicultura. Está fuera de capas legales. Hay que revisar si tiene bermas regulares (piscigranja) o un contorno irregular con montículos de grava.",
+      "lat": -8.385909,
+      "lon": -75.009789
     }
   ]
 }

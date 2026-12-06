@@ -6,6 +6,7 @@ data/raw/
 data/processed/
 data/legal/
 data/reference/
+data/models/
 outputs/*.tif
 outputs/alerts_*.geojson
 outputs/manifest_*.json

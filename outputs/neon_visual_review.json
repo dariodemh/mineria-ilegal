@@ -6,182 +6,212 @@
     {
       "alert_id": "ard_ananea_rel_0141",
       "label": "RELAVERA_MINERA_CONFIRMADA",
-      "visual_notes": "S2 RGB muestra gran embalse/poza minera excavada de agua verdosa rodeada de diques y vías de acarreo en la pampa de Ananea."
+      "visual_notes": "S2 RGB muestra gran embalse/poza minera excavada de agua verdosa rodeada de diques y vías de acarreo en la pampa de Ananea.",
+      "lat": -14.66374,
+      "lon": -69.461362
     },
     {
       "alert_id": "ard_ananea_rel_0152",
       "label": "RELAVERA_MINERA_CONFIRMADA",
-      "visual_notes": "Complejo multicelda de pozas de sedimentación y taludes grises excavados en Ananea con fuerte ΔVV+ (+5.26 dB)."
+      "visual_notes": "Complejo multicelda de pozas de sedimentación y taludes grises excavados en Ananea con fuerte ΔVV+ (+5.26 dB).",
+      "lat": -14.685588,
+      "lon": -69.433581
     },
     {
       "alert_id": "ard_ananea_rel_0126",
       "label": "RELAVERA_MINERA_CONFIRMADA",
-      "visual_notes": "Pozas rectangulares excavadas con bermas junto a La Rinconada visibles en S2 RGB + salto ΔVV+ (+5.55 dB)."
+      "visual_notes": "Pozas rectangulares excavadas con bermas junto a La Rinconada visibles en S2 RGB + salto ΔVV+ (+5.55 dB).",
+      "lat": -14.651604,
+      "lon": -69.451399
     },
     {
       "alert_id": "ard_ananea_rel_0148",
       "label": "RELAVERA_MINERA_CONFIRMADA",
-      "visual_notes": "Poza circular verdosa rodeada de relaves claros excavados en el corredor de Ananea."
+      "visual_notes": "Poza circular verdosa rodeada de relaves claros excavados en el corredor de Ananea.",
+      "lat": -14.67287,
+      "lon": -69.54219
     },
     {
-      "alert_id": "ard_nasca_inf_0287",
+      "alert_id": "ard_nasca_inf_0286",
       "label": "AGRICULTURA_DESERTICA_O_LOTIZACION",
-      "visual_notes": "S2 RGB muestra claramente cuadrícula geométrica de parcelas agrícolas/lotizaciones en el desierto dentro de ámbito SIGDA, no minería."
+      "visual_notes": "S2 RGB muestra claramente cuadrícula geométrica de parcelas agrícolas/lotizaciones en el desierto dentro de ámbito SIGDA, no minería.",
+      "lat": -14.94461,
+      "lon": -74.928283
     },
     {
       "alert_id": "ard_nasca_inf_0312",
       "label": "AGRICULTURA_DESERTICA_O_LOTIZACION",
-      "visual_notes": "Lotes rectangulares regulares con trazado vial en el desierto en S2 RGB; habilitación agrícola o lotización."
-    },
-    {
-      "alert_id": "ard_nasca_inf_0298",
-      "label": "AGRICULTURA_DESERTICA_O_LOTIZACION",
-      "visual_notes": "Mismo mosaico de parcelas rectangulares en el desierto en S2 RGB; se descarta minería."
+      "visual_notes": "Lotes rectangulares regulares con trazado vial en el desierto en S2 RGB; habilitación agrícola o lotización.",
+      "lat": -14.954393,
+      "lon": -74.929333
     },
     {
       "alert_id": "ard_nasca_inf_0317",
       "label": "PLATAFORMA_O_LOTIZACION_EN_SIGDA",
-      "visual_notes": "Recinto rectangular nivelado de 7.9 ha con divisiones internas dentro de Catastro Minero INGEMMET y polígono SIGDA; amerita verificación."
-    },
-    {
-      "alert_id": "ard_pataz_inf_0106",
-      "label": "DESMONTE_O_PLATAFORMA_ANDINA",
-      "visual_notes": "Pequeña plataforma/desmonte claro en ladera junto a vía minera en Pataz dentro de INGEMMET y amortiguamiento Qhapaq Ñan."
-    },
-    {
-      "alert_id": "ard_pataz_rel_1007",
-      "label": "FALSO_POSITIVO_NUBE_O_RELIEVE",
-      "visual_notes": "S2 RGB muestra franja de nube blanca brillante cruzando cresta andina empinada; artefacto óptico/topográfico."
-    },
-    {
-      "alert_id": "ard_pataz_inf_0421",
-      "label": "INFRAESTRUCTURA_O_DESMONTE_ANDINO",
-      "visual_notes": "Gran terraza/desmonte en ladera de Pataz (+7.04 dB, 7.85 ha) dentro de concesión INGEMMET; distinguir formal vs informal requiere cruzar IGAFOM/REINFO."
-    },
-    {
-      "alert_id": "ard_pataz_inf_0148",
-      "label": "INCONCLUSO_RELIEVE_ABRUPTO",
-      "visual_notes": "Salto ΔVV+ muy intenso en ladera empinada con alto riesgo de escorzo/layover radar; requiere verificación óptica de alta resolución."
-    },
-    {
-      "alert_id": "ard_secoch_inf_0004",
-      "label": "PLANTA_O_CAMPAMENTO_MINERO_CONFIRMADO",
-      "visual_notes": "S2 RGB muestra fila inequívoca de plantas de beneficio/pozas y campamentos rectangulares en el fondo de quebrada de Secocha con ΔVV+ (+6.08 dB) y NDTI naranja."
-    },
-    {
-      "alert_id": "ard_secoch_inf_0002",
-      "label": "PLANTA_O_CAMPAMENTO_MINERO_CONFIRMADO",
-      "visual_notes": "Plataformas rectangulares de procesamiento/quimbaletes alineadas en quebrada árida de Secocha (+6.16 dB) contiguas a 0004."
+      "visual_notes": "Recinto rectangular nivelado de 7.9 ha con divisiones internas dentro de Catastro Minero INGEMMET y polígono SIGDA; amerita verificación.",
+      "lat": -14.959488,
+      "lon": -74.975055
     },
     {
       "alert_id": "ard_secoch_inf_0005",
-      "label": "PLATAFORMA_AISLADA_SIN_CONCESION",
-      "visual_notes": "Pequeño recinto rectangular brillante en quebrada desértica (0.41 ha) fuera de concesiones INGEMMET."
+      "label": "PLANTA_O_CAMPAMENTO_MINERO_CONFIRMADO",
+      "visual_notes": "S2 RGB muestra fila inequívoca de plantas de beneficio/pozas y campamentos rectangulares en el fondo de quebrada de Secocha con ΔVV+ (+6.08 dB) y NDTI naranja.",
+      "lat": -15.926,
+      "lon": -73.087008
     },
     {
-      "alert_id": "condorcanq_drg_0127",
+      "alert_id": "ard_secoch_inf_0003",
+      "label": "PLANTA_O_CAMPAMENTO_MINERO_CONFIRMADO",
+      "visual_notes": "Plataformas rectangulares de procesamiento/quimbaletes alineadas en quebrada árida de Secocha (+6.16 dB) contiguas a 0004.",
+      "lat": -15.925125,
+      "lon": -73.081403
+    },
+    {
+      "alert_id": "ard_secoch_inf_0006",
+      "label": "PLATAFORMA_AISLADA_SIN_CONCESION",
+      "visual_notes": "Pequeño recinto rectangular brillante en quebrada desértica (0.41 ha) fuera de concesiones INGEMMET.",
+      "lat": -16.070912,
+      "lon": -73.020338
+    },
+    {
+      "alert_id": "condorcanq_drg_0113",
       "label": "POSIBLE_DRAGA_FLUVIAL",
-      "visual_notes": "Corrige objeción de distancia JRC: S2 RGB muestra el cauce estrecho del río Cenepa cruzando el centro y el blanco CFAR cae exactamente en el agua."
+      "visual_notes": "Corrige objeción de distancia JRC: S2 RGB muestra el cauce estrecho del río Cenepa cruzando el centro y el blanco CFAR cae exactamente en el agua.",
+      "lat": -4.29939,
+      "lon": -78.224179
     },
     {
       "alert_id": "tigre_drg_0033",
       "label": "POSIBLE_DRAGA_O_EMBARCACION_FLUVIAL",
-      "visual_notes": "Blanco metálico CFAR nítido en el eje central del ancho río Tigre (Loreto), rodeado de bosque continuo lejos de poblados; draga o barcaza."
+      "visual_notes": "Blanco metálico CFAR nítido en el eje central del ancho río Tigre (Loreto), rodeado de bosque continuo lejos de poblados; draga o barcaza.",
+      "lat": -3.786593,
+      "lon": -74.858858
     },
     {
-      "alert_id": "camanti_pit_0155",
+      "alert_id": "camanti_pit_0058",
       "label": "MINERIA_ALUVIAL_CONFIRMADA",
-      "visual_notes": "Excavación reciente en margen boscosa pegada al lecho aluvial gravoso en Camanti (Cusco) dentro de INGEMMET y Bosque Protector."
+      "visual_notes": "Excavación reciente en margen boscosa pegada al lecho aluvial gravoso en Camanti (Cusco) dentro de INGEMMET y Bosque Protector.",
+      "lat": -13.243055,
+      "lon": -70.673276
     },
     {
-      "alert_id": "camanti_pit_0116",
-      "label": "FALSO_POSITIVO_RELIEVE_O_DESLIZAMIENTO",
-      "visual_notes": "Patrón de moteado topográfico en SAR sobre dosel verde continuo de ladera empinada en S2 RGB; sin excavación visible."
-    },
-    {
-      "alert_id": "condorcanq_pit_0046",
+      "alert_id": "condorcanq_pit_0041",
       "label": "FALSO_POSITIVO_MARGEN_FLUVIAL",
-      "visual_notes": "Media luna lisa calcada sobre la curva externa del meandro del río Marañón en S2 RGB; erosión ribereña natural."
+      "visual_notes": "Media luna lisa calcada sobre la curva externa del meandro del río Marañón en S2 RGB; erosión ribereña natural.",
+      "lat": -4.513313,
+      "lon": -77.807053
     },
     {
-      "alert_id": "condorcanq_pit_0043",
+      "alert_id": "condorcanq_pit_0039",
       "label": "FALSO_POSITIVO_MARGEN_FLUVIAL",
-      "visual_notes": "Franja angosta pegada a la margen activa del Marañón en S2 RGB; migración lateral del cauce."
+      "visual_notes": "Franja angosta pegada a la margen activa del Marañón en S2 RGB; migración lateral del cauce.",
+      "lat": -4.507879,
+      "lon": -77.790324
     },
     {
-      "alert_id": "huanuco_pit_0404",
+      "alert_id": "huanuco_pit_0394",
       "label": "MINERIA_ALUVIAL_CONFIRMADA",
-      "visual_notes": "Excavación aluvial dendrítica en forma de 'Y' blanco brillante (5.84 ha) con NDTI naranja-rojo en Comunidad Nativa + INGEMMET + Zona de Amortiguamiento."
+      "visual_notes": "Excavación aluvial dendrítica en forma de 'Y' blanco brillante (5.84 ha) con NDTI naranja-rojo en Comunidad Nativa + INGEMMET + Zona de Amortiguamiento.",
+      "lat": -9.59862,
+      "lon": -74.9215
     },
     {
-      "alert_id": "huanuco_pit_0402",
+      "alert_id": "huanuco_pit_0392",
       "label": "AGRICULTURA_O_DESBROCE_SECO",
-      "visual_notes": "Franja alargada de suelo marrón seco sin relaves blancos ni pozas en S2 RGB; compatible con potrero o chacra en Puerto Inca."
+      "visual_notes": "Franja alargada de suelo marrón seco sin relaves blancos ni pozas en S2 RGB; compatible con potrero o chacra en Puerto Inca.",
+      "lat": -9.600226,
+      "lon": -74.983074
     },
     {
       "alert_id": "lapampa_pit_1512",
       "label": "MINERIA_ALUVIAL_CONFIRMADA",
-      "visual_notes": "Frente minero aluvial activo blanco brillante con laguna de relaves naranja intenso (NDTI +0.107, ΔVH -8.39 dB) invadiendo ANP Nacional Definitiva en La Pampa."
+      "visual_notes": "Frente minero aluvial activo blanco brillante con laguna de relaves naranja intenso (NDTI +0.107, ΔVH -8.39 dB) invadiendo ANP Nacional Definitiva en La Pampa.",
+      "lat": -13.037972,
+      "lon": -69.795799
     },
     {
       "alert_id": "lapampa_pit_1506",
       "label": "MINERIA_ALUVIAL_CONFIRMADA",
-      "visual_notes": "Extenso complejo minero aluvial de relaves blancos y pozas turbias (24.6 ha) en el corredor La Pampa / Malinowski dentro de ANP y Zona de Amortiguamiento."
+      "visual_notes": "Extenso complejo minero aluvial de relaves blancos y pozas turbias (24.6 ha) en el corredor La Pampa / Malinowski dentro de ANP y Zona de Amortiguamiento.",
+      "lat": -13.034857,
+      "lon": -69.885059
     },
     {
-      "alert_id": "lapampa_pit_1449",
+      "alert_id": "lapampa_pit_1450",
       "label": "MINERIA_ALUVIAL_CONFIRMADA",
-      "visual_notes": "Frente de expansión minera aluvial (20.8 ha) con relaves blancos y NDTI naranja intenso en La Pampa (ANP + INGEMMET)."
+      "visual_notes": "Frente de expansión minera aluvial (20.8 ha) con relaves blancos y NDTI naranja intenso en La Pampa (ANP + INGEMMET).",
+      "lat": -13.024914,
+      "lon": -70.025208
     },
     {
       "alert_id": "nanay_pit_0049",
       "label": "CLARO_PEQUENO_EN_ANP",
-      "visual_notes": "Pequeño claro cuadrado aislado (0.22 ha) en bosque cerrado lejos del río Nanay; coincide con chacra o infraestructura menor en ANP."
+      "visual_notes": "Pequeño claro cuadrado aislado (0.22 ha) en bosque cerrado lejos del río Nanay; coincide con chacra o infraestructura menor en ANP.",
+      "lat": -3.887986,
+      "lon": -73.489249
     },
     {
       "alert_id": "nanay_pit_0047",
       "label": "CHACRA_EN_COMUNIDAD_NATIVA",
-      "visual_notes": "Claro cuadrado pequeño (0.54 ha) rodeado de selva intacta en Comunidad Nativa lejos del cauce; agricultura de subsistencia."
+      "visual_notes": "Claro cuadrado pequeño (0.54 ha) rodeado de selva intacta en Comunidad Nativa lejos del cauce; agricultura de subsistencia.",
+      "lat": -3.887636,
+      "lon": -73.803748
     },
     {
-      "alert_id": "palcazu_pit_0239",
+      "alert_id": "palcazu_pit_0232",
       "label": "AGRICULTURA_O_CHACRA",
-      "visual_notes": "Desbroce seco de suelo marrón (0.63 ha) en tierra firme sin pozas ni relaves; uso agropecuario en Palcazú."
+      "visual_notes": "Desbroce seco de suelo marrón (0.63 ha) en tierra firme sin pozas ni relaves; uso agropecuario en Palcazú.",
+      "lat": -10.229031,
+      "lon": -75.233711
     },
     {
-      "alert_id": "palcazu_pit_0220",
+      "alert_id": "palcazu_pit_0215",
       "label": "AGRICULTURA_O_CHACRA",
-      "visual_notes": "Parcela rectangular de pasto/cultivo en S2 RGB lejos del cauce; confirma hipótesis agrícola de Opus."
+      "visual_notes": "Parcela rectangular de pasto/cultivo en S2 RGB lejos del cauce; confirma hipótesis agrícola de Opus.",
+      "lat": -10.207763,
+      "lon": -75.215457
     },
     {
-      "alert_id": "pariamanu_pit_0386",
+      "alert_id": "pariamanu_pit_0381",
       "label": "MINERIA_ALUVIAL_CONFIRMADA",
-      "visual_notes": "Frente de desbroce y excavación fresco pegado al corredor minero del río Pariamanu/Colorado dentro de concesión INGEMMET."
+      "visual_notes": "Frente de desbroce y excavación fresco pegado al corredor minero del río Pariamanu/Colorado dentro de concesión INGEMMET.",
+      "lat": -12.618021,
+      "lon": -70.320565
     },
     {
-      "alert_id": "pariamanu_pit_0562",
+      "alert_id": "pariamanu_pit_0556",
       "label": "MINERIA_ALUVIAL_CONFIRMADA",
-      "visual_notes": "Frente minero aluvial masivo blanco brillante (10.3 ha) avanzando sobre bosque primario en Pariamanu / Boca Colorado con NDTI intenso."
+      "visual_notes": "Frente minero aluvial masivo blanco brillante (10.3 ha) avanzando sobre bosque primario en Pariamanu / Boca Colorado con NDTI intenso.",
+      "lat": -12.638498,
+      "lon": -70.236051
     },
     {
       "alert_id": "tigre_pit_0017",
       "label": "PLATAFORMA_O_CHACRA_RECTANGULAR",
-      "visual_notes": "Pequeño rectángulo geométrico aislado (0.8 ha) en selva continua de cuenca Tigre; compatible con helipuerto/plataforma petrolera o chacra."
+      "visual_notes": "Pequeño rectángulo geométrico aislado (0.8 ha) en selva continua de cuenca Tigre; compatible con helipuerto/plataforma petrolera o chacra.",
+      "lat": -3.699025,
+      "lon": -74.678917
     },
     {
       "alert_id": "tigre_pit_0009",
       "label": "PLATAFORMA_O_CHACRA_RECTANGULAR",
-      "visual_notes": "Polígono compacto seco (1.06 ha) a 14.5 km del río; compatible con plataforma de grava/laterita de lote petrolero o desbroce agrícola."
+      "visual_notes": "Polígono compacto seco (1.06 ha) a 14.5 km del río; compatible con plataforma de grava/laterita de lote petrolero o desbroce agrícola.",
+      "lat": -3.639357,
+      "lon": -74.864141
     },
     {
-      "alert_id": "ucayali_pit_0500",
+      "alert_id": "ucayali_pit_0487",
       "label": "AGRICULTURA_O_PALMA_CONFIRMADA",
-      "visual_notes": "Franja lineal de desbroce agrícola junto a vía rural en Curimaná; confirma a Opus."
+      "visual_notes": "Franja lineal de desbroce agrícola junto a vía rural en Curimaná; confirma a Opus.",
+      "lat": -8.469284,
+      "lon": -75.186794
     },
     {
-      "alert_id": "ucayali_pit_0327",
+      "alert_id": "ucayali_pit_0318",
       "label": "FALSO_POSITIVO_MARGEN_FLUVIAL",
-      "visual_notes": "Cinta negra calcada sobre la orilla del río Aguaytía en S2 RGB; erosión lateral del cauce."
+      "visual_notes": "Cinta negra calcada sobre la orilla del río Aguaytía en S2 RGB; erosión lateral del cauce.",
+      "lat": -8.385909,
+      "lon": -75.009789
     }
   ]
 }

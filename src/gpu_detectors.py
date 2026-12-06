@@ -19,6 +19,7 @@ from config import (
     FOREST_VH_MIN_DB,
     JRC_RIVER_OCCURRENCE_MIN,
     PERSISTENCE_MIN_PASSES,
+    SLOPE_MAX_DEG_AMAZONIA,
     TILE_OVERLAP,
     TILE_SIZE,
     VH_DROP_DB,
@@ -138,6 +139,7 @@ def detect_window(
     jrc_occ: np.ndarray | None = None,
     jrc_ext: np.ndarray | None = None,
     worldcover: np.ndarray | None = None,
+    slope_deg: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Run both detectors on one tile window (arrays shaped [T, H, W] in linear power)."""
     base_vv = np.nanmedian(base_vv_stack, axis=0)
@@ -166,7 +168,18 @@ def detect_window(
     if worldcover is not None:
         wc_non_forest = np.isin(worldcover, (30, 40, 50, 80))
 
-    forest_base = (b_vh_db >= FOREST_VH_MIN_DB) & (~water_base_dilated) & (~jrc_river_hist) & (~wc_non_forest)
+    # Copernicus DEM 30 m: excluir laderas escarpadas (> 24°) para eliminar layover SAR y deslizamientos en selva alta
+    steep_slope = np.zeros_like(water_base, dtype=bool)
+    if slope_deg is not None:
+        steep_slope = np.isfinite(slope_deg) & (slope_deg >= SLOPE_MAX_DEG_AMAZONIA)
+
+    forest_base = (
+        (b_vh_db >= FOREST_VH_MIN_DB)
+        & (~water_base_dilated)
+        & (~jrc_river_hist)
+        & (~wc_non_forest)
+        & (~steep_slope)
+    )
 
     c_vv_db_lee = []
     c_vh_lin_lee = []
@@ -217,6 +230,7 @@ def run_tiled_sar_detection(
     out_path: Path,
     jrc_water_tif: Path | None = None,
     worldcover_tif: Path | None = None,
+    dem_slope_tif: Path | None = None,
 ) -> Path:
     """Process full-basin GeoTIFFs in 1024x1024 overlapping windows (VRAM < 2.5 GB on RTX 5060)."""
     import rasterio
@@ -233,6 +247,7 @@ def run_tiled_sar_detection(
     curr_srcs = [rasterio.open(f) for f in curr_files]
     jrc_src = rasterio.open(jrc_water_tif) if (jrc_water_tif is not None and jrc_water_tif.exists()) else None
     wc_src = rasterio.open(worldcover_tif) if (worldcover_tif is not None and worldcover_tif.exists()) else None
+    dem_src = rasterio.open(dem_slope_tif) if (dem_slope_tif is not None and dem_slope_tif.exists()) else None
 
     try:
         with rasterio.open(out_path, "w", **profile) as dst:
@@ -252,9 +267,17 @@ def run_tiled_sar_detection(
                     jrc_occ = jrc_src.read(1, window=win) if jrc_src is not None else None
                     jrc_ext = jrc_src.read(2, window=win) if jrc_src is not None else None
                     wc = wc_src.read(1, window=win) if wc_src is not None else None
+                    slope = dem_src.read(2, window=win) if (dem_src is not None and dem_src.count >= 2) else None
 
                     d_vh, pit_mask, drg_hits = detect_window(
-                        b_vv, b_vh, c_vv, c_vh, jrc_occ=jrc_occ, jrc_ext=jrc_ext, worldcover=wc
+                        b_vv,
+                        b_vh,
+                        c_vv,
+                        c_vh,
+                        jrc_occ=jrc_occ,
+                        jrc_ext=jrc_ext,
+                        worldcover=wc,
+                        slope_deg=slope,
                     )
 
                     tr0, tc0 = row - r0, col - c0
@@ -267,7 +290,7 @@ def run_tiled_sar_detection(
     finally:
         for s in base_srcs + curr_srcs:
             s.close()
-        for s in (jrc_src, wc_src):
+        for s in (jrc_src, wc_src, dem_src):
             if s is not None:
                 s.close()
         if HAS_TORCH and torch.cuda.is_available():

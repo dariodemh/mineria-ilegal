@@ -7,13 +7,14 @@ RAW_DIR = DATA_DIR / "raw"
 PROC_DIR = DATA_DIR / "processed"
 LEGAL_DIR = DATA_DIR / "legal"
 REF_DIR = DATA_DIR / "reference"
+MODELS_DIR = DATA_DIR / "models"
 OUT_DIR = BASE_DIR / "outputs"
 DOCS_DIR = BASE_DIR / "docs"
 DOCS_DATA_DIR = DOCS_DIR / "data"
 DOCS_PATCHES_DIR = DOCS_DIR / "patches"
 STATE_FILE = BASE_DIR / "pipeline_state.json"
 
-for d in (RAW_DIR, PROC_DIR, LEGAL_DIR, REF_DIR, OUT_DIR, DOCS_DATA_DIR, DOCS_PATCHES_DIR):
+for d in (RAW_DIR, PROC_DIR, LEGAL_DIR, REF_DIR, MODELS_DIR, OUT_DIR, DOCS_DATA_DIR, DOCS_PATCHES_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
 
@@ -170,8 +171,12 @@ ARID_S2_BSI_GAIN = 0.10       # remoción masiva fresca de tierra/desmonte en te
 ARID_NDSI_SNOW_MAX = 0.30     # enmascara nieve y glaciares (Ananea / Cordillera Apolobamba)
 ARID_MIN_AREA_HA = 0.40
 
-# Filtros anti-falsos-positivos de producción (JRC-GSW + ESA WorldCover + puertos + AMW)
+# Filtros anti-falsos-positivos de producción (JRC-GSW + ESA WorldCover + Copernicus DEM 30 m + CNN AMW + puertos)
 JRC_RIVER_OCCURRENCE_MIN = 10
+SLOPE_MAX_DEG_AMAZONIA = 24.0   # excluye laderas escarpadas / layover SAR / deslizamientos en selva alta
+SLOPE_MAX_DEG_ARID = 30.0       # excluye paredes de cañón con layover SAR en Pataz / Secocha / Ananea
+CNN_MINING_HIGH_PROB = 0.65     # umbral alto de confirmación CNN (Earthrise / AMW v2.6_rgb_ir MIT)
+CNN_MINING_LOW_PROB = 0.25      # umbral bajo para degradar claros agrícolas secos en Amazonía
 PORT_BUFFER_M = 650.0
 AGRO_RECTANGULARITY_MIN = 0.68
 AMW_KNOWN_BUFFER_M = 250.0
