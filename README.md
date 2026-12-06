@@ -1,6 +1,6 @@
 # Monitor Forense SAR + Óptico de Minería Ilegal en el Perú
 
-Pipeline **Open Source (MIT)** de teledetección forense reproducible, diseñado para ejecutarse a **costo \$0** en una laptop con GPU (ej. **RTX 5060 8 GB VRAM + 24 GB RAM**) y desplegarse como sitio estático en **mineria.dariomorales.com** / **GitHub Pages** (`docs/`).
+Pipeline **Open Source (MIT)** de teledetección forense reproducible, diseñado para ejecutarse a **costo \$0** en una laptop con GPU (ej. **RTX 5060 8 GB VRAM + 24 GB RAM**) y desplegado en **[mineria.dariomorales.com](https://mineria.dariomorales.com)**.
 
 Cubre **dos biomas con motores físicos independientes** a lo largo de **14 corredores críticos del Perú**:
 - **Motor Amazónico (`src/gpu_detectors.py`) — 10 cuencas:** Huánuco (Yuyapichis/Pachitea), Ucayali (Aguaytía/Curimaná), Amazonas (Condorcanqui/Cenepa), Loreto (Nanay, Putumayo/Yaguas, Tigre), Madre de Dios (La Pampa/Malinowski, Pariamanu/Amarakaeri), Pasco (Palcazú) y Cusco/Puno (Camanti/San Gabán).
