@@ -99,15 +99,19 @@ def pick_diverse_showcase_candidates(
         fus = float(p.get("fusion_mining_prob") or (0.82 if is_arid and p.get("alert_type") == "posible_relavera_o_poza_arida" else 0.0))
         bsi = float(p.get("s2_bsi") or 0.0)
         slope = float(p.get("slope_deg") or 0.0)
+        dist_r = p.get("dist_to_river_m")
         if not is_arid and slope > 16.0:
             return (-1, 0, 0.0, 0.0)  # Avoid steep montane SAR layover FPs
-        if area < 0.45 or area > 12.0:
+        if not is_arid and dist_r is not None and float(dist_r) < 180.0 and fus < 0.70:
+            return (-1, 0, 0.0, 0.0)  # Avoid natural riverbank meander erosion
+        if area < 0.25 or area > 15.0:
             return (0, 0, fus, area)
         leg = str(p.get("legal_status") or "").lower()
         sensitive = 1 if any(k in leg for k in ("anp_nacional", "comunidades_nativas", "reservas_indigenas", "zona_amortiguamiento", "sigda", "qhapaq")) else 0
         is_new = 1 if p.get("novelty_status") == "POSIBLE_FOCO_NUEVO_2026" else 0
-        good_optical = 1 if (is_arid or bsi >= 0.02 or fus >= 0.80) else 0
-        return (good_optical, sensitive + is_new, round(fus, 2), area)
+        good_optical = 1 if (is_arid or bsi >= 0.02 or fus >= 0.75) else 0
+        area_bonus = 1 if area >= 0.45 else 0
+        return (good_optical, sensitive + is_new + area_bonus, round(fus, 2), area)
 
     ranked = sorted([f for f in feats if str(f["properties"].get("id", "")) not in used_ids], key=_rank, reverse=True)
 
@@ -138,9 +142,9 @@ def pick_diverse_showcase_candidates(
 
 
 def build_public_showcase(
-    limit: int = 10,
-    max_basemap_tiles: int = 90,
-    max_scene_tiles: int = 80,
+    limit: int = 20,
+    max_basemap_tiles: int | None = None,
+    max_scene_tiles: int | None = None,
 ) -> Path:
     """Build curated 3 m Before/After showcase WebPs and JSON for `docs/index.html`."""
     radar_path = OUT_DIR / "planet_audit" / "mining_fronts_radar.json"
@@ -148,7 +152,9 @@ def build_public_showcase(
     if radar_path.exists():
         alert_to_front = json.loads(radar_path.read_text(encoding="utf-8")).get("alert_to_front", {})
 
-    quota = QuotaGuard(max_basemap_tiles=max_basemap_tiles, max_scene_tiles=max_scene_tiles)
+    bm_cap = max_basemap_tiles if max_basemap_tiles is not None else max(120, limit * 16)
+    sc_cap = max_scene_tiles if max_scene_tiles is not None else max(120, limit * 14)
+    quota = QuotaGuard(max_basemap_tiles=bm_cap, max_scene_tiles=sc_cap)
     client = PlanetClient(quota=quota)
     available_mosaics = set(client.list_monthly_mosaics(years=(2024, 2025, 2026)))
     base_m = "global_monthly_2024_08_mosaic" if "global_monthly_2024_08_mosaic" in available_mosaics else sorted(available_mosaics)[0]
@@ -263,6 +269,19 @@ def build_public_showcase(
         except Exception as exc:
             print(f"  [!] Skipped {aid}: {exc}")
 
+    # Remove orphaned WebPs no longer referenced in items to keep docs/ lean
+    referenced = set()
+    for it in items:
+        for k in ("before_img", "after_img", "sar_img"):
+            if it.get(k):
+                referenced.add((DOCS_DIR / it[k]).resolve())
+        for t in it.get("timeline", []):
+            if t.get("img"):
+                referenced.add((DOCS_DIR / t["img"]).resolve())
+    for old_f in DOCS_SHOWCASE_DIR.glob("*.webp"):
+        if old_f.resolve() not in referenced:
+            old_f.unlink(missing_ok=True)
+
     quota.save()
     out_json = DOCS_DATA_DIR / "planet_showcase.json"
     payload = {
@@ -278,7 +297,7 @@ def build_public_showcase(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build curated 3m Before/After showcase for docs/index.html")
-    parser.add_argument("--limit", type=int, default=10)
+    parser.add_argument("--limit", type=int, default=20)
     args = parser.parse_args()
     build_public_showcase(limit=args.limit)
 

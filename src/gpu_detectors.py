@@ -19,6 +19,7 @@ from config import (
     FOREST_VH_MIN_DB,
     JRC_RIVER_OCCURRENCE_MIN,
     PERSISTENCE_MIN_PASSES,
+    RIVER_MEANDER_BUFFER_PX,
     SLOPE_MAX_DEG_AMAZONIA,
     TILE_OVERLAP,
     TILE_SIZE,
@@ -149,10 +150,12 @@ def detect_window(
     b_vh_db = 10.0 * np.log10(np.clip(lee_filter_array(base_vh), 1e-6, None))
     T = curr_vv_stack.shape[0]
     struct5 = np.ones((5, 5), dtype=bool)
+    meander_k = 2 * RIVER_MEANDER_BUFFER_PX + 1
+    meander_struct = np.ones((meander_k, meander_k), dtype=bool)
 
     water_base = b_vv_db < WATER_VV_MAX_DB
-    # Orillas y barras de arena: se excluyen con agua base dilatada 2 px + historial fluvial JRC 1984-2021
-    water_base_dilated = binary_dilation(water_base, structure=struct5)
+    # Orillas, meandros dinámicos y barras de arena: se excluyen con agua base dilatada 4 px (40 m) + historial fluvial JRC 1984-2021
+    water_base_dilated = binary_dilation(water_base, structure=meander_struct)
     jrc_river_hist = np.zeros_like(water_base, dtype=bool)
     if jrc_occ is not None or jrc_ext is not None:
         raw_hist = np.zeros_like(water_base, dtype=bool)
@@ -160,15 +163,15 @@ def detect_window(
             raw_hist |= jrc_occ >= JRC_RIVER_OCCURRENCE_MIN
         if jrc_ext is not None:
             raw_hist |= jrc_ext >= 1
-        # Dilatar 2 px (20 m) alrededor del cauce histórico 1984-2021 para eliminar barras/islas del Marañón
-        jrc_river_hist = binary_dilation(raw_hist, structure=struct5)
+        # Dilatar 4 px (40 m) alrededor del cauce histórico 1984-2021 para eliminar barras/islas y erosión lateral de meandros
+        jrc_river_hist = binary_dilation(raw_hist, structure=meander_struct)
 
     # ESA WorldCover 10 m: excluir cultivos (40), pastizales preexistentes (30), urbano (50) y agua (80)
     wc_non_forest = np.zeros_like(water_base, dtype=bool)
     if worldcover is not None:
         wc_non_forest = np.isin(worldcover, (30, 40, 50, 80))
 
-    # Copernicus DEM 30 m: excluir laderas escarpadas (> 24°) para eliminar layover SAR y deslizamientos en selva alta
+    # Copernicus DEM 30 m: excluir laderas escarpadas (>= 18°) para eliminar layover SAR y deslizamientos en selva alta
     steep_slope = np.zeros_like(water_base, dtype=bool)
     if slope_deg is not None:
         steep_slope = np.isfinite(slope_deg) & (slope_deg >= SLOPE_MAX_DEG_AMAZONIA)

@@ -1,0 +1,110 @@
+{
+  "passed_gate": false,
+  "recall": 0.0,
+  "false_positive_rate": 0.0,
+  "counts": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6,
+    "tn": 6
+  },
+  "details": [
+    {
+      "name": "ananea_tailings_pond_north",
+      "zone_id": "arid_ananea",
+      "lat": -14.66374,
+      "lon": -69.461362,
+      "expected_alert": true,
+      "detected": false
+    },
+    {
+      "name": "ananea_tailings_pond_south",
+      "zone_id": "arid_ananea",
+      "lat": -14.685588,
+      "lon": -69.433581,
+      "expected_alert": true,
+      "detected": false
+    },
+    {
+      "name": "ananea_tailings_pond_mid",
+      "zone_id": "arid_ananea",
+      "lat": -14.651604,
+      "lon": -69.451399,
+      "expected_alert": true,
+      "detected": false
+    },
+    {
+      "name": "ananea_tailings_pond_west",
+      "zone_id": "arid_ananea",
+      "lat": -14.67287,
+      "lon": -69.54219,
+      "expected_alert": true,
+      "detected": false
+    },
+    {
+      "name": "secocha_mining_plant_east",
+      "zone_id": "arid_secocha",
+      "lat": -15.925125,
+      "lon": -73.081403,
+      "expected_alert": true,
+      "detected": false
+    },
+    {
+      "name": "secocha_mining_camp_west",
+      "zone_id": "arid_secocha",
+      "lat": -15.926,
+      "lon": -73.087008,
+      "expected_alert": true,
+      "detected": false
+    },
+    {
+      "name": "chala_lomas_bloom_1",
+      "zone_id": "arid_chala",
+      "lat": -16.079139,
+      "lon": -73.897967,
+      "expected_alert": false,
+      "detected": false
+    },
+    {
+      "name": "chala_lomas_bloom_2",
+      "zone_id": "arid_chala",
+      "lat": -15.936813,
+      "lon": -73.997957,
+      "expected_alert": false,
+      "detected": false
+    },
+    {
+      "name": "chala_lomas_bloom_high",
+      "zone_id": "arid_chala",
+      "lat": -16.062281,
+      "lon": -73.911163,
+      "expected_alert": false,
+      "detected": false
+    },
+    {
+      "name": "nasca_desert_agro_1",
+      "zone_id": "arid_nasca",
+      "lat": -14.94461,
+      "lon": -74.928283,
+      "expected_alert": false,
+      "detected": false
+    },
+    {
+      "name": "ananea_urban_town",
+      "zone_id": "arid_ananea",
+      "lat": -14.679,
+      "lon": -69.535,
+      "expected_alert": false,
+      "detected": false
+    },
+    {
+      "name": "ananea_glacier_apolobamba",
+      "zone_id": "arid_ananea",
+      "lat": -14.605,
+      "lon": -69.435,
+      "expected_alert": false,
+      "detected": false
+    }
+  ],
+  "next_action": "RECALIBRATE_WITH_OPUS_5_5"
+}

@@ -1,533 +1,1066 @@
 <!doctype html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minería ilegal en el Perú — Dario Morales</title>
-<meta name="description" content="Monitoreo satelital abierto de minería ilegal en 20 corredores amazónicos y andinos del Perú.">
-<link rel="icon" type="image/png" href="https://dariomorales.com/favicon.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Minería ilegal en el Perú">
-<meta property="og:description" content="Monitoreo satelital abierto sobre 20 corredores amazónicos y andinos del Perú.">
-<meta property="og:url" content="https://mineria.dariomorales.com/">
-<meta property="og:image" content="https://dariomorales.com/og.jpg">
-<link rel="canonical" href="https://mineria.dariomorales.com/">
-<script data-goatcounter="https://dariomorales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<style>
-  :root {
-    --bg: #161616;
-    --surface: #1c1c1c;
-    --border: #2e2e2e;
-    --text: #f1f1f1;
-    --muted: #8a8a8a;
-    --link: #5ba4ca;
-    --link-hover: #66c4ff;
-    --coral: #d2705d;
-    --ochre: #c8a45c;
-  }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minería ilegal en el Perú — Dario Morales</title>
+  <meta name="description"
+    content="Monitoreo satelital abierto de minería ilegal en 20 corredores amazónicos y andinos del Perú.">
+  <link rel="icon" type="image/png" href="https://dariomorales.com/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Minería ilegal en el Perú">
+  <meta property="og:description"
+    content="Monitoreo satelital abierto sobre 20 corredores amazónicos y andinos del Perú.">
+  <meta property="og:url" content="https://mineria.dariomorales.com/">
+  <meta property="og:image" content="https://dariomorales.com/og.jpg">
+  <link rel="canonical" href="https://mineria.dariomorales.com/">
+  <script data-goatcounter="https://dariomorales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #161616;
+      --surface: #1c1c1c;
+      --border: #2e2e2e;
+      --text: #f1f1f1;
+      --muted: #8a8a8a;
+      --link: #5ba4ca;
+      --link-hover: #66c4ff;
+      --coral: #d2705d;
+      --ochre: #c8a45c;
+    }
 
-  * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font: 15px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: 2.5rem 1.25rem 4rem;
-  }
+    [hidden] {
+      display: none !important;
+    }
 
-  a { color: var(--link); text-decoration: none; }
-  a:hover { color: var(--link-hover); text-decoration: underline; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
 
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    font-size: 0.9rem;
-    margin-bottom: 2rem;
-    color: var(--muted);
-  }
-  .nav-links { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
 
-  h1 {
-    color: #fff;
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin: 0 0 0.75rem;
-    padding-bottom: 0.85rem;
-    border-bottom: 1px solid var(--border);
-    letter-spacing: -0.01em;
-  }
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
 
-  h2 {
-    color: #fff;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin: 2.5rem 0 1rem;
-  }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+      color: var(--muted);
+    }
 
-  .lead {
-    color: #c8c8c8;
-    max-width: 52rem;
-    margin: 0 0 1.75rem;
-  }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+    }
 
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.75rem 1.5rem;
-    padding: 1rem 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 1.5rem;
-  }
-  .stat-label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    margin: 0;
-  }
-  .stat-val {
-    font-size: 1.45rem;
-    font-weight: 600;
-    color: #fff;
-    margin: 0.15rem 0 0;
-    font-variant-numeric: tabular-nums;
-  }
+    h1 {
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
 
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 0.75rem 1rem;
-    margin-bottom: 1rem;
-  }
-  .field { display: flex; flex-direction: column; gap: 0.25rem; }
-  .field label { font-size: 0.75rem; color: var(--muted); }
+    h2 {
+      color: #fff;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 2.5rem 0 1rem;
+    }
 
-  select, button.ctrl-btn {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.45rem 0.65rem;
-    font: 0.85rem/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
-  }
-  select:focus, button.ctrl-btn:focus { outline: none; border-color: var(--link); }
-  .ctrl-actions { display: flex; gap: 0.5rem; margin-left: auto; flex-wrap: wrap; }
-  button.ctrl-btn { cursor: pointer; }
-  button.ctrl-btn:hover { background: #242424; border-color: var(--link); }
+    .lead {
+      color: #c8c8c8;
+      max-width: 52rem;
+      margin: 0 0 1.75rem;
+    }
 
-  .map-wrap {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    background: #111;
-  }
-  #map { width: 100%; height: 540px; background: #141414; }
-  @media (max-width: 768px) { #map { height: 360px; } }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem 1.5rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
 
-  .map-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1.25rem;
-    padding: 0.65rem 0.9rem;
-    border-top: 1px solid var(--border);
-    background: var(--surface);
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.15rem; align-items: center; color: #ccc; }
-  .dot {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    margin-right: 0.4rem;
-    vertical-align: middle;
-  }
-  .mono { font: 0.82em ui-monospace, Consolas, monospace; }
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0;
+    }
 
-  .leaflet-popup-content-wrapper {
-    background: #1a1a1a;
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  }
-  .leaflet-popup-tip { background: #1a1a1a; }
-  .leaflet-control-layers {
-    background: #1a1a1a !important;
-    color: var(--text) !important;
-    border: 1px solid var(--border) !important;
-    box-shadow: none !important;
-  }
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 0.15rem 0 0;
+      font-variant-numeric: tabular-nums;
+    }
 
-  details.note {
-    margin-top: 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--surface);
-    padding: 0.75rem 1rem;
-  }
-  details.note summary {
-    cursor: pointer;
-    color: #fff;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  details.note .note-body {
-    margin-top: 0.85rem;
-    color: #bdbdbd;
-    font-size: 0.88rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem 1.5rem;
-  }
-  details.note p { margin: 0 0 0.4rem; }
-  details.note strong { color: #f1f1f1; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1rem;
+    }
 
-  .gallery-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-  .gallery-count { font-size: 0.82rem; color: var(--muted); }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
 
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 1rem;
-  }
-  .card {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--surface);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .card img {
-    width: 100%;
-    height: 220px;
-    object-fit: contain;
-    background: #0e0e0e;
-    border-bottom: 1px solid var(--border);
-    display: block;
-  }
-  .card-body {
-    padding: 0.9rem 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    flex: 1;
-    font-size: 0.85rem;
-  }
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.5rem;
-  }
-  .card-id { color: #fff; font-weight: 600; }
-  .card-area { color: var(--muted); font-size: 0.8rem; }
-  .card-zone { color: #ccc; margin: 0; }
-  .card-meta { color: var(--muted); font-size: 0.78rem; margin: 0; }
-  .card-legal { color: #bbb; font-size: 0.78rem; margin: 0; }
-  .card-verdict { color: #e2e2e2; font-size: 0.8rem; margin: 0.15rem 0 0; padding-left: 0.6rem; border-left: 2px solid var(--border); }
-  .card-verdict.high { border-left-color: var(--coral); }
-  .card-verdict.dredge { border-left-color: var(--link); }
-  .card-foot {
-    margin-top: auto;
-    padding-top: 0.65rem;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.78rem;
-  }
-  .link-btn {
-    background: none;
-    border: 0;
-    padding: 0;
-    color: var(--link);
-    cursor: pointer;
-    font: inherit;
-  }
-  .link-btn:hover { color: var(--link-hover); text-decoration: underline; }
+    .field label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
 
-  .selected-wrap {
-    margin-top: 1.5rem;
-    border: 1px solid var(--link);
-    border-radius: 6px;
-    background: var(--surface);
-    padding: 0.9rem 1rem;
-  }
-  .selected-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.75rem;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--link);
-  }
-  .selected-wrap .card { border: 0; background: transparent; flex-direction: row; flex-wrap: wrap; gap: 1.25rem; }
-  .selected-wrap .card > img { width: 280px; max-width: 100%; height: 280px; border: 1px solid var(--border); border-radius: 4px; }
-  .selected-wrap .sel-visual { width: 340px; max-width: 100%; flex-shrink: 0; display: flex; flex-direction: column; gap: 0.45rem; }
-  .selected-wrap .card-body { padding: 0; min-width: 260px; flex: 1; }
-  .tl-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-    padding: 0.35rem 0.9rem 0.55rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .sel-visual .tl-bar { padding: 0.35rem 0 0.2rem; border-bottom: 0; }
-  .sel-visual .sc-sliders { padding: 0.35rem 0 0; }
-  .tl-play {
-    background: #232323;
-    color: #fff;
-    border: 1px solid #3a3a3a;
-    border-radius: 4px;
-    padding: 0.2rem 0.5rem;
-    font-size: 0.72rem;
-    cursor: pointer;
-  }
-  .tl-play:hover { border-color: var(--link); }
-  .tl-pills { display: flex; flex-wrap: wrap; gap: 0.25rem; flex: 1; }
-  .tl-pill {
-    background: #141414;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 0.15rem 0.42rem;
-    font: 0.68rem ui-monospace, Consolas, monospace;
-    cursor: pointer;
-  }
-  .tl-pill.active { background: #1d3545; color: #fff; border-color: var(--link); }
-  .vis-mode-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.73rem;
-    color: var(--muted);
-  }
-  .detail-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 0.45rem 1rem;
-    margin: 0.35rem 0;
-    padding: 0.65rem 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    font-size: 0.78rem;
-  }
-  .detail-item span { display: block; color: var(--muted); font-size: 0.72rem; }
-  .detail-item strong { color: #e8e8e8; font-weight: 500; }
+    select,
+    button.ctrl-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+      font: 0.85rem/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
 
-  .load-more-wrap {
-    margin-top: 1.25rem;
-    text-align: center;
-  }
+    select:focus,
+    button.ctrl-btn:focus {
+      outline: none;
+      border-color: var(--link);
+    }
 
-  .empty {
-    grid-column: 1 / -1;
-    border: 1px dashed var(--border);
-    border-radius: 6px;
-    padding: 2rem;
-    text-align: center;
-    color: var(--muted);
-  }
+    .ctrl-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
 
-  /* --- Public 3 m Showcase (Before / After Curtain Slider) --- */
-  .section-lead {
-    color: var(--muted);
-    font-size: 0.85rem;
-    margin: -0.55rem 0 1.15rem;
-    max-width: 58rem;
-  }
-  .showcase-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.15rem;
-  }
-  .sc-card {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--surface);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .curtain-box {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    background: #0d0d0d;
-    overflow: hidden;
-    user-select: none;
-    touch-action: pan-y;
-    cursor: ew-resize;
-    border-bottom: 1px solid var(--border);
-  }
-  .curtain-box img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    pointer-events: none;
-  }
-  .curtain-divider {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: #f1f1f1;
-    box-shadow: 0 0 8px rgba(0, 0, 0, 0.85);
-    pointer-events: none;
-  }
-  .curtain-knob {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: #161616ee;
-    border: 1.5px solid #f1f1f1;
-    color: #fff;
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .curtain-tag {
-    position: absolute;
-    top: 8px;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background: rgba(16, 16, 16, 0.82);
-    font-size: 0.72rem;
-    font-weight: 600;
-    pointer-events: none;
-  }
-  .curtain-tag.left { left: 8px; color: #9ae6b4; }
-  .curtain-tag.right { right: 8px; color: #90cdf4; }
-  .sc-sliders {
-    padding: 0.6rem 0.9rem 0.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-  .sc-sliders label {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
-  }
-  .sc-sliders input[type="range"] {
-    flex: 1;
-    accent-color: var(--link);
-  }
+    button.ctrl-btn {
+      cursor: pointer;
+    }
 
-  /* --- Active Mining Fronts & Protected Border Radar --- */
-  .fronts-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1rem;
-    margin-bottom: 0.9rem;
-  }
-  .fronts-kpis {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    font-size: 0.78rem;
-  }
-  .fkpi {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    border-radius: 999px;
-    padding: 0.25rem 0.7rem;
-    color: #ccc;
-  }
-  .fkpi strong { color: #fff; }
-  .fronts-table-wrap {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow-x: auto;
-    background: var(--surface);
-  }
-  table.fronts-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.82rem;
-  }
-  table.fronts-table th, table.fronts-table td {
-    padding: 0.65rem 0.75rem;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-    vertical-align: top;
-  }
-  table.fronts-table th {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    background: #141414;
-  }
-  table.fronts-table tr:last-child td { border-bottom: 0; }
-  .threat-badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.15rem 0.45rem;
-    border-radius: 4px;
-    white-space: nowrap;
-  }
-  .tb-inv { background: rgba(210, 112, 93, 0.2); color: #f6a192; border: 1px solid rgba(210, 112, 93, 0.45); }
-  .tb-imm { background: rgba(200, 164, 92, 0.2); color: #ecd298; border: 1px solid rgba(200, 164, 92, 0.45); }
-  .tb-app { background: rgba(91, 164, 202, 0.18); color: #9ad2f0; border: 1px solid rgba(91, 164, 202, 0.4); }
-  .tb-ext { background: rgba(138, 138, 138, 0.15); color: #b5b5b5; border: 1px solid #3a3a3a; }
+    button.ctrl-btn:hover {
+      background: #242424;
+      border-color: var(--link);
+    }
 
-  footer {
-    margin-top: 3.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.82rem;
-    max-width: 58rem;
-  }
-  footer p { margin: 0 0 0.65rem; }
-</style>
+    .map-wrap {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .map-stage {
+      position: relative;
+      width: 100%;
+    }
+
+    #map {
+      width: 100%;
+      height: 540px;
+      background: #141414;
+    }
+
+    @media (max-width: 768px) {
+      #map {
+        height: 360px;
+      }
+    }
+
+    .wb-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 650;
+      pointer-events: none;
+    }
+
+    .wb-overlay[hidden] {
+      display: none;
+    }
+
+    .wb-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.85);
+      transform: translateX(-1px);
+      pointer-events: none;
+    }
+
+    .wb-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(20, 20, 20, 0.92);
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: ew-resize;
+      pointer-events: auto;
+      touch-action: none;
+      user-select: none;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .wb-handle:hover,
+    .wb-handle.dragging {
+      background: var(--link);
+      border-color: #fff;
+      color: #0e0e0e;
+    }
+
+    .wb-pill {
+      position: absolute;
+      top: 12px;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      background: rgba(14, 14, 14, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f1f1f1;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    .wb-pill.left {
+      left: 54px;
+    }
+
+    .wb-pill.right {
+      right: 56px;
+    }
+
+    .wb-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.65rem;
+      padding: 0.55rem 0.9rem;
+      border-top: 1px solid var(--border);
+      background: #141414;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .wb-btn {
+      background: #1f1f1f;
+      color: #e6e6e6;
+      border: 1px solid #383838;
+      border-radius: 5px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .wb-btn:hover {
+      border-color: var(--link);
+      color: #fff;
+    }
+
+    .wb-btn.active {
+      background: rgba(91, 164, 202, 0.22);
+      border-color: var(--link);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .wb-select {
+      background: #1c1c1c;
+      color: #eaeaea;
+      border: 1px solid #353535;
+      border-radius: 5px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.78rem;
+    }
+
+    .wb-note {
+      margin-left: auto;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .map-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
+      padding: 0.65rem 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.15rem;
+      align-items: center;
+      color: #ccc;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 0.4rem;
+      vertical-align: middle;
+    }
+
+    .mono {
+      font: 0.82em ui-monospace, Consolas, monospace;
+    }
+
+    .leaflet-popup-content-wrapper {
+      background: #1a1a1a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .leaflet-popup-tip {
+      background: #1a1a1a;
+    }
+
+    .leaflet-control-layers {
+      background: #1a1a1a !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: none !important;
+    }
+
+    details.note {
+      margin-top: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 0.75rem 1rem;
+    }
+
+    details.note summary {
+      cursor: pointer;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    details.note .note-body {
+      margin-top: 0.85rem;
+      color: #bdbdbd;
+      font-size: 0.88rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem 1.5rem;
+    }
+
+    details.note p {
+      margin: 0 0 0.4rem;
+    }
+
+    details.note strong {
+      color: #f1f1f1;
+    }
+
+    .gallery-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .gallery-count {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #0e0e0e;
+      border-bottom: 1px solid var(--border);
+      display: block;
+    }
+
+    .card-body {
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+      font-size: 0.85rem;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .card-id {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .card-area {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .card-zone {
+      color: #ccc;
+      margin: 0;
+    }
+
+    .card-meta {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin: 0;
+    }
+
+    .card-legal {
+      color: #bbb;
+      font-size: 0.78rem;
+      margin: 0;
+    }
+
+    .card-verdict {
+      color: #e2e2e2;
+      font-size: 0.8rem;
+      margin: 0.15rem 0 0;
+      padding-left: 0.6rem;
+      border-left: 2px solid var(--border);
+    }
+
+    .card-verdict.high {
+      border-left-color: var(--coral);
+    }
+
+    .card-verdict.dredge {
+      border-left-color: var(--link);
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+    }
+
+    .link-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--link);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .link-btn:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    .selected-wrap {
+      margin-top: 1.5rem;
+      border: 1px solid var(--link);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 0.9rem 1rem;
+    }
+
+    .selected-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--link);
+    }
+
+    .selected-wrap .card {
+      border: 0;
+      background: transparent;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .selected-wrap .card>img {
+      width: 280px;
+      max-width: 100%;
+      height: 280px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .selected-wrap .sel-visual {
+      width: 340px;
+      max-width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .selected-wrap .card-body {
+      padding: 0;
+      min-width: 260px;
+      flex: 1;
+    }
+
+    .tl-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      padding: 0.35rem 0.9rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sel-visual .tl-bar {
+      padding: 0.35rem 0 0.2rem;
+      border-bottom: 0;
+    }
+
+    .sel-visual .sc-sliders {
+      padding: 0.35rem 0 0;
+    }
+
+    .tl-play {
+      background: #232323;
+      color: #fff;
+      border: 1px solid #3a3a3a;
+      border-radius: 4px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .tl-play:hover {
+      border-color: var(--link);
+    }
+
+    .tl-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      flex: 1;
+    }
+
+    .tl-pill {
+      background: #141414;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.15rem 0.42rem;
+      font: 0.68rem ui-monospace, Consolas, monospace;
+      cursor: pointer;
+    }
+
+    .tl-pill.active {
+      background: #1d3545;
+      color: #fff;
+      border-color: var(--link);
+    }
+
+    .vis-mode-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .vis-tabs {
+      display: flex;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .vis-tab {
+      background: #141414;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.18rem 0.5rem;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .vis-tab:hover {
+      border-color: var(--link);
+      color: #fff;
+    }
+
+    .vis-tab.active {
+      background: #1d3545;
+      color: #fff;
+      border-color: var(--link);
+      font-weight: 600;
+    }
+
+    .sel-vis-note {
+      margin: 0;
+      font-size: 0.7rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.45rem 1rem;
+      margin: 0.35rem 0;
+      padding: 0.65rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+
+    .detail-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .detail-item strong {
+      color: #e8e8e8;
+      font-weight: 500;
+    }
+
+    .load-more-wrap {
+      margin-top: 1.25rem;
+      text-align: center;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* --- Public 3 m Showcase (Before / After Curtain Slider) --- */
+    .section-lead {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: -0.55rem 0 1.15rem;
+      max-width: 58rem;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .sc-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .curtain-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 384 / 402;
+      background: #0d0d0d;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .curtain-box.square {
+      aspect-ratio: 1 / 1;
+    }
+
+    .curtain-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .curtain-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #f1f1f1;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+
+    .curtain-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #161616ee;
+      border: 1.5px solid #f1f1f1;
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .curtain-tag {
+      position: absolute;
+      top: 8px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16, 16, 16, 0.82);
+      font-size: 0.72rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .curtain-tag.left {
+      left: 8px;
+      color: #9ae6b4;
+    }
+
+    .curtain-tag.right {
+      right: 8px;
+      color: #90cdf4;
+    }
+
+    .sc-sliders {
+      padding: 0.6rem 0.9rem 0.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .sc-sliders label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .sc-sliders input[type="range"] {
+      flex: 1;
+      accent-color: var(--link);
+    }
+
+    /* --- Active Mining Fronts & Protected Border Radar --- */
+    .fronts-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .fronts-kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+    }
+
+    .fkpi {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      color: #ccc;
+    }
+
+    .fkpi strong {
+      color: #fff;
+    }
+
+    .fronts-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-x: auto;
+      background: var(--surface);
+    }
+
+    table.fronts-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    table.fronts-table th,
+    table.fronts-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.fronts-table th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: #141414;
+    }
+
+    table.fronts-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .threat-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .tb-inv {
+      background: rgba(210, 112, 93, 0.2);
+      color: #f6a192;
+      border: 1px solid rgba(210, 112, 93, 0.45);
+    }
+
+    .tb-imm {
+      background: rgba(200, 164, 92, 0.2);
+      color: #ecd298;
+      border: 1px solid rgba(200, 164, 92, 0.45);
+    }
+
+    .tb-app {
+      background: rgba(91, 164, 202, 0.18);
+      color: #9ad2f0;
+      border: 1px solid rgba(91, 164, 202, 0.4);
+    }
+
+    .tb-ext {
+      background: rgba(138, 138, 138, 0.15);
+      color: #b5b5b5;
+      border: 1px solid #3a3a3a;
+    }
+
+    /* --- Calibration & Honest Per-Biome Validation Section --- */
+    .val-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .val-kpi {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 0.85rem 1rem;
+    }
+
+    .val-kpi-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: 0 0 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .val-kpi-val {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 0 0 0.25rem;
+    }
+
+    .val-kpi-sub {
+      font-size: 0.76rem;
+      color: #b5b5b5;
+      margin: 0;
+    }
+
+    .val-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .val-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+    }
+
+    .val-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .val-card h3 {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #fff;
+    }
+
+    .val-tier {
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      background: #242424;
+      border: 1px solid #383838;
+      color: #d5d5d5;
+    }
+
+    .val-zones {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .val-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.85rem;
+      font-size: 0.76rem;
+      color: #ccc;
+      padding: 0.35rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .val-note {
+      margin: 0;
+      color: #bdbdbd;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .val-disclosure {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.95rem;
+      border-left: 3px solid var(--ochre);
+      background: rgba(200, 164, 92, 0.08);
+      border-radius: 0 6px 6px 0;
+      color: #d0c7b4;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      max-width: 58rem;
+    }
+
+    footer p {
+      margin: 0 0 0.65rem;
+    }
+  </style>
 </head>
+
 <body>
   <nav>
     <a href="https://dariomorales.com">← dariomorales.com</a>
     <div class="nav-links">
       <a href="#casos-3m">Comparador 3 m</a>
       <a href="#radar-frentes">Radar de frentes</a>
+      <a href="#calibracion">Calibración</a>
       <span id="meta-updated">Cargando…</span>
       <a href="data/alerts_forensic.geojson" download>Descargar GeoJSON</a>
       <a href="https://github.com/dariodemh/mineria-ilegal" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
@@ -536,7 +1069,10 @@
 
   <h1>Minería ilegal en el Perú</h1>
   <p class="lead">
-    Detección satelital abierta con radar (Sentinel-1), óptico (Sentinel-2), pendiente topográfica (Copernicus DEM 30 m) y clasificador CNN (Earthrise / Amazon Mining Watch, MIT) sobre 20 corredores amazónicos y andinos, cruzada con SERNANP, comunidades nativas, catastro minero, REINFO (MINEM), concesiones forestales (SERFOR) y zonas arqueológicas.
+    Detección satelital abierta con radar (Sentinel-1), óptico (Sentinel-2), pendiente topográfica (Copernicus DEM 30 m)
+    y clasificador CNN (Earthrise / Amazon Mining Watch, MIT) sobre 20 corredores amazónicos y andinos, cruzada con
+    SERNANP, comunidades nativas, catastro minero, REINFO (MINEM), concesiones forestales (SERFOR) y zonas
+    arqueológicas.
   </p>
 
   <section class="stats" aria-label="Resumen">
@@ -649,7 +1185,33 @@
   </section>
 
   <section class="map-wrap">
-    <div id="map"></div>
+    <div class="map-stage">
+      <div id="map"></div>
+      <div id="wb-overlay" class="wb-overlay" hidden>
+        <div id="wb-divider" class="wb-divider">
+          <div id="wb-handle" class="wb-handle" role="slider" aria-label="Deslizar cortina Esri Wayback"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">↔</div>
+        </div>
+        <span id="wb-label-left" class="wb-pill left">Esri Wayback 2020</span>
+        <span class="wb-pill right">Esri Actual</span>
+      </div>
+    </div>
+    <div class="wb-controls">
+      <button id="btn-wayback-toggle" type="button" class="wb-btn">Cortina Esri Wayback (Antes ↔ Actual)</button>
+      <label for="wb-release" style="display:flex;align-items:center;gap:0.35rem">
+        <span>Año base:</span>
+        <select id="wb-release" class="wb-select">
+          <option value="10">2014 (Wayback)</option>
+          <option value="5769">2016 (Wayback)</option>
+          <option value="20399">2018 (Wayback)</option>
+          <option value="9549" selected>2020 (Wayback)</option>
+          <option value="45134">2022 (Wayback)</option>
+          <option value="39767">2024 (Wayback)</option>
+        </select>
+      </label>
+      <span class="wb-note">Referencia visual sub-métrica (Esri World Imagery hasta zoom 17) · la fecha exacta de
+        captura varía según zona</span>
+    </div>
     <div class="map-bar">
       <div class="legend">
         <span><span class="dot" style="background:var(--coral)"></span>Minería aluvial / relavera / desmonte</span>
@@ -666,19 +1228,28 @@
     <div class="note-body">
       <div>
         <p><strong>Radar (arriba izquierda)</strong></p>
-        <p>Atraviesa nubes. En Amazonía, las zonas oscuras muestran pérdida persistente de bosque entre 2024 y 2026. En Andes y desierto, las zonas claras muestran nuevas estructuras, plantas o desmontes.</p>
+        <p>Atraviesa nubes. En Amazonía, las zonas oscuras muestran pérdida persistente de bosque entre 2024 y 2026. En
+          Andes y desierto, las zonas claras muestran nuevas estructuras, plantas o desmontes.</p>
       </div>
       <div>
         <p><strong>Antes y después óptico (paneles 2 y 3)</strong></p>
-        <p>En los 20 corredores (Amazonía y Andes/Costa), los paneles muestran la imagen óptica previa <code>S2 2024</code> frente a la actual <code>S2 2026</code> para comparar el cambio real a simple vista. En dragas y relaveras, el panel 2 muestra la máscara exacta detectada (<code>CFAR VV</code> / <code>Relavera</code>).</p>
+        <p>En los 20 corredores (Amazonía y Andes/Costa), los paneles muestran la imagen óptica previa
+          <code>S2 2024</code> frente a la actual <code>S2 2026</code> para comparar el cambio real a simple vista. En
+          dragas y relaveras, el panel 2 muestra la máscara exacta detectada (<code>CFAR VV</code> /
+          <code>Relavera</code>).</p>
       </div>
       <div>
         <p><strong>Pendiente DEM 30 m, CNN y Fusión SWIR</strong></p>
-        <p>Copernicus DEM 30 m suprime layover SAR en laderas escarpadas; en zonas áridas se filtran cultivos y lomas costeras en floración. En Amazonía, la CNN abierta de Earthrise/AMW (MIT) y el modelo de fusión multimodal (<code>SAR + S2 SWIR/NIR + DEM + CNN</code>) puntúan cada alerta para separar minería aluvial de chacras o palma.</p>
+        <p>Copernicus DEM 30 m suprime layover SAR en laderas escarpadas; en zonas áridas se filtran cultivos y lomas
+          costeras en floración. En Amazonía, la CNN abierta de Earthrise/AMW (MIT) y el modelo de fusión multimodal
+          (<code>SAR + S2 SWIR/NIR + DEM + CNN</code>) puntúan cada alerta para separar minería aluvial de chacras o
+          palma.</p>
       </div>
       <div>
         <p><strong>Cruce legal, REINFO e histórico</strong></p>
-        <p>Cada polígono se cruza contra capas públicas de SERNANP, Comunidades Nativas, Catastro Minero de INGEMMET, padrón REINFO y Pasivos Ambientales del MINEM (solo agregados geográficos, sin datos personales), Corredor Minero de Madre de Dios (D.L. 1100), Concesiones Forestales (SERFOR), SIGDA y Amazon Mining Watch.</p>
+        <p>Cada polígono se cruza contra capas públicas de SERNANP, Comunidades Nativas, Catastro Minero de INGEMMET,
+          padrón REINFO y Pasivos Ambientales del MINEM (solo agregados geográficos, sin datos personales), Corredor
+          Minero de Madre de Dios (D.L. 1100), Concesiones Forestales (SERFOR), SIGDA y Amazon Mining Watch.</p>
       </div>
     </div>
   </details>
@@ -697,7 +1268,9 @@
       <span id="showcase-count" class="gallery-count"></span>
     </div>
     <p class="section-lead">
-      Arrastra la cortina sobre cada imagen para comparar agosto 2024 frente a capturas SuperDove de 3 m (2026) y juzgar el cambio con tus propios ojos, o superpón la detección radar de Sentinel-1. Figuras ilustrativas estáticas de investigación no comercial (<strong>© Planet Labs PBC</strong>, excluidas de licencia MIT).
+      Arrastra la cortina sobre cada imagen para comparar agosto 2024 frente a capturas SuperDove de 3 m (2026) y juzgar
+      el cambio con tus propios ojos, o superpón la detección radar de Sentinel-1. Figuras ilustrativas estáticas de
+      investigación no comercial (<strong>© Planet Labs PBC</strong>, excluidas de licencia MIT).
     </p>
     <div id="showcase-grid" class="showcase-grid"></div>
   </section>
@@ -708,7 +1281,9 @@
       <span id="fronts-count" class="gallery-count"></span>
     </div>
     <p class="section-lead">
-      Agrupación espacial de alertas (radio 1.2 km) cruzada con la distancia exacta en metros a Áreas Naturales Protegidas (SERNANP), Comunidades Nativas, Reservas Indígenas/PIACI, Qhapaq Ñan y zonas arqueológicas (SIGDA). Datos 100% abiertos (Copernicus + Estado peruano).
+      Agrupación espacial de alertas (radio 1.2 km) cruzada con la distancia exacta en metros a Áreas Naturales
+      Protegidas (SERNANP), Comunidades Nativas, Reservas Indígenas/PIACI, Qhapaq Ñan y zonas arqueológicas (SIGDA).
+      Datos 100% abiertos (Copernicus + Estado peruano).
     </p>
     <div class="fronts-bar">
       <div id="fronts-kpis" class="fronts-kpis"></div>
@@ -754,12 +1329,37 @@
     </div>
   </section>
 
+  <section id="calibracion" hidden>
+    <div class="gallery-head">
+      <h2>Calibración, precisión medida y límites por bioma</h2>
+      <span id="val-version" class="gallery-count"></span>
+    </div>
+    <p class="section-lead">
+      Métricas reproducibles sobre puntos de control externos, validación cruzada del modelo multimodal y limitaciones
+      conocidas detectadas durante la auditoría a 3 m (v2.2).
+    </p>
+    <div id="val-kpis" class="val-kpis"></div>
+    <div id="val-grid" class="val-grid"></div>
+    <p id="val-disclosure" class="val-disclosure"></p>
+  </section>
+
   <footer>
     <p>
-      <strong>Alcance y límites.</strong> Estas detecciones son alertas satelitales indicativas (10 m de resolución) para priorizar verificación técnica, periodística o en campo. No constituyen prueba judicial ni imputación contra personas, comunidades o titulares mineros. La superposición con el Catastro Minero es referencial y no acredita vigencia ni autorización de actividades.
+      <strong>Alcance y límites.</strong> Estas detecciones son alertas satelitales indicativas (10 m de resolución)
+      para priorizar verificación técnica, periodística o en campo. No constituyen prueba judicial ni imputación contra
+      personas, comunidades o titulares mineros. La superposición con el Catastro Minero es referencial y no acredita
+      vigencia ni autorización de actividades.
     </p>
     <p>
-      Datos y modelos abiertos: Copernicus Sentinel-1, Sentinel-2, Copernicus DEM 30 m, JRC Global Surface Water y ESA WorldCover vía Microsoft Planetary Computer; catálogo, pistas y pesos CNN MIT de <a href="https://github.com/earthrise-media/mining-detector" target="_blank" rel="noopener noreferrer">Earthrise / Amazon Mining Watch</a>; capas públicas de SERNANP, INGEMMET/GEOCATMIN (Catastro Minero, REINFO, Pasivos Ambientales, Corredor Minero D.L. 1100), SERFOR y Ministerio de Cultura (SIGDA). Código fuente bajo licencia <a href="https://github.com/dariodemh/mineria-ilegal/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>. Las figuras ilustrativas a 3 m de la sección <em>Casos destacados</em> son <strong>© Planet Labs PBC</strong> (Programa Education &amp; Research, uso estrictamente no comercial de investigación) y quedan excluidas de la licencia MIT.
+      Datos y modelos abiertos: Copernicus Sentinel-1, Sentinel-2, Copernicus DEM 30 m, JRC Global Surface Water y ESA
+      WorldCover vía Microsoft Planetary Computer; catálogo, pistas y pesos CNN MIT de <a
+        href="https://github.com/earthrise-media/mining-detector" target="_blank" rel="noopener noreferrer">Earthrise /
+        Amazon Mining Watch</a>; capas públicas de SERNANP, INGEMMET/GEOCATMIN (Catastro Minero, REINFO, Pasivos
+      Ambientales, Corredor Minero D.L. 1100), SERFOR y Ministerio de Cultura (SIGDA). Código fuente bajo licencia <a
+        href="https://github.com/dariodemh/mineria-ilegal/blob/main/LICENSE" target="_blank"
+        rel="noopener noreferrer">MIT</a>. Las figuras ilustrativas a 3 m de la sección <em>Casos destacados</em> son
+      <strong>© Planet Labs PBC</strong> (Programa Education &amp; Research, uso estrictamente no comercial de
+      investigación) y quedan excluidas de la licencia MIT.
     </p>
   </footer>
 
@@ -767,7 +1367,7 @@
     (async function () {
       const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles &copy; Esri',
-        maxNativeZoom: 15,
+        maxNativeZoom: 17,
         maxZoom: 19
       });
       const osmMap = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -776,7 +1376,114 @@
       });
 
       const map = L.map('map', { layers: [esriSat] }).setView([-9.5, -74.5], 5);
-      L.control.layers({ 'Satélite': esriSat, 'Mapa (ríos y pueblos)': osmMap }, null, { position: 'topright' }).addTo(map);
+      L.control.layers({ 'Satélite (Esri)': esriSat, 'Mapa (ríos y pueblos)': osmMap }, null, { position: 'topright' }).addTo(map);
+
+      /* --- Interactive Esri Wayback Swipe Curtain directly over the main Leaflet map --- */
+      const waybackPane = map.createPane('waybackPane');
+      waybackPane.style.zIndex = 210; // Above base tilePane (200), below overlayPane (400) so polygons stay on top
+      waybackPane.style.pointerEvents = 'none';
+
+      const wbOverlay = document.getElementById('wb-overlay');
+      const wbDivider = document.getElementById('wb-divider');
+      const wbHandle = document.getElementById('wb-handle');
+      const wbLabelLeft = document.getElementById('wb-label-left');
+      const wbToggleBtn = document.getElementById('btn-wayback-toggle');
+      const wbReleaseSel = document.getElementById('wb-release');
+
+      let wbActive = false;
+      let wbLayer = null;
+      let wbRatio = 0.5;
+
+      function waybackUrlFor(releaseId) {
+        return `https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${releaseId}/{z}/{y}/{x}`;
+      }
+
+      function updateWaybackClip() {
+        if (!wbActive || !wbLayer) return;
+        const size = map.getSize();
+        const splitX = Math.max(0, Math.min(size.x, size.x * wbRatio));
+        const nw = map.containerPointToLayerPoint([0, 0]);
+        const se = map.containerPointToLayerPoint(size);
+        const clipX = nw.x + splitX;
+        waybackPane.style.clip = `rect(${nw.y}px, ${clipX}px, ${se.y}px, ${nw.x}px)`;
+        const pct = (wbRatio * 100).toFixed(2) + '%';
+        wbDivider.style.left = pct;
+        wbHandle.setAttribute('aria-valuenow', String(Math.round(wbRatio * 100)));
+      }
+
+      function setWaybackRelease(releaseId) {
+        const yearTxt = wbReleaseSel.options[wbReleaseSel.selectedIndex]?.text.split(' ')[0] || releaseId;
+        wbLabelLeft.textContent = `Esri Wayback ${yearTxt}`;
+        if (!wbActive) return;
+        if (wbLayer) map.removeLayer(wbLayer);
+        wbLayer = L.tileLayer(waybackUrlFor(releaseId), {
+          pane: 'waybackPane',
+          attribution: 'Wayback &copy; Esri',
+          maxNativeZoom: 17,
+          maxZoom: 19
+        }).addTo(map);
+        updateWaybackClip();
+      }
+
+      function toggleWayback(forceState) {
+        wbActive = typeof forceState === 'boolean' ? forceState : !wbActive;
+        wbToggleBtn.classList.toggle('active', wbActive);
+        wbToggleBtn.textContent = wbActive ? 'Desactivar cortina Esri Wayback' : 'Cortina Esri Wayback (Antes ↔ Actual)';
+        wbOverlay.hidden = !wbActive;
+        if (wbActive) {
+          if (!map.hasLayer(esriSat)) {
+            map.removeLayer(osmMap);
+            map.addLayer(esriSat);
+          }
+          setWaybackRelease(wbReleaseSel.value);
+        } else {
+          if (wbLayer) {
+            map.removeLayer(wbLayer);
+            wbLayer = null;
+          }
+          waybackPane.style.clip = '';
+        }
+      }
+
+      wbToggleBtn.addEventListener('click', () => toggleWayback());
+      wbReleaseSel.addEventListener('change', () => {
+        if (!wbActive) toggleWayback(true);
+        else setWaybackRelease(wbReleaseSel.value);
+      });
+      map.on('move zoom zoomend resize viewreset', updateWaybackClip);
+
+      let wbDragging = false;
+      function moveWaybackFromClientX(clientX) {
+        const rect = map.getContainer().getBoundingClientRect();
+        wbRatio = Math.max(0.03, Math.min(0.97, (clientX - rect.left) / Math.max(rect.width, 1)));
+        updateWaybackClip();
+      }
+      wbHandle.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        wbDragging = true;
+        wbHandle.classList.add('dragging');
+        wbHandle.setPointerCapture(e.pointerId);
+        map.dragging.disable();
+      });
+      wbHandle.addEventListener('pointermove', e => {
+        if (!wbDragging) return;
+        e.preventDefault();
+        moveWaybackFromClientX(e.clientX);
+      });
+      function endWaybackDrag(e) {
+        if (!wbDragging) return;
+        wbDragging = false;
+        wbHandle.classList.remove('dragging');
+        try { wbHandle.releasePointerCapture(e.pointerId); } catch (_) { }
+        map.dragging.enable();
+      }
+      wbHandle.addEventListener('pointerup', endWaybackDrag);
+      wbHandle.addEventListener('pointercancel', endWaybackDrag);
+      wbHandle.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { wbRatio = Math.max(0.03, wbRatio - 0.04); updateWaybackClip(); }
+        if (e.key === 'ArrowRight') { wbRatio = Math.min(0.97, wbRatio + 0.04); updateWaybackClip(); }
+      });
 
       const ZOOM_POLYGON_THRESHOLD = 13;
       const PAGE_SIZE = 36;
@@ -1083,7 +1790,7 @@
             curIdx = ((idx % pills.length) + pills.length) % pills.length;
             pills.forEach((b, k) => b.classList.toggle('active', k === curIdx));
             const p = pills[curIdx];
-            afterImg.src = p.dataset.img;
+            if (p.dataset.img) afterImg.src = p.dataset.img;
             if (rightTag) rightTag.textContent = p.dataset.label;
           };
           pills.forEach((btn, idx) => {
@@ -1110,8 +1817,163 @@
         }
       }
 
+      const ESRI_PERIODS = [
+        { key: '2014', date: '2014', label: 'Esri 2014', url: waybackUrlFor('10') },
+        { key: '2016', date: '2016', label: 'Esri 2016', url: waybackUrlFor('5769') },
+        { key: '2018', date: '2018', label: 'Esri 2018', url: waybackUrlFor('20399') },
+        { key: '2020', date: '2020', label: 'Esri 2020', url: waybackUrlFor('9549') },
+        { key: '2022', date: '2022', label: 'Esri 2022', url: waybackUrlFor('45134') },
+        { key: '2024', date: '2024', label: 'Esri 2024', url: waybackUrlFor('39767') },
+        { key: 'actual', date: 'Actual', label: 'Esri Actual', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}' }
+      ];
+      const esriFrameCache = new Map();
+
+      function lonLatToWorldPx(lon, lat, z) {
+        const n = 256 * Math.pow(2, z);
+        const x = ((lon + 180) / 360) * n;
+        const s = Math.sin((lat * Math.PI) / 180);
+        const y = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n;
+        return [x, y];
+      }
+
+      function computeFeatureRings(geom) {
+        if (!geom) return [];
+        if (geom.type === 'Polygon') return geom.coordinates || [];
+        if (geom.type === 'MultiPolygon') return (geom.coordinates || []).flat();
+        return [];
+      }
+
+      function loadCorsTile(url) {
+        return new Promise((resolve) => {
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          im.onload = () => resolve(im);
+          im.onerror = () => resolve(null);
+          im.src = url;
+        });
+      }
+
+      async function renderEsriAlertFrame(feat, period, strokeColor = '#facc15') {
+        const p = feat.properties || {};
+        const cacheKey = `${p.id}|${period.key}|${strokeColor}`;
+        if (esriFrameCache.has(cacheKey)) return esriFrameCache.get(cacheKey);
+
+        const lat = Number(p.lat);
+        const lon = Number(p.lon);
+        const rings = computeFeatureRings(feat.geometry);
+        let minLon = lon, maxLon = lon, minLat = lat, maxLat = lat;
+        rings.forEach(r => r.forEach(pt => {
+          if (pt[0] < minLon) minLon = pt[0];
+          if (pt[0] > maxLon) maxLon = pt[0];
+          if (pt[1] < minLat) minLat = pt[1];
+          if (pt[1] > maxLat) maxLat = pt[1];
+        }));
+        const cosLat = Math.cos((lat * Math.PI) / 180);
+        const spanM = Math.max((maxLon - minLon) * 111320 * cosLat, (maxLat - minLat) * 111320, 40);
+        const targetWidthM = Math.max(360, Math.min(1800, spanM * 3.2));
+        const z = targetWidthM <= 850 ? 16 : 15;
+        const mpp = (156543.03392 * cosLat) / Math.pow(2, z);
+        const srcPx = Math.max(150, Math.min(512, targetWidthM / mpp));
+        const [cx, cy] = lonLatToWorldPx((minLon + maxLon) / 2, (minLat + maxLat) / 2, z);
+        const x0 = cx - srcPx / 2;
+        const y0 = cy - srcPx / 2;
+
+        const tx0 = Math.floor(x0 / 256);
+        const tx1 = Math.floor((x0 + srcPx) / 256);
+        const ty0 = Math.floor(y0 / 256);
+        const ty1 = Math.floor((y0 + srcPx) / 256);
+
+        const W = 384, H = 384, FOOT = 18;
+        const scale = W / srcPx;
+        const c = document.createElement('canvas');
+        c.width = W;
+        c.height = H + FOOT;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#0e0e0e';
+        ctx.fillRect(0, 0, W, H + FOOT);
+
+        const jobs = [];
+        for (let ty = ty0; ty <= ty1; ty++) {
+          for (let tx = tx0; tx <= tx1; tx++) {
+            const url = period.url.replace('{z}', z).replace('{y}', ty).replace('{x}', tx);
+            jobs.push(loadCorsTile(url).then(im => ({ im, tx, ty })));
+          }
+        }
+        const tiles = await Promise.all(jobs);
+        tiles.forEach(({ im, tx, ty }) => {
+          if (!im) return;
+          const dx = (tx * 256 - x0) * scale;
+          const dy = (ty * 256 - y0) * scale;
+          ctx.drawImage(im, dx, dy, 256 * scale + 0.5, 256 * scale + 0.5);
+        });
+
+        // Draw exact alert polygon outline
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, W, H);
+        ctx.clip();
+        if (rings.length) {
+          rings.forEach(ring => {
+            if (ring.length < 2) return;
+            ctx.beginPath();
+            ring.forEach((pt, idx) => {
+              const [wx, wy] = lonLatToWorldPx(pt[0], pt[1], z);
+              const px = (wx - x0) * scale;
+              const py = (wy - y0) * scale;
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            ctx.closePath();
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = 'rgba(0,0,0,0.88)';
+            ctx.lineWidth = 3.8;
+            ctx.stroke();
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+          });
+        } else {
+          ctx.beginPath();
+          ctx.arc(W / 2, H / 2, 10, 0, Math.PI * 2);
+          ctx.strokeStyle = '#000';
+          ctx.lineWidth = 4;
+          ctx.stroke();
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Metric scale bar
+        const widthM = srcPx * mpp;
+        const barM = widthM >= 900 ? 200 : (widthM >= 450 ? 100 : 50);
+        const barPx = Math.round((barM / widthM) * W);
+        ctx.fillStyle = 'rgba(14,14,14,0.78)';
+        ctx.fillRect(10, H - 28, barPx + 48, 20);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(16, H - 18, barPx, 3);
+        ctx.font = '600 11px ui-monospace, Consolas, monospace';
+        ctx.fillText(`${barM}m`, 22 + barPx, H - 14);
+        ctx.restore();
+
+        // Attribution footer bar
+        ctx.fillStyle = '#111111';
+        ctx.fillRect(0, H, W, FOOT);
+        ctx.fillStyle = '#9a9a9a';
+        ctx.font = '10px system-ui, sans-serif';
+        ctx.fillText(`© Esri World Imagery / Wayback (${period.date}) · Referencia visual`, 8, H + 13);
+
+        const dataUrl = c.toDataURL('image/jpeg', 0.9);
+        esriFrameCache.set(cacheKey, dataUrl);
+        return dataUrl;
+      }
+
       function buildInteractiveVisualHtml(p, sc) {
-        if (sc) {
+        const hasPatch = Boolean(p.patch_url);
+        const has3m = Boolean(sc);
+        const isSpecialP2 = ['posible_draga_cfar', 'posible_relavera_o_poza_arida'].includes(p.alert_type);
+        const s2LeftLbl = isSpecialP2 ? (p.alert_type === 'posible_draga_cfar' ? 'CFAR VV' : 'Relavera') : 'S2 2024';
+
+        const p3mBlock = has3m ? (() => {
           const tl = sc.timeline || [];
           const last = tl.length ? tl[tl.length - 1] : { label: `3m · ${sc.after_date}`, img: sc.after_img };
           const tlHtml = tl.length ? `
@@ -1122,11 +1984,7 @@
               </div>
             </div>` : '';
           return `
-            <div class="sel-visual" data-has-3m="1">
-              <div class="vis-mode-row">
-                <strong style="color:#90cdf4">PlanetScope 3 m · 2024 ↔ 2026</strong>
-                ${p.patch_url ? `<button type="button" class="link-btn sel-toggle-4p">Ver 4 paneles S2</button>` : ''}
-              </div>
+            <div class="vis-pane" data-pane="planet3m">
               <div class="curtain-box">
                 <img class="sc-after" src="${escapeHtml(last.img)}" alt="${escapeHtml(p.id)} actual">
                 <img class="sc-before" src="${escapeHtml(sc.before_img)}" alt="${escapeHtml(p.id)} 2024" style="clip-path:inset(0 50% 0 0)">
@@ -1140,45 +1998,102 @@
                 <label><span>Cortina 2024 ↔ actual</span><input class="sc-curtain-range" type="range" min="0" max="100" value="50"></label>
                 <label><span>Radar Sentinel-1</span><input class="sc-sar-range" type="range" min="0" max="80" value="0"></label>
               </div>
-              ${p.patch_url ? `<img class="sel-4p-img" src="${escapeHtml(p.patch_url)}" alt="4 paneles" hidden style="width:100%;height:auto;border:1px solid var(--border);border-radius:4px">` : ''}
             </div>`;
-        }
-        if (p.patch_url) {
-          const isSpecialP2 = ['posible_draga_cfar', 'posible_relavera_o_poza_arida'].includes(p.alert_type);
-          const leftLbl = isSpecialP2 ? (p.alert_type === 'posible_draga_cfar' ? 'CFAR VV' : 'Relavera') : 'S2 2024';
-          return `
-            <div class="sel-visual" data-patch-slice="${escapeHtml(p.patch_url)}">
-              <div class="vis-mode-row">
-                <strong style="color:#ccc">Comparador Sentinel (10 m)</strong>
-                <button type="button" class="link-btn sel-toggle-4p">Ver 4 paneles</button>
+        })() : '';
+
+        const esriBlock = `
+          <div class="vis-pane" data-pane="esri" ${has3m ? 'hidden' : ''}>
+            <div class="curtain-box">
+              <img class="sc-after" alt="${escapeHtml(p.id)} Esri Actual">
+              <img class="sc-before" alt="${escapeHtml(p.id)} Esri 2016" style="clip-path:inset(0 50% 0 0)">
+              <div class="curtain-divider" style="left:50%"><div class="curtain-knob">↔</div></div>
+              <span class="curtain-tag left">Esri 2016</span>
+              <span class="curtain-tag right">Esri Actual</span>
+            </div>
+            <div class="tl-bar">
+              <button type="button" class="tl-play" title="Reproducir evolución Esri Wayback 2014 → Actual">▶ Play</button>
+              <div class="tl-pills">
+                ${ESRI_PERIODS.map((ep, k) => `<button type="button" class="tl-pill ${k === ESRI_PERIODS.length - 1 ? 'active' : ''}" data-esri-key="${ep.key}" data-label="${ep.label}">${ep.date}</button>`).join('')}
               </div>
-              <div class="curtain-box">
-                <img class="sc-after" src="${escapeHtml(p.patch_url)}" alt="${escapeHtml(p.id)} S2 2026">
-                <img class="sc-before" src="${escapeHtml(p.patch_url)}" alt="${escapeHtml(p.id)} antes" style="clip-path:inset(0 50% 0 0)">
-                <img class="sc-sar" src="${escapeHtml(p.patch_url)}" alt="${escapeHtml(p.id)} SAR" style="opacity:0">
-                <div class="curtain-divider" style="left:50%"><div class="curtain-knob">↔</div></div>
-                <span class="curtain-tag left">${leftLbl}</span>
-                <span class="curtain-tag right">S2 2026</span>
+            </div>
+            <div class="sc-sliders">
+              <label><span>Cortina Esri 2016 ↔ periodo</span><input class="sc-curtain-range" type="range" min="0" max="100" value="50"></label>
+            </div>
+            <p class="sel-vis-note">Referencia sub-métrica Esri Wayback (la fecha real varía según zona; contrasta 2024–2026 en Sentinel).</p>
+          </div>`;
+
+        const s2Block = hasPatch ? `
+          <div class="vis-pane" data-pane="sentinel" data-patch-slice="${escapeHtml(p.patch_url)}" hidden>
+            <div class="curtain-box square">
+              <img class="sc-after" alt="${escapeHtml(p.id)} S2 2026">
+              <img class="sc-before" alt="${escapeHtml(p.id)} antes" style="clip-path:inset(0 50% 0 0)">
+              <img class="sc-sar" alt="${escapeHtml(p.id)} SAR" style="opacity:0">
+              <div class="curtain-divider" style="left:50%"><div class="curtain-knob">↔</div></div>
+              <span class="curtain-tag left">${s2LeftLbl}</span>
+              <span class="curtain-tag right">S2 2026</span>
+            </div>
+            <div class="sc-sliders">
+              <label><span>Cortina ${s2LeftLbl} ↔ S2 2026</span><input class="sc-curtain-range" type="range" min="0" max="100" value="50"></label>
+              <label><span>Radar Sentinel-1</span><input class="sc-sar-range" type="range" min="0" max="80" value="0"></label>
+            </div>
+          </div>
+          <div class="vis-pane" data-pane="panel4" hidden>
+            <img class="sel-4p-img" src="${escapeHtml(p.patch_url)}" alt="4 paneles Sentinel" style="width:100%;height:auto;border:1px solid var(--border);border-radius:4px">
+          </div>` : '';
+
+        return `
+          <div class="sel-visual" ${has3m ? 'data-has-3m="1"' : ''}>
+            <div class="vis-mode-row">
+              <div class="vis-tabs">
+                ${has3m ? `<button type="button" class="vis-tab active" data-target="planet3m">Planet 3 m</button>` : ''}
+                <button type="button" class="vis-tab ${has3m ? '' : 'active'}" data-target="esri">Esri Wayback</button>
+                ${hasPatch ? `<button type="button" class="vis-tab" data-target="sentinel">Sentinel 10 m</button>` : ''}
+                ${hasPatch ? `<button type="button" class="vis-tab" data-target="panel4">4 paneles</button>` : ''}
               </div>
-              <div class="sc-sliders">
-                <label><span>Cortina ${leftLbl} ↔ S2 2026</span><input class="sc-curtain-range" type="range" min="0" max="100" value="50"></label>
-                <label><span>Radar Sentinel-1</span><input class="sc-sar-range" type="range" min="0" max="80" value="0"></label>
-              </div>
-              <img class="sel-4p-img" src="${escapeHtml(p.patch_url)}" alt="4 paneles" hidden style="width:100%;height:auto;border:1px solid var(--border);border-radius:4px">
-            </div>`;
-        }
-        return '';
+            </div>
+            ${p3mBlock}
+            ${esriBlock}
+            ${s2Block}
+          </div>`;
+      }
+
+      async function hydrateEsriPane(paneEl, feat) {
+        if (!paneEl || paneEl.dataset.esriLoaded === '1') return;
+        paneEl.dataset.esriLoaded = '1';
+        const bEl = paneEl.querySelector('.sc-before');
+        const aEl = paneEl.querySelector('.sc-after');
+        const pills = Array.from(paneEl.querySelectorAll('.tl-pill[data-esri-key]'));
+        const basePeriod = ESRI_PERIODS[1]; // 2016
+        const actualPeriod = ESRI_PERIODS[ESRI_PERIODS.length - 1];
+
+        // Load initial 2016 vs Actual immediately so user sees the curtain right away
+        const [baseUrl, actualUrl] = await Promise.all([
+          renderEsriAlertFrame(feat, basePeriod, '#6ee7b7'),
+          renderEsriAlertFrame(feat, actualPeriod, '#facc15')
+        ]);
+        if (bEl) bEl.src = baseUrl;
+        if (aEl) aEl.src = actualUrl;
+
+        // Pre-populate all timeline pill frames in background for instant Play & scrubbing
+        await Promise.all(ESRI_PERIODS.map(async (ep) => {
+          const url = await renderEsriAlertFrame(feat, ep, '#facc15');
+          const btn = pills.find(b => b.dataset.esriKey === ep.key);
+          if (btn) btn.dataset.img = url;
+        }));
       }
 
       function hydratePatchSlices(container) {
-        const vis = container.querySelector('[data-patch-slice]');
-        if (!vis) return;
+        const vis = (container && container.matches && container.matches('[data-patch-slice]'))
+          ? container
+          : (container ? container.querySelector('[data-patch-slice]') : null);
+        if (!vis || vis.dataset.sliced === '1') return;
+        vis.dataset.sliced = '1';
         const url = vis.dataset.patchSlice;
         const img = new Image();
-        img.crossOrigin = 'anonymous';
         img.onload = () => {
-          const hw = Math.floor(img.width / 2);
-          const hh = Math.floor(img.height / 2);
+          const hw = Math.floor(img.naturalWidth / 2);
+          const hh = Math.floor(img.naturalHeight / 2);
+          if (!hw || !hh) return;
           const slice = (sx, sy) => {
             const c = document.createElement('canvas');
             c.width = hw;
@@ -1216,23 +2131,27 @@
             if (oldImg) oldImg.remove();
             cardEl.insertAdjacentHTML('afterbegin', visHtml);
             const visEl = cardEl.querySelector('.sel-visual');
-            bindCurtainInteractions(visEl);
-            hydratePatchSlices(visEl);
-            const tBtn = visEl.querySelector('.sel-toggle-4p');
-            if (tBtn) {
-              tBtn.addEventListener('click', () => {
-                const cBox = visEl.querySelector('.curtain-box');
-                const sl = visEl.querySelector('.sc-sliders');
-                const tl = visEl.querySelector('.tl-bar');
-                const p4 = visEl.querySelector('.sel-4p-img');
-                const showing4p = !p4.hidden;
-                p4.hidden = showing4p;
-                cBox.hidden = !showing4p;
-                if (sl) sl.hidden = !showing4p;
-                if (tl) tl.hidden = !showing4p;
-                tBtn.textContent = showing4p ? 'Ver 4 paneles' : 'Volver al slider';
+            visEl.querySelectorAll('.vis-pane').forEach(pane => {
+              if (pane.querySelector('.curtain-box')) bindCurtainInteractions(pane);
+            });
+            const esriPane = visEl.querySelector('.vis-pane[data-pane="esri"]');
+            const s2Pane = visEl.querySelector('.vis-pane[data-pane="sentinel"]');
+            if (!sc && esriPane) hydrateEsriPane(esriPane, f);
+            if (s2Pane) hydratePatchSlices(s2Pane);
+
+            const tabs = Array.from(visEl.querySelectorAll('.vis-tab'));
+            tabs.forEach(tab => {
+              tab.addEventListener('click', () => {
+                stopAllPlayTimers();
+                const target = tab.dataset.target;
+                tabs.forEach(t => t.classList.toggle('active', t === tab));
+                visEl.querySelectorAll('.vis-pane').forEach(pane => {
+                  pane.hidden = pane.dataset.pane !== target;
+                });
+                if (target === 'esri' && esriPane) hydrateEsriPane(esriPane, f);
+                if (target === 'sentinel' && s2Pane) hydratePatchSlices(s2Pane);
               });
-            }
+            });
           }
         }
         sec.hidden = false;
@@ -1549,9 +2468,73 @@
         }
       }
 
+      async function loadValidationSummary() {
+        try {
+          const r = await fetch('data/validation_summary.json');
+          if (!r.ok) return;
+          const v = await r.json();
+          document.getElementById('calibracion').hidden = false;
+          document.getElementById('val-version').textContent =
+            `Motor v${escapeHtml(v.version || '2.2')} · DEM selva <${v.physical_filters?.slope_max_deg_amazonia ?? 18}° · Buffer fluvial ${v.physical_filters?.river_meander_buffer_m ?? 40} m`;
+
+          const amz = v.benchmarks?.amazonia_pilot || {};
+          const ard = v.benchmarks?.arid_andean || {};
+          const fus = v.fusion_loso_cv || {};
+          const fm = fus.metrics || {};
+          const pf = v.physical_filters || {};
+
+          document.getElementById('val-kpis').innerHTML = `
+            <div class="val-kpi">
+              <p class="val-kpi-label">Control Amazonía (N=${amz.n_points || 10})</p>
+              <p class="val-kpi-val">${Math.round((amz.recall || 0) * 100)}% recall · ${Math.round((amz.false_positive_rate || 0) * 100)}% FPR</p>
+              <p class="val-kpi-sub">Panguana / Yuyapichis (${amz.counts?.tp ?? 0}/${(amz.counts?.tp ?? 0) + (amz.counts?.fn ?? 0)} pos., ${amz.counts?.fp ?? 0}/${(amz.counts?.fp ?? 0) + (amz.counts?.tn ?? 0)} FP)</p>
+            </div>
+            <div class="val-kpi">
+              <p class="val-kpi-label">Control Andes / Costa (N=${ard.n_points || 12})</p>
+              <p class="val-kpi-val">${Math.round((ard.recall || 0) * 100)}% recall · ${Math.round((ard.false_positive_rate || 0) * 100)}% FPR</p>
+              <p class="val-kpi-sub">Ananea, Secocha, Chala, Nasca (${ard.counts?.tp ?? 0}/${(ard.counts?.tp ?? 0) + (ard.counts?.fn ?? 0)} pos., ${ard.counts?.fp ?? 0}/${(ard.counts?.fp ?? 0) + (ard.counts?.tn ?? 0)} FP)</p>
+            </div>
+            <div class="val-kpi">
+              <p class="val-kpi-label">Fusión SWIR+SAR+CNN (LOSO CV)</p>
+              <p class="val-kpi-val">${fm.loso_cv_precision != null ? Math.round(fm.loso_cv_precision * 1000) / 10 : '—'}% prec. · ${fm.loso_cv_recall != null ? Math.round(fm.loso_cv_recall * 1000) / 10 : '—'}% rec.</p>
+              <p class="val-kpi-sub">Validación cruzada por cuenca (N=${(fus.training_samples || 0).toLocaleString('es-PE')} polígonos)</p>
+            </div>
+            <div class="val-kpi">
+              <p class="val-kpi-label">Limpieza física v2.2</p>
+              <p class="val-kpi-val">-${pf.removed_steep_layover_alerts ?? 0} laderas · ${pf.retagged_meander_alerts ?? 0} meandros</p>
+              <p class="val-kpi-sub">Corte selva <${pf.slope_max_deg_amazonia ?? 18}° (antes 24°) y margen fluvial ${pf.river_meander_buffer_m ?? 40} m</p>
+            </div>`;
+
+          document.getElementById('val-grid').innerHTML = (v.biome_profiles || []).map(b => {
+            const s = b.stats || {};
+            return `
+              <article class="val-card">
+                <div class="val-card-head">
+                  <h3>${escapeHtml(b.name)}</h3>
+                  <span class="val-tier">${escapeHtml(b.reliability_tier)}</span>
+                </div>
+                <p class="val-zones">${escapeHtml(b.zones_hint)}</p>
+                <div class="val-stats">
+                  <span><strong>${(s.alerts || 0).toLocaleString('es-PE')}</strong> alertas</span>
+                  <span><strong>${(s.area_ha || 0).toLocaleString('es-PE')} ha</strong></span>
+                  <span>Conf. alta ≥70: <strong>${(s.high_conf || 0).toLocaleString('es-PE')}</strong></span>
+                  ${s.median_conf != null ? `<span>Mediana: <strong>${s.median_conf}/100</strong></span>` : ''}
+                </div>
+                <p class="val-note">${escapeHtml(b.honest_note)}</p>
+              </article>`;
+          }).join('');
+
+          document.getElementById('val-disclosure').textContent = v.disclosure || '';
+        } catch (err) {
+          console.warn('Validation summary unavailable:', err);
+        }
+      }
+
       loadShowcase3m();
       loadFrontsRadar();
+      loadValidationSummary();
     })();
   </script>
 </body>
+
 </html>

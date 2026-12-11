@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-11T05:35:57.041379+00:00",
-  "total_fronts": 1016,
-  "invasion_activa": 262,
+  "generated_at": "2026-12-11T16:12:32.679516+00:00",
+  "total_fronts": 1009,
+  "invasion_activa": 255,
   "amenaza_inminente_500m": 50,
-  "aproximacion_2km": 90,
+  "aproximacion_2km": 92,
   "fronts": [
     {
       "front_id": "FRENTE-UCAYALI-01",
@@ -12,9 +12,9 @@
       "biome": "amazonia",
       "centroid_lon": -75.112684,
       "centroid_lat": -8.341535,
-      "alert_count": 73,
-      "total_area_ha": 53.14,
-      "new_2026_count": 73,
+      "alert_count": 72,
+      "total_area_ha": 52.82,
+      "new_2026_count": 72,
       "new_2026_pct": 100.0,
       "dredge_count": 0,
       "no_reinfo_pct": 100.0,
@@ -27,7 +27,7 @@
       "dist_ccnn_m": 0.0,
       "dist_piaci_m": null,
       "dist_patrimonio_m": null,
-      "urgency_score": 94.0,
+      "urgency_score": 93.9,
       "top_alert_ids": [
         "ucayali_pit_0113",
         "ucayali_pit_0281",
@@ -130,30 +130,30 @@
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
-      "centroid_lon": -74.940625,
-      "centroid_lat": -9.555325,
-      "alert_count": 43,
-      "total_area_ha": 24.04,
-      "new_2026_count": 40,
-      "new_2026_pct": 93.0,
+      "centroid_lon": -74.93386,
+      "centroid_lat": -9.56758,
+      "alert_count": 40,
+      "total_area_ha": 22.24,
+      "new_2026_count": 37,
+      "new_2026_pct": 92.5,
       "dredge_count": 0,
-      "no_reinfo_pct": 93.0,
+      "no_reinfo_pct": 92.5,
       "extinguished_or_no_cadastre_pct": 100.0,
       "border_threat": "INVASION_ACTIVA",
       "nearest_protected_type": "Comunidad Nativa",
       "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
       "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 10424.1,
+      "dist_anp_m": 10381.7,
       "dist_ccnn_m": 0.0,
       "dist_piaci_m": null,
-      "dist_patrimonio_m": 4486.1,
-      "urgency_score": 87.8,
+      "dist_patrimonio_m": 4432.5,
+      "urgency_score": 87.3,
       "top_alert_ids": [
         "huanuco_pit_0226",
         "huanuco_pit_0177",
         "huanuco_pit_0272",
-        "huanuco_pit_0188",
-        "huanuco_pit_0266"
+        "huanuco_pit_0266",
+        "huanuco_pit_0191"
       ]
     },
     {
@@ -299,7 +299,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-24",
+      "front_id": "FRENTE-HUEPETUH-25",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -358,44 +358,15 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-05",
-      "zone_id": "basin_condorcanqui",
-      "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
-      "biome": "amazonia",
-      "centroid_lon": -77.80869,
-      "centroid_lat": -4.51425,
-      "alert_count": 3,
-      "total_area_ha": 9.79,
-      "new_2026_count": 3,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Kashap (Awajún)",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 22334.8,
-      "dist_ccnn_m": 0.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 85.1,
-      "top_alert_ids": [
-        "condorcanq_pit_0041",
-        "condorcanq_pit_0040",
-        "condorcanq_pit_0038"
-      ]
-    },
-    {
       "front_id": "FRENTE-PALCAZU-01",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
       "centroid_lon": -75.202575,
       "centroid_lat": -10.242215,
-      "alert_count": 18,
-      "total_area_ha": 9.08,
-      "new_2026_count": 18,
+      "alert_count": 17,
+      "total_area_ha": 8.78,
+      "new_2026_count": 17,
       "new_2026_pct": 100.0,
       "dredge_count": 0,
       "no_reinfo_pct": 100.0,
@@ -408,44 +379,13 @@
       "dist_ccnn_m": 0.0,
       "dist_piaci_m": null,
       "dist_patrimonio_m": null,
-      "urgency_score": 84.7,
+      "urgency_score": 84.5,
       "top_alert_ids": [
         "palcazu_pit_0229",
         "palcazu_pit_0234",
         "palcazu_pit_0235",
         "palcazu_pit_0236",
         "palcazu_pit_0227"
-      ]
-    },
-    {
-      "front_id": "FRENTE-CAMANTI-01",
-      "zone_id": "basin_camanti",
-      "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
-      "biome": "amazonia",
-      "centroid_lon": -70.93318,
-      "centroid_lat": -13.06848,
-      "alert_count": 24,
-      "total_area_ha": 8.37,
-      "new_2026_count": 24,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "ANP Nacional",
-      "nearest_protected_name": "Reserva Comunal Amarakaeri",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 0.0,
-      "dist_ccnn_m": 18751.2,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 84.3,
-      "top_alert_ids": [
-        "camanti_pit_0021",
-        "camanti_pit_0022",
-        "camanti_pit_0017",
-        "camanti_pit_0025",
-        "camanti_pit_0029"
       ]
     },
     {
@@ -511,7 +451,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-39",
+      "front_id": "FRENTE-HUEPETUH-40",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -542,38 +482,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-02",
-      "zone_id": "basin_huanuco",
-      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
-      "biome": "amazonia",
-      "centroid_lon": -74.89411,
-      "centroid_lat": -9.625225,
-      "alert_count": 110,
-      "total_area_ha": 112.56,
-      "new_2026_count": 29,
-      "new_2026_pct": 26.4,
-      "dredge_count": 0,
-      "no_reinfo_pct": 92.7,
-      "extinguished_or_no_cadastre_pct": 40.9,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 7358.1,
-      "dist_ccnn_m": 0.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": 10014.3,
-      "urgency_score": 82.1,
-      "top_alert_ids": [
-        "huanuco_pit_0428",
-        "huanuco_pit_0464",
-        "huanuco_pit_0473",
-        "huanuco_pit_0394",
-        "huanuco_pit_0364"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUEPETUH-08",
+      "front_id": "FRENTE-HUEPETUH-09",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -666,6 +575,37 @@
       ]
     },
     {
+      "front_id": "FRENTE-HUANUCO-02",
+      "zone_id": "basin_huanuco",
+      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
+      "biome": "amazonia",
+      "centroid_lon": -74.894982,
+      "centroid_lat": -9.621615,
+      "alert_count": 109,
+      "total_area_ha": 112.27,
+      "new_2026_count": 28,
+      "new_2026_pct": 25.7,
+      "dredge_count": 0,
+      "no_reinfo_pct": 92.7,
+      "extinguished_or_no_cadastre_pct": 40.4,
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
+      "nearest_protected_dist_m": 0.0,
+      "dist_anp_m": 7358.1,
+      "dist_ccnn_m": 0.0,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": 10014.3,
+      "urgency_score": 82.0,
+      "top_alert_ids": [
+        "huanuco_pit_0428",
+        "huanuco_pit_0464",
+        "huanuco_pit_0473",
+        "huanuco_pit_0394",
+        "huanuco_pit_0364"
+      ]
+    },
+    {
       "front_id": "FRENTE-SANTIAGO-07",
       "zone_id": "basin_santiago",
       "zone_name": "Amazonas — Río Santiago / Galilea (Territorio Wampis)",
@@ -697,19 +637,50 @@
       ]
     },
     {
+      "front_id": "FRENTE-CAMANTI-01",
+      "zone_id": "basin_camanti",
+      "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
+      "biome": "amazonia",
+      "centroid_lon": -70.93318,
+      "centroid_lat": -13.06848,
+      "alert_count": 12,
+      "total_area_ha": 4.92,
+      "new_2026_count": 12,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected_type": "ANP Nacional",
+      "nearest_protected_name": "Reserva Comunal Amarakaeri",
+      "nearest_protected_dist_m": 0.0,
+      "dist_anp_m": 0.0,
+      "dist_ccnn_m": 20227.1,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 81.8,
+      "top_alert_ids": [
+        "camanti_pit_0021",
+        "camanti_pit_0022",
+        "camanti_pit_0017",
+        "camanti_pit_0025",
+        "camanti_pit_0032"
+      ]
+    },
+    {
       "front_id": "FRENTE-HUANUCO-01",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
       "centroid_lon": -74.837017,
       "centroid_lat": -9.526895,
-      "alert_count": 168,
-      "total_area_ha": 134.16,
-      "new_2026_count": 44,
-      "new_2026_pct": 26.2,
+      "alert_count": 165,
+      "total_area_ha": 132.66,
+      "new_2026_count": 43,
+      "new_2026_pct": 26.1,
       "dredge_count": 0,
-      "no_reinfo_pct": 90.5,
-      "extinguished_or_no_cadastre_pct": 74.4,
+      "no_reinfo_pct": 90.3,
+      "extinguished_or_no_cadastre_pct": 73.9,
       "border_threat": "INVASION_ACTIVA",
       "nearest_protected_type": "Comunidad Nativa",
       "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
@@ -718,7 +689,7 @@
       "dist_ccnn_m": 0.0,
       "dist_piaci_m": null,
       "dist_patrimonio_m": 5282.1,
-      "urgency_score": 81.8,
+      "urgency_score": 81.7,
       "top_alert_ids": [
         "huanuco_pit_0246",
         "huanuco_pit_0334",
@@ -755,7 +726,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-18",
+      "front_id": "FRENTE-HUANUCO-17",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -871,67 +842,6 @@
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
-      "centroid_lon": -74.900345,
-      "centroid_lat": -9.499595,
-      "alert_count": 4,
-      "total_area_ha": 3.78,
-      "new_2026_count": 4,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 8310.3,
-      "dist_ccnn_m": 0.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": 606.8,
-      "urgency_score": 80.6,
-      "top_alert_ids": [
-        "huanuco_pit_0090",
-        "huanuco_pit_0088",
-        "huanuco_pit_0085",
-        "huanuco_pit_0084"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUANUCO-22",
-      "zone_id": "basin_huanuco",
-      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
-      "biome": "amazonia",
-      "centroid_lon": -74.82256,
-      "centroid_lat": -9.45674,
-      "alert_count": 6,
-      "total_area_ha": 3.76,
-      "new_2026_count": 6,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "ANP Nacional",
-      "nearest_protected_name": "Reserva Comunal El Sira",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 0.0,
-      "dist_ccnn_m": 1518.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": 7775.1,
-      "urgency_score": 80.6,
-      "top_alert_ids": [
-        "huanuco_pit_0015",
-        "huanuco_pit_0047",
-        "huanuco_pit_0037",
-        "huanuco_pit_0014",
-        "huanuco_pit_0051"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUANUCO-23",
-      "zone_id": "basin_huanuco",
-      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
-      "biome": "amazonia",
       "centroid_lon": -74.788405,
       "centroid_lat": -9.740135,
       "alert_count": 2,
@@ -953,6 +863,37 @@
       "top_alert_ids": [
         "huanuco_pit_0632",
         "huanuco_pit_0628"
+      ]
+    },
+    {
+      "front_id": "FRENTE-HUANUCO-22",
+      "zone_id": "basin_huanuco",
+      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
+      "biome": "amazonia",
+      "centroid_lon": -74.82256,
+      "centroid_lat": -9.45674,
+      "alert_count": 5,
+      "total_area_ha": 3.47,
+      "new_2026_count": 5,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected_type": "ANP Nacional",
+      "nearest_protected_name": "Reserva Comunal El Sira",
+      "nearest_protected_dist_m": 0.0,
+      "dist_anp_m": 0.0,
+      "dist_ccnn_m": 1518.0,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": 7775.1,
+      "urgency_score": 80.2,
+      "top_alert_ids": [
+        "huanuco_pit_0015",
+        "huanuco_pit_0047",
+        "huanuco_pit_0037",
+        "huanuco_pit_0014",
+        "huanuco_pit_0051"
       ]
     },
     {
@@ -984,7 +925,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-25",
+      "front_id": "FRENTE-HUANUCO-23",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -1046,7 +987,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-26",
+      "front_id": "FRENTE-HUANUCO-25",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -1071,37 +1012,6 @@
       "top_alert_ids": [
         "huanuco_pit_0560",
         "huanuco_pit_0556"
-      ]
-    },
-    {
-      "front_id": "FRENTE-CAMANTI-03",
-      "zone_id": "basin_camanti",
-      "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
-      "biome": "amazonia",
-      "centroid_lon": -70.85833,
-      "centroid_lat": -13.05773,
-      "alert_count": 11,
-      "total_area_ha": 2.86,
-      "new_2026_count": 11,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "ANP Nacional",
-      "nearest_protected_name": "Reserva Comunal Amarakaeri",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 0.0,
-      "dist_ccnn_m": 13071.1,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 79.4,
-      "top_alert_ids": [
-        "camanti_pit_0007",
-        "camanti_pit_0013",
-        "camanti_pit_0003",
-        "camanti_pit_0008",
-        "camanti_pit_0009"
       ]
     },
     {
@@ -1136,45 +1046,14 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-01",
-      "zone_id": "basin_huepetuhe",
-      "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
-      "biome": "amazonia",
-      "centroid_lon": -70.382365,
-      "centroid_lat": -13.010388,
-      "alert_count": 456,
-      "total_area_ha": 353.96,
-      "new_2026_count": 138,
-      "new_2026_pct": 30.3,
-      "dredge_count": 0,
-      "no_reinfo_pct": 64.5,
-      "extinguished_or_no_cadastre_pct": 72.1,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Arazaire (Harakbut)",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 11151.4,
-      "dist_ccnn_m": 0.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 79.3,
-      "top_alert_ids": [
-        "huepetuhe_pit_1734",
-        "huepetuhe_pit_1432",
-        "huepetuhe_pit_1527",
-        "huepetuhe_pit_1436",
-        "huepetuhe_pit_1354"
-      ]
-    },
-    {
       "front_id": "FRENTE-LAPAMPA-01",
       "zone_id": "basin_lapampa",
       "zone_name": "Madre de Dios — La Pampa / Malinowski (Z.A. Tambopata)",
       "biome": "amazonia",
       "centroid_lon": -70.016694,
       "centroid_lat": -12.929042,
-      "alert_count": 1061,
-      "total_area_ha": 2554.03,
+      "alert_count": 1060,
+      "total_area_ha": 2553.8,
       "new_2026_count": 12,
       "new_2026_pct": 1.1,
       "dredge_count": 0,
@@ -1198,7 +1077,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-69",
+      "front_id": "FRENTE-CONDORCA-66",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -1288,7 +1167,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-32",
+      "front_id": "FRENTE-HUANUCO-31",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -1343,6 +1222,37 @@
         "santiago_pit_0015",
         "santiago_pit_0014",
         "santiago_drg_0042"
+      ]
+    },
+    {
+      "front_id": "FRENTE-HUEPETUH-02",
+      "zone_id": "basin_huepetuhe",
+      "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
+      "biome": "amazonia",
+      "centroid_lon": -70.404587,
+      "centroid_lat": -12.984367,
+      "alert_count": 308,
+      "total_area_ha": 229.75,
+      "new_2026_count": 99,
+      "new_2026_pct": 32.1,
+      "dredge_count": 0,
+      "no_reinfo_pct": 49.7,
+      "extinguished_or_no_cadastre_pct": 63.3,
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Arazaire (Harakbut)",
+      "nearest_protected_dist_m": 0.0,
+      "dist_anp_m": 11408.4,
+      "dist_ccnn_m": 0.0,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 77.8,
+      "top_alert_ids": [
+        "huepetuhe_pit_1734",
+        "huepetuhe_pit_1432",
+        "huepetuhe_pit_1354",
+        "huepetuhe_pit_1573",
+        "huepetuhe_pit_1485"
       ]
     },
     {
@@ -1406,7 +1316,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-37",
+      "front_id": "FRENTE-HUANUCO-35",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -1464,7 +1374,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-40",
+      "front_id": "FRENTE-HUANUCO-38",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -1491,7 +1401,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-42",
+      "front_id": "FRENTE-HUANUCO-40",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -1519,7 +1429,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-43",
+      "front_id": "FRENTE-HUANUCO-41",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -1550,7 +1460,35 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-63",
+      "front_id": "FRENTE-HUANUCO-42",
+      "zone_id": "basin_huanuco",
+      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
+      "biome": "amazonia",
+      "centroid_lon": -74.900345,
+      "centroid_lat": -9.499595,
+      "alert_count": 2,
+      "total_area_ha": 1.62,
+      "new_2026_count": 2,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
+      "nearest_protected_dist_m": 0.0,
+      "dist_anp_m": 8418.7,
+      "dist_ccnn_m": 0.0,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": 707.4,
+      "urgency_score": 77.3,
+      "top_alert_ids": [
+        "huanuco_pit_0088",
+        "huanuco_pit_0084"
+      ]
+    },
+    {
+      "front_id": "FRENTE-HUEPETUH-64",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -1609,7 +1547,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-07",
+      "front_id": "FRENTE-HUEPETUH-08",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -1664,6 +1602,37 @@
       "urgency_score": 77.0,
       "top_alert_ids": [
         "santiago_pit_0030"
+      ]
+    },
+    {
+      "front_id": "FRENTE-CAMANTI-05",
+      "zone_id": "basin_camanti",
+      "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
+      "biome": "amazonia",
+      "centroid_lon": -70.85833,
+      "centroid_lat": -13.05773,
+      "alert_count": 5,
+      "total_area_ha": 1.5,
+      "new_2026_count": 5,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected_type": "ANP Nacional",
+      "nearest_protected_name": "Reserva Comunal Amarakaeri",
+      "nearest_protected_dist_m": 0.0,
+      "dist_anp_m": 0.0,
+      "dist_ccnn_m": 13083.5,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 77.0,
+      "top_alert_ids": [
+        "camanti_pit_0007",
+        "camanti_pit_0003",
+        "camanti_pit_0008",
+        "camanti_pit_0009",
+        "camanti_pit_0004"
       ]
     },
     {
@@ -1729,7 +1698,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-68",
+      "front_id": "FRENTE-HUEPETUH-69",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -1787,7 +1756,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-74",
+      "front_id": "FRENTE-HUEPETUH-75",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -1843,7 +1812,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-72",
+      "front_id": "FRENTE-UCAYALI-73",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -1873,7 +1842,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-73",
+      "front_id": "FRENTE-UCAYALI-74",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -2019,7 +1988,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-27",
+      "front_id": "FRENTE-PALCAZU-26",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -2047,36 +2016,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-28",
-      "zone_id": "basin_palcazu",
-      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
-      "biome": "amazonia",
-      "centroid_lon": -75.31804,
-      "centroid_lat": -10.245375,
-      "alert_count": 3,
-      "total_area_ha": 1.16,
-      "new_2026_count": 3,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Nueva Esperanza (Yanesha)",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 2051.5,
-      "dist_ccnn_m": 0.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 76.2,
-      "top_alert_ids": [
-        "palcazu_pit_0250",
-        "palcazu_pit_0251",
-        "palcazu_pit_0254"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUANUCO-47",
+      "front_id": "FRENTE-HUANUCO-48",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -2160,7 +2100,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-30",
+      "front_id": "FRENTE-PALCAZU-27",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -2190,7 +2130,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-31",
+      "front_id": "FRENTE-PALCAZU-28",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -2273,7 +2213,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-34",
+      "front_id": "FRENTE-PALCAZU-32",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -2330,7 +2270,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-37",
+      "front_id": "FRENTE-PALCAZU-35",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -2385,7 +2325,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-39",
+      "front_id": "FRENTE-PALCAZU-37",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -2412,7 +2352,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-02",
+      "front_id": "FRENTE-HUEPETUH-01",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -2443,7 +2383,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-70",
+      "front_id": "FRENTE-CONDORCA-67",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -2529,35 +2469,6 @@
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
-      "centroid_lon": -77.99472,
-      "centroid_lat": -4.411425,
-      "alert_count": 3,
-      "total_area_ha": 0.72,
-      "new_2026_count": 3,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Saasa (Awajún)",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 2964.7,
-      "dist_ccnn_m": 0.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 75.0,
-      "top_alert_ids": [
-        "condorcanq_pit_0006",
-        "condorcanq_pit_0003",
-        "condorcanq_pit_0004"
-      ]
-    },
-    {
-      "front_id": "FRENTE-CONDORCA-21",
-      "zone_id": "basin_condorcanqui",
-      "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
-      "biome": "amazonia",
       "centroid_lon": -78.272012,
       "centroid_lat": -4.415205,
       "alert_count": 2,
@@ -2582,7 +2493,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-22",
+      "front_id": "FRENTE-CONDORCA-21",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -2610,7 +2521,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-44",
+      "front_id": "FRENTE-PALCAZU-42",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -2638,7 +2549,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-23",
+      "front_id": "FRENTE-CONDORCA-22",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -2666,7 +2577,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-24",
+      "front_id": "FRENTE-CONDORCA-23",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -2690,34 +2601,6 @@
       "urgency_score": 74.9,
       "top_alert_ids": [
         "condorcanq_pit_0055"
-      ]
-    },
-    {
-      "front_id": "FRENTE-PALCAZU-45",
-      "zone_id": "basin_palcazu",
-      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
-      "biome": "amazonia",
-      "centroid_lon": -75.315225,
-      "centroid_lat": -10.216885,
-      "alert_count": 2,
-      "total_area_ha": 0.68,
-      "new_2026_count": 2,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Nueva Esperanza (Yanesha)",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 1079.3,
-      "dist_ccnn_m": 0.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 74.9,
-      "top_alert_ids": [
-        "palcazu_pit_0222",
-        "palcazu_pit_0216"
       ]
     },
     {
@@ -2749,7 +2632,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-25",
+      "front_id": "FRENTE-CONDORCA-24",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -2803,7 +2686,35 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-48",
+      "front_id": "FRENTE-PALCAZU-45",
+      "zone_id": "basin_palcazu",
+      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
+      "biome": "amazonia",
+      "centroid_lon": -75.31732,
+      "centroid_lat": -10.25564,
+      "alert_count": 2,
+      "total_area_ha": 0.65,
+      "new_2026_count": 2,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Nueva Esperanza (Yanesha)",
+      "nearest_protected_dist_m": 0.0,
+      "dist_anp_m": 2051.5,
+      "dist_ccnn_m": 0.0,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 74.8,
+      "top_alert_ids": [
+        "palcazu_pit_0251",
+        "palcazu_pit_0254"
+      ]
+    },
+    {
+      "front_id": "FRENTE-PALCAZU-46",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -2831,7 +2742,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-26",
+      "front_id": "FRENTE-CONDORCA-25",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -2858,7 +2769,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-63",
+      "front_id": "FRENTE-HUANUCO-64",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -2885,7 +2796,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-51",
+      "front_id": "FRENTE-PALCAZU-49",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -2913,7 +2824,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-53",
+      "front_id": "FRENTE-PALCAZU-50",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -2940,35 +2851,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-54",
-      "zone_id": "basin_palcazu",
-      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
-      "biome": "amazonia",
-      "centroid_lon": -75.33428,
-      "centroid_lat": -10.2341,
-      "alert_count": 2,
-      "total_area_ha": 0.57,
-      "new_2026_count": 2,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Nueva Esperanza (Yanesha)",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 990.0,
-      "dist_ccnn_m": 0.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 74.5,
-      "top_alert_ids": [
-        "palcazu_pit_0244",
-        "palcazu_pit_0243"
-      ]
-    },
-    {
-      "front_id": "FRENTE-PALCAZU-55",
+      "front_id": "FRENTE-PALCAZU-51",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -2996,34 +2879,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-27",
-      "zone_id": "basin_condorcanqui",
-      "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
-      "biome": "amazonia",
-      "centroid_lon": -77.984971,
-      "centroid_lat": -4.63394,
-      "alert_count": 1,
-      "total_area_ha": 0.56,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Chingamar (Awajún)",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": null,
-      "dist_ccnn_m": 0.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 74.4,
-      "top_alert_ids": [
-        "condorcanq_pit_0103"
-      ]
-    },
-    {
-      "front_id": "FRENTE-PALCAZU-56",
+      "front_id": "FRENTE-PALCAZU-52",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3050,7 +2906,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-99",
+      "front_id": "FRENTE-HUEPETUH-100",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -3077,7 +2933,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-28",
+      "front_id": "FRENTE-CONDORCA-26",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -3105,7 +2961,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-29",
+      "front_id": "FRENTE-CONDORCA-27",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -3133,34 +2989,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-63",
-      "zone_id": "basin_palcazu",
-      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
-      "biome": "amazonia",
-      "centroid_lon": -75.15773,
-      "centroid_lat": -10.13574,
-      "alert_count": 1,
-      "total_area_ha": 0.52,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Buenos Aires (Yanesha)",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 1209.6,
-      "dist_ccnn_m": 0.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 74.3,
-      "top_alert_ids": [
-        "palcazu_pit_0168"
-      ]
-    },
-    {
-      "front_id": "FRENTE-CONDORCA-30",
+      "front_id": "FRENTE-CONDORCA-28",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -3187,7 +3016,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-31",
+      "front_id": "FRENTE-CONDORCA-29",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -3215,7 +3044,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-66",
+      "front_id": "FRENTE-PALCAZU-60",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3297,7 +3126,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-32",
+      "front_id": "FRENTE-CONDORCA-30",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -3324,7 +3153,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-33",
+      "front_id": "FRENTE-CONDORCA-31",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -3351,7 +3180,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-70",
+      "front_id": "FRENTE-PALCAZU-64",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3379,7 +3208,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-71",
+      "front_id": "FRENTE-HUANUCO-72",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -3406,7 +3235,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-34",
+      "front_id": "FRENTE-CONDORCA-32",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -3434,7 +3263,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-35",
+      "front_id": "FRENTE-CONDORCA-33",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -3461,7 +3290,35 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-71",
+      "front_id": "FRENTE-CONDORCA-34",
+      "zone_id": "basin_condorcanqui",
+      "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
+      "biome": "amazonia",
+      "centroid_lon": -77.986805,
+      "centroid_lat": -4.397835,
+      "alert_count": 2,
+      "total_area_ha": 0.45,
+      "new_2026_count": 2,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Saasa (Awajún)",
+      "nearest_protected_dist_m": 0.0,
+      "dist_anp_m": 2964.7,
+      "dist_ccnn_m": 0.0,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 74.0,
+      "top_alert_ids": [
+        "condorcanq_pit_0003",
+        "condorcanq_pit_0004"
+      ]
+    },
+    {
+      "front_id": "FRENTE-PALCAZU-65",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3488,7 +3345,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-73",
+      "front_id": "FRENTE-PALCAZU-67",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3516,7 +3373,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-74",
+      "front_id": "FRENTE-PALCAZU-68",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3572,7 +3429,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-75",
+      "front_id": "FRENTE-PALCAZU-69",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3627,7 +3484,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-77",
+      "front_id": "FRENTE-PALCAZU-71",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3654,7 +3511,35 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-108",
+      "front_id": "FRENTE-CONDORCA-05",
+      "zone_id": "basin_condorcanqui",
+      "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
+      "biome": "amazonia",
+      "centroid_lon": -77.80869,
+      "centroid_lat": -4.51425,
+      "alert_count": 2,
+      "total_area_ha": 9.53,
+      "new_2026_count": 2,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "AMENAZA_INMINENTE",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Kashap (Awajún)",
+      "nearest_protected_dist_m": 405.2,
+      "dist_anp_m": 23109.2,
+      "dist_ccnn_m": 405.2,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 73.9,
+      "top_alert_ids": [
+        "condorcanq_pit_0041",
+        "condorcanq_pit_0040"
+      ]
+    },
+    {
+      "front_id": "FRENTE-HUEPETUH-109",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -3681,7 +3566,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-109",
+      "front_id": "FRENTE-HUEPETUH-110",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -3708,7 +3593,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-80",
+      "front_id": "FRENTE-PALCAZU-75",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3735,7 +3620,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-81",
+      "front_id": "FRENTE-PALCAZU-76",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3762,7 +3647,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-82",
+      "front_id": "FRENTE-PALCAZU-77",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3789,34 +3674,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-37",
-      "zone_id": "basin_condorcanqui",
-      "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
-      "biome": "amazonia",
-      "centroid_lon": -78.011515,
-      "centroid_lat": -4.452775,
-      "alert_count": 1,
-      "total_area_ha": 0.36,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Kachi (Awajún)",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 3880.6,
-      "dist_ccnn_m": 0.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 73.7,
-      "top_alert_ids": [
-        "condorcanq_pit_0015"
-      ]
-    },
-    {
-      "front_id": "FRENTE-PALCAZU-84",
+      "front_id": "FRENTE-PALCAZU-79",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3843,7 +3701,34 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-111",
+      "front_id": "FRENTE-PALCAZU-80",
+      "zone_id": "basin_palcazu",
+      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
+      "biome": "amazonia",
+      "centroid_lon": -75.33428,
+      "centroid_lat": -10.2341,
+      "alert_count": 1,
+      "total_area_ha": 0.36,
+      "new_2026_count": 1,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Nueva Esperanza (Yanesha)",
+      "nearest_protected_dist_m": 0.0,
+      "dist_anp_m": 990.0,
+      "dist_ccnn_m": 0.0,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 73.7,
+      "top_alert_ids": [
+        "palcazu_pit_0244"
+      ]
+    },
+    {
+      "front_id": "FRENTE-UCAYALI-112",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -3870,7 +3755,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-113",
+      "front_id": "FRENTE-HUEPETUH-114",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -3897,7 +3782,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-86",
+      "front_id": "FRENTE-PALCAZU-82",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3924,7 +3809,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-87",
+      "front_id": "FRENTE-PALCAZU-83",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3951,7 +3836,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-88",
+      "front_id": "FRENTE-PALCAZU-84",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -3978,7 +3863,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-39",
+      "front_id": "FRENTE-CONDORCA-37",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4005,7 +3890,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-78",
+      "front_id": "FRENTE-HUANUCO-79",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -4090,7 +3975,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-40",
+      "front_id": "FRENTE-CONDORCA-38",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4117,7 +4002,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-80",
+      "front_id": "FRENTE-HUANUCO-81",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -4144,7 +4029,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-81",
+      "front_id": "FRENTE-HUANUCO-82",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -4171,7 +4056,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-90",
+      "front_id": "FRENTE-PALCAZU-86",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -4198,34 +4083,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CAMANTI-14",
-      "zone_id": "basin_camanti",
-      "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
-      "biome": "amazonia",
-      "centroid_lon": -70.822593,
-      "centroid_lat": -13.049715,
-      "alert_count": 1,
-      "total_area_ha": 0.31,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "ANP Nacional",
-      "nearest_protected_name": "Reserva Comunal Amarakaeri",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 0.0,
-      "dist_ccnn_m": 10535.5,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 73.5,
-      "top_alert_ids": [
-        "camanti_pit_0001"
-      ]
-    },
-    {
-      "front_id": "FRENTE-CONDORCA-41",
+      "front_id": "FRENTE-CONDORCA-39",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4252,7 +4110,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-91",
+      "front_id": "FRENTE-PALCAZU-87",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -4306,7 +4164,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-42",
+      "front_id": "FRENTE-CONDORCA-40",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4333,7 +4191,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-43",
+      "front_id": "FRENTE-CONDORCA-41",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4360,7 +4218,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-44",
+      "front_id": "FRENTE-CONDORCA-42",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4387,7 +4245,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-45",
+      "front_id": "FRENTE-CONDORCA-43",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4414,7 +4272,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-93",
+      "front_id": "FRENTE-PALCAZU-90",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -4441,7 +4299,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-94",
+      "front_id": "FRENTE-PALCAZU-91",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -4468,7 +4326,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-95",
+      "front_id": "FRENTE-PALCAZU-92",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -4495,7 +4353,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-96",
+      "front_id": "FRENTE-PALCAZU-93",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -4522,7 +4380,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-97",
+      "front_id": "FRENTE-PALCAZU-94",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -4549,7 +4407,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-46",
+      "front_id": "FRENTE-CONDORCA-44",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4576,34 +4434,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-47",
-      "zone_id": "basin_condorcanqui",
-      "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
-      "biome": "amazonia",
-      "centroid_lon": -78.196175,
-      "centroid_lat": -4.565555,
-      "alert_count": 1,
-      "total_area_ha": 0.29,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Nuevo Tutino (Awajún)",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 20417.2,
-      "dist_ccnn_m": 0.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 73.4,
-      "top_alert_ids": [
-        "condorcanq_pit_0058"
-      ]
-    },
-    {
-      "front_id": "FRENTE-PALCAZU-99",
+      "front_id": "FRENTE-PALCAZU-96",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -4657,7 +4488,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-48",
+      "front_id": "FRENTE-CONDORCA-45",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4684,7 +4515,34 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-49",
+      "front_id": "FRENTE-PALCAZU-99",
+      "zone_id": "basin_palcazu",
+      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
+      "biome": "amazonia",
+      "centroid_lon": -75.313215,
+      "centroid_lat": -10.214855,
+      "alert_count": 1,
+      "total_area_ha": 0.28,
+      "new_2026_count": 1,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Nueva Esperanza (Yanesha)",
+      "nearest_protected_dist_m": 0.0,
+      "dist_anp_m": 1079.3,
+      "dist_ccnn_m": 0.0,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 73.4,
+      "top_alert_ids": [
+        "palcazu_pit_0216"
+      ]
+    },
+    {
+      "front_id": "FRENTE-CONDORCA-46",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4711,7 +4569,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-50",
+      "front_id": "FRENTE-CONDORCA-47",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4738,7 +4596,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-102",
+      "front_id": "FRENTE-PALCAZU-101",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -4765,7 +4623,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-103",
+      "front_id": "FRENTE-PALCAZU-102",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -4792,7 +4650,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-51",
+      "front_id": "FRENTE-CONDORCA-48",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4819,7 +4677,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-52",
+      "front_id": "FRENTE-CONDORCA-49",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4900,7 +4758,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-53",
+      "front_id": "FRENTE-CONDORCA-50",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -4927,7 +4785,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-106",
+      "front_id": "FRENTE-PALCAZU-105",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -4954,7 +4812,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-107",
+      "front_id": "FRENTE-PALCAZU-106",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -4981,7 +4839,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-108",
+      "front_id": "FRENTE-PALCAZU-107",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -5008,7 +4866,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-109",
+      "front_id": "FRENTE-PALCAZU-108",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -5035,7 +4893,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-54",
+      "front_id": "FRENTE-CONDORCA-51",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5062,7 +4920,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-55",
+      "front_id": "FRENTE-CONDORCA-52",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5089,7 +4947,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-56",
+      "front_id": "FRENTE-CONDORCA-53",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5116,7 +4974,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-57",
+      "front_id": "FRENTE-CONDORCA-54",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5143,7 +5001,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-58",
+      "front_id": "FRENTE-CONDORCA-55",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5170,7 +5028,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-112",
+      "front_id": "FRENTE-PALCAZU-111",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -5197,7 +5055,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-113",
+      "front_id": "FRENTE-PALCAZU-112",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -5224,7 +5082,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-114",
+      "front_id": "FRENTE-PALCAZU-113",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -5251,7 +5109,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-115",
+      "front_id": "FRENTE-PALCAZU-114",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -5413,7 +5271,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-59",
+      "front_id": "FRENTE-CONDORCA-56",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5467,7 +5325,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-117",
+      "front_id": "FRENTE-PALCAZU-116",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -5521,7 +5379,34 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-98",
+      "front_id": "FRENTE-CAMANTI-19",
+      "zone_id": "basin_camanti",
+      "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
+      "biome": "amazonia",
+      "centroid_lon": -70.869514,
+      "centroid_lat": -13.067725,
+      "alert_count": 1,
+      "total_area_ha": 0.22,
+      "new_2026_count": 1,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected_type": "ANP Nacional",
+      "nearest_protected_name": "Reserva Comunal Amarakaeri",
+      "nearest_protected_dist_m": 0.0,
+      "dist_anp_m": 0.0,
+      "dist_ccnn_m": 15162.2,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 73.1,
+      "top_alert_ids": [
+        "camanti_pit_0015"
+      ]
+    },
+    {
+      "front_id": "FRENTE-HUANUCO-97",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -5575,7 +5460,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-119",
+      "front_id": "FRENTE-PALCAZU-118",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -5599,33 +5484,6 @@
       "urgency_score": 73.1,
       "top_alert_ids": [
         "palcazu_pit_0269"
-      ]
-    },
-    {
-      "front_id": "FRENTE-PALCAZU-120",
-      "zone_id": "basin_palcazu",
-      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
-      "biome": "amazonia",
-      "centroid_lon": -75.267815,
-      "centroid_lat": -10.29566,
-      "alert_count": 1,
-      "total_area_ha": 0.22,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "ANP Nacional",
-      "nearest_protected_name": "Reserva Comunal Yanesha",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 0.0,
-      "dist_ccnn_m": 2395.7,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 73.1,
-      "top_alert_ids": [
-        "palcazu_pit_0285"
       ]
     },
     {
@@ -5656,7 +5514,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-61",
+      "front_id": "FRENTE-CONDORCA-58",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5683,7 +5541,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-62",
+      "front_id": "FRENTE-CONDORCA-59",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5710,7 +5568,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-63",
+      "front_id": "FRENTE-CONDORCA-60",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5737,7 +5595,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-64",
+      "front_id": "FRENTE-CONDORCA-61",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5764,7 +5622,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-65",
+      "front_id": "FRENTE-CONDORCA-62",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5791,7 +5649,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-66",
+      "front_id": "FRENTE-CONDORCA-63",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5818,7 +5676,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-67",
+      "front_id": "FRENTE-CONDORCA-64",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -5899,7 +5757,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-124",
+      "front_id": "FRENTE-PALCAZU-122",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -5926,7 +5784,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-125",
+      "front_id": "FRENTE-PALCAZU-123",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -6007,7 +5865,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-68",
+      "front_id": "FRENTE-CONDORCA-65",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -6034,7 +5892,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-100",
+      "front_id": "FRENTE-HUANUCO-99",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -6058,33 +5916,6 @@
       "urgency_score": 73.0,
       "top_alert_ids": [
         "huanuco_pit_0525"
-      ]
-    },
-    {
-      "front_id": "FRENTE-PALCAZU-126",
-      "zone_id": "basin_palcazu",
-      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
-      "biome": "amazonia",
-      "centroid_lon": -75.3344,
-      "centroid_lat": -10.216775,
-      "alert_count": 1,
-      "total_area_ha": 0.2,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "INVASION_ACTIVA",
-      "nearest_protected_type": "ANP Nacional",
-      "nearest_protected_name": "Reserva Comunal Yanesha",
-      "nearest_protected_dist_m": 0.0,
-      "dist_anp_m": 0.0,
-      "dist_ccnn_m": 54.7,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 73.0,
-      "top_alert_ids": [
-        "palcazu_pit_0221"
       ]
     },
     {
@@ -6148,9 +5979,9 @@
       "biome": "amazonia",
       "centroid_lon": -75.056355,
       "centroid_lat": -10.10375,
-      "alert_count": 14,
-      "total_area_ha": 7.36,
-      "new_2026_count": 14,
+      "alert_count": 13,
+      "total_area_ha": 7.13,
+      "new_2026_count": 13,
       "new_2026_pct": 100.0,
       "dredge_count": 0,
       "no_reinfo_pct": 100.0,
@@ -6163,7 +5994,7 @@
       "dist_ccnn_m": 119.0,
       "dist_piaci_m": null,
       "dist_patrimonio_m": null,
-      "urgency_score": 72.7,
+      "urgency_score": 72.5,
       "top_alert_ids": [
         "palcazu_pit_0137",
         "palcazu_pit_0146",
@@ -6173,50 +6004,19 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-14",
-      "zone_id": "basin_huanuco",
-      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
-      "biome": "amazonia",
-      "centroid_lon": -74.85365,
-      "centroid_lat": -9.714395,
-      "alert_count": 8,
-      "total_area_ha": 5.25,
-      "new_2026_count": 8,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "AMENAZA_INMINENTE",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
-      "nearest_protected_dist_m": 151.5,
-      "dist_anp_m": 15232.5,
-      "dist_ccnn_m": 151.5,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 71.1,
-      "top_alert_ids": [
-        "huanuco_pit_0577",
-        "huanuco_pit_0578",
-        "huanuco_pit_0573",
-        "huanuco_pit_0574",
-        "huanuco_pit_0586"
-      ]
-    },
-    {
       "front_id": "FRENTE-PARIAMAN-01",
       "zone_id": "basin_pariamanu",
       "zone_name": "Madre de Dios — Pariamanu / Amarakaeri",
       "biome": "amazonia",
       "centroid_lon": -70.290514,
       "centroid_lat": -12.596068,
-      "alert_count": 443,
-      "total_area_ha": 523.04,
+      "alert_count": 440,
+      "total_area_ha": 522.27,
       "new_2026_count": 8,
       "new_2026_pct": 1.8,
       "dredge_count": 4,
       "no_reinfo_pct": 68.4,
-      "extinguished_or_no_cadastre_pct": 22.1,
+      "extinguished_or_no_cadastre_pct": 22.0,
       "border_threat": "AMENAZA_INMINENTE",
       "nearest_protected_type": "Comunidad Nativa",
       "nearest_protected_name": "San José de Karene (Harakbut)",
@@ -6265,6 +6065,37 @@
       ]
     },
     {
+      "front_id": "FRENTE-HUANUCO-18",
+      "zone_id": "basin_huanuco",
+      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
+      "biome": "amazonia",
+      "centroid_lon": -74.85365,
+      "centroid_lat": -9.714395,
+      "alert_count": 6,
+      "total_area_ha": 4.33,
+      "new_2026_count": 6,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "AMENAZA_INMINENTE",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
+      "nearest_protected_dist_m": 151.5,
+      "dist_anp_m": 15232.5,
+      "dist_ccnn_m": 151.5,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 70.2,
+      "top_alert_ids": [
+        "huanuco_pit_0577",
+        "huanuco_pit_0578",
+        "huanuco_pit_0573",
+        "huanuco_pit_0586",
+        "huanuco_pit_0580"
+      ]
+    },
+    {
       "front_id": "FRENTE-NASCA-01",
       "zone_id": "arid_nasca",
       "zone_name": "Ica / Ayacucho — Corredor Nasca / Ingenio (Desierto + Patrimonio)",
@@ -6296,7 +6127,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-38",
+      "front_id": "FRENTE-CONDORCA-36",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -6356,7 +6187,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-51",
+      "front_id": "FRENTE-HUEPETUH-52",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -6383,37 +6214,6 @@
         "huepetuhe_pit_0290",
         "huepetuhe_pit_0252",
         "huepetuhe_pit_0335"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUANUCO-27",
-      "zone_id": "basin_huanuco",
-      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
-      "biome": "amazonia",
-      "centroid_lon": -74.923845,
-      "centroid_lat": -9.527645,
-      "alert_count": 6,
-      "total_area_ha": 2.68,
-      "new_2026_count": 6,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "AMENAZA_INMINENTE",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
-      "nearest_protected_dist_m": 20.3,
-      "dist_anp_m": 10927.4,
-      "dist_ccnn_m": 20.3,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": 3282.3,
-      "urgency_score": 68.2,
-      "top_alert_ids": [
-        "huanuco_pit_0132",
-        "huanuco_pit_0107",
-        "huanuco_pit_0148",
-        "huanuco_pit_0109",
-        "huanuco_pit_0133"
       ]
     },
     {
@@ -6475,7 +6275,37 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-35",
+      "front_id": "FRENTE-HUANUCO-30",
+      "zone_id": "basin_huanuco",
+      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
+      "biome": "amazonia",
+      "centroid_lon": -74.923845,
+      "centroid_lat": -9.527645,
+      "alert_count": 4,
+      "total_area_ha": 2.09,
+      "new_2026_count": 4,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "AMENAZA_INMINENTE",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
+      "nearest_protected_dist_m": 20.3,
+      "dist_anp_m": 10927.4,
+      "dist_ccnn_m": 20.3,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": 3282.3,
+      "urgency_score": 67.2,
+      "top_alert_ids": [
+        "huanuco_pit_0132",
+        "huanuco_pit_0107",
+        "huanuco_pit_0148",
+        "huanuco_pit_0111"
+      ]
+    },
+    {
+      "front_id": "FRENTE-HUANUCO-34",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -6562,7 +6392,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-13",
+      "front_id": "FRENTE-HUEPETUH-14",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -6740,7 +6570,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-70",
+      "front_id": "FRENTE-HUEPETUH-71",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -6769,7 +6599,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-71",
+      "front_id": "FRENTE-HUEPETUH-72",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -7103,7 +6933,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-94",
+      "front_id": "FRENTE-HUEPETUH-95",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -7131,7 +6961,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-40",
+      "front_id": "FRENTE-PALCAZU-38",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -7240,7 +7070,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-52",
+      "front_id": "FRENTE-HUEPETUH-53",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -7383,7 +7213,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-14",
+      "front_id": "FRENTE-HUEPETUH-15",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -7414,7 +7244,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-58",
+      "front_id": "FRENTE-PALCAZU-54",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -7442,7 +7272,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-61",
+      "front_id": "FRENTE-PALCAZU-57",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -7469,7 +7299,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-68",
+      "front_id": "FRENTE-PALCAZU-62",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -7528,7 +7358,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-106",
+      "front_id": "FRENTE-HUEPETUH-107",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -7555,7 +7385,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-76",
+      "front_id": "FRENTE-PALCAZU-70",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -7695,7 +7525,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-114",
+      "front_id": "FRENTE-HUEPETUH-115",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -7749,7 +7579,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-101",
+      "front_id": "FRENTE-PALCAZU-100",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -7776,7 +7606,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-105",
+      "front_id": "FRENTE-PALCAZU-104",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -7803,7 +7633,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-110",
+      "front_id": "FRENTE-PALCAZU-109",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -7830,7 +7660,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-116",
+      "front_id": "FRENTE-PALCAZU-115",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -7888,7 +7718,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-118",
+      "front_id": "FRENTE-PALCAZU-117",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -7915,7 +7745,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-60",
+      "front_id": "FRENTE-CONDORCA-57",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -7939,33 +7769,6 @@
       "urgency_score": 62.1,
       "top_alert_ids": [
         "condorcanq_pit_0100"
-      ]
-    },
-    {
-      "front_id": "FRENTE-PALCAZU-121",
-      "zone_id": "basin_palcazu",
-      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
-      "biome": "amazonia",
-      "centroid_lon": -75.084845,
-      "centroid_lat": -10.15019,
-      "alert_count": 1,
-      "total_area_ha": 0.22,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "AMENAZA_INMINENTE",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Villa Alegre Quirishari (Ashaninka)",
-      "nearest_protected_dist_m": 32.6,
-      "dist_anp_m": 634.8,
-      "dist_ccnn_m": 32.6,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 62.1,
-      "top_alert_ids": [
-        "palcazu_pit_0177"
       ]
     },
     {
@@ -8439,7 +8242,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-100",
+      "front_id": "FRENTE-HUEPETUH-101",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -8606,7 +8409,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-31",
+      "front_id": "FRENTE-HUEPETUH-32",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -8697,7 +8500,38 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-15",
+      "front_id": "FRENTE-HUEPETUH-06",
+      "zone_id": "basin_huepetuhe",
+      "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
+      "biome": "amazonia",
+      "centroid_lon": -70.232936,
+      "centroid_lat": -12.94858,
+      "alert_count": 135,
+      "total_area_ha": 119.06,
+      "new_2026_count": 30,
+      "new_2026_pct": 22.2,
+      "dredge_count": 0,
+      "no_reinfo_pct": 99.3,
+      "extinguished_or_no_cadastre_pct": 91.1,
+      "border_threat": "APROXIMACION",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Kotsimba (Harakbut)",
+      "nearest_protected_dist_m": 1958.8,
+      "dist_anp_m": 15031.6,
+      "dist_ccnn_m": 1958.8,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 55.2,
+      "top_alert_ids": [
+        "huepetuhe_pit_1527",
+        "huepetuhe_pit_1436",
+        "huepetuhe_pit_1469",
+        "huepetuhe_pit_1301",
+        "huepetuhe_pit_1328"
+      ]
+    },
+    {
+      "front_id": "FRENTE-HUANUCO-14",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -8724,7 +8558,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-17",
+      "front_id": "FRENTE-HUANUCO-16",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -8902,7 +8736,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-49",
+      "front_id": "FRENTE-UCAYALI-48",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -8932,7 +8766,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-06",
+      "front_id": "FRENTE-HUEPETUH-07",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -9025,7 +8859,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-11",
+      "front_id": "FRENTE-HUEPETUH-12",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -9056,7 +8890,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-29",
+      "front_id": "FRENTE-HUANUCO-27",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -9206,7 +9040,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-39",
+      "front_id": "FRENTE-HUANUCO-37",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -9289,7 +9123,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-64",
+      "front_id": "FRENTE-HUEPETUH-65",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -9344,7 +9178,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-65",
+      "front_id": "FRENTE-HUEPETUH-66",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -9399,6 +9233,33 @@
         "condorcanq_pit_0075",
         "condorcanq_pit_0071",
         "condorcanq_pit_0072"
+      ]
+    },
+    {
+      "front_id": "FRENTE-HUANUCO-47",
+      "zone_id": "basin_huanuco",
+      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
+      "biome": "amazonia",
+      "centroid_lon": -74.92152,
+      "centroid_lat": -9.541845,
+      "alert_count": 1,
+      "total_area_ha": 1.28,
+      "new_2026_count": 1,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "APROXIMACION",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
+      "nearest_protected_dist_m": 683.7,
+      "dist_anp_m": 12028.1,
+      "dist_ccnn_m": 683.7,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": 5696.8,
+      "urgency_score": 49.5,
+      "top_alert_ids": [
+        "huanuco_pit_0188"
       ]
     },
     {
@@ -9459,7 +9320,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-49",
+      "front_id": "FRENTE-HUANUCO-50",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -9549,37 +9410,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-29",
-      "zone_id": "basin_palcazu",
-      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
-      "biome": "amazonia",
-      "centroid_lon": -75.17871,
-      "centroid_lat": -10.26696,
-      "alert_count": 4,
-      "total_area_ha": 1.08,
-      "new_2026_count": 4,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "APROXIMACION",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Alto Iscozacín (Yanesha)",
-      "nearest_protected_dist_m": 731.7,
-      "dist_anp_m": 3450.2,
-      "dist_ccnn_m": 731.7,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 49.0,
-      "top_alert_ids": [
-        "palcazu_pit_0261",
-        "palcazu_pit_0265",
-        "palcazu_pit_0258",
-        "palcazu_pit_0259"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUANUCO-51",
+      "front_id": "FRENTE-HUANUCO-52",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -9639,37 +9470,6 @@
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
-      "centroid_lon": -75.295805,
-      "centroid_lat": -8.281925,
-      "alert_count": 24,
-      "total_area_ha": 24.14,
-      "new_2026_count": 24,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Kokama Unida Ecologica de Curimana (Ashaninka/Kichwa/Kukama Kukamiria/Shipibo-Konibo)",
-      "nearest_protected_dist_m": 10353.9,
-      "dist_anp_m": 39150.5,
-      "dist_ccnn_m": 10353.9,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 48.7,
-      "top_alert_ids": [
-        "ucayali_pit_0044",
-        "ucayali_pit_0007",
-        "ucayali_pit_0033",
-        "ucayali_pit_0093",
-        "ucayali_pit_0019"
-      ]
-    },
-    {
-      "front_id": "FRENTE-UCAYALI-06",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
       "centroid_lon": -75.081425,
       "centroid_lat": -8.38211,
       "alert_count": 26,
@@ -9697,7 +9497,38 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-32",
+      "front_id": "FRENTE-UCAYALI-06",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.295805,
+      "centroid_lat": -8.281925,
+      "alert_count": 23,
+      "total_area_ha": 23.69,
+      "new_2026_count": 23,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Kokama Unida Ecologica de Curimana (Ashaninka/Kichwa/Kukama Kukamiria/Shipibo-Konibo)",
+      "nearest_protected_dist_m": 10353.9,
+      "dist_anp_m": 39150.5,
+      "dist_ccnn_m": 10353.9,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 48.6,
+      "top_alert_ids": [
+        "ucayali_pit_0044",
+        "ucayali_pit_0007",
+        "ucayali_pit_0033",
+        "ucayali_pit_0093",
+        "ucayali_pit_0019"
+      ]
+    },
+    {
+      "front_id": "FRENTE-PALCAZU-30",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -9725,7 +9556,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-33",
+      "front_id": "FRENTE-PALCAZU-31",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -9752,7 +9583,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-35",
+      "front_id": "FRENTE-PALCAZU-33",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -9812,7 +9643,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-86",
+      "front_id": "FRENTE-UCAYALI-87",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -9895,7 +9726,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-41",
+      "front_id": "FRENTE-PALCAZU-39",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -10008,7 +9839,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-60",
+      "front_id": "FRENTE-HUANUCO-61",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -10035,7 +9866,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-61",
+      "front_id": "FRENTE-HUANUCO-62",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -10063,7 +9894,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-46",
+      "front_id": "FRENTE-PALCAZU-43",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -10144,7 +9975,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-66",
+      "front_id": "FRENTE-HUANUCO-67",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -10171,7 +10002,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-59",
+      "front_id": "FRENTE-PALCAZU-55",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -10199,7 +10030,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-103",
+      "front_id": "FRENTE-UCAYALI-104",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -10253,7 +10084,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-118",
+      "front_id": "FRENTE-HUEPETUH-119",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -10280,7 +10111,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-62",
+      "front_id": "FRENTE-PALCAZU-58",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -10307,7 +10138,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-67",
+      "front_id": "FRENTE-HUANUCO-68",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -10334,7 +10165,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-103",
+      "front_id": "FRENTE-HUEPETUH-104",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -10361,7 +10192,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-64",
+      "front_id": "FRENTE-PALCAZU-59",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -10388,35 +10219,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-65",
-      "zone_id": "basin_palcazu",
-      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
-      "biome": "amazonia",
-      "centroid_lon": -75.2573,
-      "centroid_lat": -10.112655,
-      "alert_count": 2,
-      "total_area_ha": 0.51,
-      "new_2026_count": 2,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "APROXIMACION",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Santa Rosa de Chuchurras (Yanesha)",
-      "nearest_protected_dist_m": 688.8,
-      "dist_anp_m": 9082.3,
-      "dist_ccnn_m": 688.8,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 47.3,
-      "top_alert_ids": [
-        "palcazu_pit_0136",
-        "palcazu_pit_0148"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUANUCO-69",
+      "front_id": "FRENTE-HUANUCO-70",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -10444,7 +10247,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-69",
+      "front_id": "FRENTE-PALCAZU-63",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -10529,7 +10332,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CONDORCA-36",
+      "front_id": "FRENTE-CONDORCA-35",
       "zone_id": "basin_condorcanqui",
       "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
       "biome": "amazonia",
@@ -10641,7 +10444,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-78",
+      "front_id": "FRENTE-PALCAZU-72",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -10668,7 +10471,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-79",
+      "front_id": "FRENTE-PALCAZU-74",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -10757,7 +10560,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-26",
+      "front_id": "FRENTE-HUEPETUH-27",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -10788,37 +10591,6 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-10",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
-      "centroid_lon": -75.3141,
-      "centroid_lat": -8.34157,
-      "alert_count": 26,
-      "total_area_ha": 16.09,
-      "new_2026_count": 26,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Kokama Unida Ecologica de Curimana (Ashaninka/Kichwa/Kukama Kukamiria/Shipibo-Konibo)",
-      "nearest_protected_dist_m": 12335.7,
-      "dist_anp_m": 37803.1,
-      "dist_ccnn_m": 12335.7,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 46.6,
-      "top_alert_ids": [
-        "ucayali_pit_0171",
-        "ucayali_pit_0157",
-        "ucayali_pit_0115",
-        "ucayali_pit_0255",
-        "ucayali_pit_0246"
-      ]
-    },
-    {
       "front_id": "FRENTE-NANAY-17",
       "zone_id": "basin_nanay",
       "zone_name": "Loreto — Alto y Medio Río Nanay (Iquitos)",
@@ -10846,7 +10618,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-89",
+      "front_id": "FRENTE-PALCAZU-85",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -10873,7 +10645,38 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-17",
+      "front_id": "FRENTE-UCAYALI-10",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.3141,
+      "centroid_lat": -8.34157,
+      "alert_count": 25,
+      "total_area_ha": 15.87,
+      "new_2026_count": 25,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Kokama Unida Ecologica de Curimana (Ashaninka/Kichwa/Kukama Kukamiria/Shipibo-Konibo)",
+      "nearest_protected_dist_m": 12335.7,
+      "dist_anp_m": 37803.1,
+      "dist_ccnn_m": 12335.7,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 46.5,
+      "top_alert_ids": [
+        "ucayali_pit_0171",
+        "ucayali_pit_0157",
+        "ucayali_pit_0115",
+        "ucayali_pit_0255",
+        "ucayali_pit_0246"
+      ]
+    },
+    {
+      "front_id": "FRENTE-HUEPETUH-18",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -10932,7 +10735,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-100",
+      "front_id": "FRENTE-PALCAZU-97",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -10959,7 +10762,34 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-104",
+      "front_id": "FRENTE-PALCAZU-98",
+      "zone_id": "basin_palcazu",
+      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
+      "biome": "amazonia",
+      "centroid_lon": -75.25264,
+      "centroid_lat": -10.104155,
+      "alert_count": 1,
+      "total_area_ha": 0.29,
+      "new_2026_count": 1,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "APROXIMACION",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Santa Rosa de Chuchurras (Yanesha)",
+      "nearest_protected_dist_m": 688.8,
+      "dist_anp_m": 9082.3,
+      "dist_ccnn_m": 688.8,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 46.4,
+      "top_alert_ids": [
+        "palcazu_pit_0136"
+      ]
+    },
+    {
+      "front_id": "FRENTE-PALCAZU-103",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -11040,7 +10870,34 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-122",
+      "front_id": "FRENTE-PALCAZU-119",
+      "zone_id": "basin_palcazu",
+      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
+      "biome": "amazonia",
+      "centroid_lon": -75.177015,
+      "centroid_lat": -10.26235,
+      "alert_count": 1,
+      "total_area_ha": 0.22,
+      "new_2026_count": 1,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "APROXIMACION",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Alto Iscozacín (Yanesha)",
+      "nearest_protected_dist_m": 886.1,
+      "dist_anp_m": 3979.2,
+      "dist_ccnn_m": 886.1,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 46.1,
+      "top_alert_ids": [
+        "palcazu_pit_0258"
+      ]
+    },
+    {
+      "front_id": "FRENTE-PALCAZU-120",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -11067,7 +10924,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-123",
+      "front_id": "FRENTE-PALCAZU-121",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -11204,7 +11061,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-127",
+      "front_id": "FRENTE-PALCAZU-124",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -11293,7 +11150,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-20",
+      "front_id": "FRENTE-HUEPETUH-21",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -11448,7 +11305,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-21",
+      "front_id": "FRENTE-HUEPETUH-22",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -11510,7 +11367,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-23",
+      "front_id": "FRENTE-HUEPETUH-24",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -11541,7 +11398,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-16",
+      "front_id": "FRENTE-HUEPETUH-17",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -11572,7 +11429,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-09",
+      "front_id": "FRENTE-HUEPETUH-10",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -11634,7 +11491,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-27",
+      "front_id": "FRENTE-HUEPETUH-28",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -11665,7 +11522,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-28",
+      "front_id": "FRENTE-HUEPETUH-29",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -11694,7 +11551,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-10",
+      "front_id": "FRENTE-HUEPETUH-11",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -11816,7 +11673,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-30",
+      "front_id": "FRENTE-HUEPETUH-31",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -11882,37 +11739,6 @@
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
-      "centroid_lon": -75.31759,
-      "centroid_lat": -8.387195,
-      "alert_count": 20,
-      "total_area_ha": 7.49,
-      "new_2026_count": 20,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "La Cumbre (Shipibo-Konibo)",
-      "nearest_protected_dist_m": 24849.6,
-      "dist_anp_m": 36988.4,
-      "dist_ccnn_m": 24849.6,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 42.8,
-      "top_alert_ids": [
-        "ucayali_pit_0322",
-        "ucayali_pit_0380",
-        "ucayali_pit_0334",
-        "ucayali_pit_0329",
-        "ucayali_pit_0307"
-      ]
-    },
-    {
-      "front_id": "FRENTE-UCAYALI-19",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
       "centroid_lon": -75.10697,
       "centroid_lat": -8.455515,
       "alert_count": 3,
@@ -11969,7 +11795,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-32",
+      "front_id": "FRENTE-HUEPETUH-33",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -12000,7 +11826,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-33",
+      "front_id": "FRENTE-HUEPETUH-34",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -12028,6 +11854,37 @@
         "huepetuhe_pit_0577",
         "huepetuhe_pit_0430",
         "huepetuhe_pit_0489"
+      ]
+    },
+    {
+      "front_id": "FRENTE-UCAYALI-19",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.31759,
+      "centroid_lat": -8.387195,
+      "alert_count": 18,
+      "total_area_ha": 7.02,
+      "new_2026_count": 18,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "La Cumbre (Shipibo-Konibo)",
+      "nearest_protected_dist_m": 24893.8,
+      "dist_anp_m": 36988.4,
+      "dist_ccnn_m": 24893.8,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 42.5,
+      "top_alert_ids": [
+        "ucayali_pit_0322",
+        "ucayali_pit_0380",
+        "ucayali_pit_0334",
+        "ucayali_pit_0329",
+        "ucayali_pit_0307"
       ]
     },
     {
@@ -12062,7 +11919,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-36",
+      "front_id": "FRENTE-HUEPETUH-37",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -12097,68 +11954,6 @@
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
-      "centroid_lon": -75.235455,
-      "centroid_lat": -8.498965,
-      "alert_count": 10,
-      "total_area_ha": 6.44,
-      "new_2026_count": 10,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "ANP Nacional",
-      "nearest_protected_name": "Parque Nacional Cordillera Azul",
-      "nearest_protected_dist_m": 43148.4,
-      "dist_anp_m": 43148.4,
-      "dist_ccnn_m": null,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 42.0,
-      "top_alert_ids": [
-        "ucayali_pit_0531",
-        "ucayali_pit_0559",
-        "ucayali_pit_0582",
-        "ucayali_pit_0599",
-        "ucayali_pit_0569"
-      ]
-    },
-    {
-      "front_id": "FRENTE-UCAYALI-21",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
-      "centroid_lon": -75.263195,
-      "centroid_lat": -8.468645,
-      "alert_count": 11,
-      "total_area_ha": 6.38,
-      "new_2026_count": 11,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "ANP Nacional",
-      "nearest_protected_name": "Parque Nacional Cordillera Azul",
-      "nearest_protected_dist_m": 40350.3,
-      "dist_anp_m": 40350.3,
-      "dist_ccnn_m": null,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 42.0,
-      "top_alert_ids": [
-        "ucayali_pit_0438",
-        "ucayali_pit_0482",
-        "ucayali_pit_0449",
-        "ucayali_pit_0442",
-        "ucayali_pit_0434"
-      ]
-    },
-    {
-      "front_id": "FRENTE-UCAYALI-22",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
       "centroid_lon": -75.0207,
       "centroid_lat": -8.333235,
       "alert_count": 1,
@@ -12182,7 +11977,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-23",
+      "front_id": "FRENTE-UCAYALI-21",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -12213,7 +12008,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-38",
+      "front_id": "FRENTE-HUEPETUH-39",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -12244,7 +12039,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-24",
+      "front_id": "FRENTE-UCAYALI-22",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -12272,37 +12067,6 @@
         "ucayali_pit_0606",
         "ucayali_pit_0607",
         "ucayali_pit_0603"
-      ]
-    },
-    {
-      "front_id": "FRENTE-UCAYALI-25",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
-      "centroid_lon": -75.228115,
-      "centroid_lat": -8.381375,
-      "alert_count": 7,
-      "total_area_ha": 5.74,
-      "new_2026_count": 7,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Kokama Unida Ecologica de Curimana (Ashaninka/Kichwa/Kukama Kukamiria/Shipibo-Konibo)",
-      "nearest_protected_dist_m": 8612.0,
-      "dist_anp_m": 45914.2,
-      "dist_ccnn_m": 8612.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 41.5,
-      "top_alert_ids": [
-        "ucayali_pit_0297",
-        "ucayali_pit_0326",
-        "ucayali_pit_0325",
-        "ucayali_pit_0337",
-        "ucayali_pit_0299"
       ]
     },
     {
@@ -12337,7 +12101,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-26",
+      "front_id": "FRENTE-UCAYALI-23",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -12368,15 +12132,15 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-27",
+      "front_id": "FRENTE-UCAYALI-24",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
       "centroid_lon": -75.25543,
       "centroid_lat": -8.33799,
-      "alert_count": 14,
-      "total_area_ha": 5.44,
-      "new_2026_count": 14,
+      "alert_count": 13,
+      "total_area_ha": 5.22,
+      "new_2026_count": 13,
       "new_2026_pct": 100.0,
       "dredge_count": 0,
       "no_reinfo_pct": 100.0,
@@ -12389,7 +12153,7 @@
       "dist_ccnn_m": 9224.7,
       "dist_piaci_m": null,
       "dist_patrimonio_m": null,
-      "urgency_score": 41.2,
+      "urgency_score": 41.1,
       "top_alert_ids": [
         "ucayali_pit_0174",
         "ucayali_pit_0178",
@@ -12399,38 +12163,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-28",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
-      "centroid_lon": -75.209575,
-      "centroid_lat": -8.443165,
-      "alert_count": 5,
-      "total_area_ha": 5.27,
-      "new_2026_count": 5,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Kokama Unida Ecologica de Curimana (Ashaninka/Kichwa/Kukama Kukamiria/Shipibo-Konibo)",
-      "nearest_protected_dist_m": 13854.8,
-      "dist_anp_m": null,
-      "dist_ccnn_m": 13854.8,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 41.1,
-      "top_alert_ids": [
-        "ucayali_pit_0425",
-        "ucayali_pit_0427",
-        "ucayali_pit_0424",
-        "ucayali_pit_0418",
-        "ucayali_pit_0411"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUANUCO-16",
+      "front_id": "FRENTE-HUANUCO-15",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -12489,7 +12222,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-29",
+      "front_id": "FRENTE-UCAYALI-25",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -12578,7 +12311,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-40",
+      "front_id": "FRENTE-HUEPETUH-41",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -12640,34 +12373,64 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-30",
+      "front_id": "FRENTE-UCAYALI-26",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
-      "centroid_lon": -75.144405,
-      "centroid_lat": -8.475125,
-      "alert_count": 8,
-      "total_area_ha": 4.72,
-      "new_2026_count": 8,
+      "centroid_lon": -75.209575,
+      "centroid_lat": -8.443165,
+      "alert_count": 4,
+      "total_area_ha": 4.65,
+      "new_2026_count": 4,
       "new_2026_pct": 100.0,
       "dredge_count": 0,
       "no_reinfo_pct": 100.0,
       "extinguished_or_no_cadastre_pct": 100.0,
       "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": null,
-      "nearest_protected_name": null,
-      "nearest_protected_dist_m": null,
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Kokama Unida Ecologica de Curimana (Ashaninka/Kichwa/Kukama Kukamiria/Shipibo-Konibo)",
+      "nearest_protected_dist_m": 13854.8,
       "dist_anp_m": null,
-      "dist_ccnn_m": null,
+      "dist_ccnn_m": 13854.8,
       "dist_piaci_m": null,
       "dist_patrimonio_m": null,
-      "urgency_score": 40.6,
+      "urgency_score": 40.5,
       "top_alert_ids": [
-        "ucayali_pit_0497",
-        "ucayali_pit_0505",
-        "ucayali_pit_0516",
-        "ucayali_pit_0513",
-        "ucayali_pit_0512"
+        "ucayali_pit_0425",
+        "ucayali_pit_0427",
+        "ucayali_pit_0418",
+        "ucayali_pit_0411"
+      ]
+    },
+    {
+      "front_id": "FRENTE-UCAYALI-27",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.228115,
+      "centroid_lat": -8.381375,
+      "alert_count": 5,
+      "total_area_ha": 4.58,
+      "new_2026_count": 5,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Kokama Unida Ecologica de Curimana (Ashaninka/Kichwa/Kukama Kukamiria/Shipibo-Konibo)",
+      "nearest_protected_dist_m": 8612.0,
+      "dist_anp_m": 45914.2,
+      "dist_ccnn_m": 8612.0,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 40.5,
+      "top_alert_ids": [
+        "ucayali_pit_0297",
+        "ucayali_pit_0326",
+        "ucayali_pit_0337",
+        "ucayali_pit_0299",
+        "ucayali_pit_0347"
       ]
     },
     {
@@ -12702,7 +12465,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-42",
+      "front_id": "FRENTE-HUEPETUH-43",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -12730,7 +12493,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-31",
+      "front_id": "FRENTE-UCAYALI-28",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -12761,7 +12524,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-32",
+      "front_id": "FRENTE-UCAYALI-29",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -12788,6 +12551,37 @@
         "ucayali_pit_0309",
         "ucayali_pit_0330",
         "ucayali_pit_0348"
+      ]
+    },
+    {
+      "front_id": "FRENTE-UCAYALI-30",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.144405,
+      "centroid_lat": -8.475125,
+      "alert_count": 7,
+      "total_area_ha": 4.36,
+      "new_2026_count": 7,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": null,
+      "nearest_protected_name": null,
+      "nearest_protected_dist_m": null,
+      "dist_anp_m": null,
+      "dist_ccnn_m": null,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 40.2,
+      "top_alert_ids": [
+        "ucayali_pit_0497",
+        "ucayali_pit_0505",
+        "ucayali_pit_0516",
+        "ucayali_pit_0513",
+        "ucayali_pit_0517"
       ]
     },
     {
@@ -12822,7 +12616,38 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-22",
+      "front_id": "FRENTE-UCAYALI-31",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.235455,
+      "centroid_lat": -8.498965,
+      "alert_count": 7,
+      "total_area_ha": 4.21,
+      "new_2026_count": 7,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "ANP Nacional",
+      "nearest_protected_name": "Parque Nacional Cordillera Azul",
+      "nearest_protected_dist_m": 43148.4,
+      "dist_anp_m": 43148.4,
+      "dist_ccnn_m": null,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 40.1,
+      "top_alert_ids": [
+        "ucayali_pit_0559",
+        "ucayali_pit_0582",
+        "ucayali_pit_0599",
+        "ucayali_pit_0569",
+        "ucayali_pit_0595"
+      ]
+    },
+    {
+      "front_id": "FRENTE-HUEPETUH-23",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -12853,7 +12678,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-33",
+      "front_id": "FRENTE-UCAYALI-32",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -12879,37 +12704,6 @@
         "ucayali_pit_0378",
         "ucayali_pit_0392",
         "ucayali_pit_0398"
-      ]
-    },
-    {
-      "front_id": "FRENTE-UCAYALI-34",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
-      "centroid_lon": -75.140435,
-      "centroid_lat": -8.550745,
-      "alert_count": 10,
-      "total_area_ha": 4.12,
-      "new_2026_count": 10,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Kantash (Awajún)",
-      "nearest_protected_dist_m": 13120.6,
-      "dist_anp_m": null,
-      "dist_ccnn_m": 13120.6,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 40.0,
-      "top_alert_ids": [
-        "ucayali_pit_0692",
-        "ucayali_pit_0678",
-        "ucayali_pit_0675",
-        "ucayali_pit_0686",
-        "ucayali_pit_0690"
       ]
     },
     {
@@ -13003,6 +12797,68 @@
       ]
     },
     {
+      "front_id": "FRENTE-UCAYALI-33",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.140435,
+      "centroid_lat": -8.550745,
+      "alert_count": 9,
+      "total_area_ha": 3.9,
+      "new_2026_count": 9,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Kantash (Awajún)",
+      "nearest_protected_dist_m": 13120.6,
+      "dist_anp_m": null,
+      "dist_ccnn_m": 13120.6,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 39.7,
+      "top_alert_ids": [
+        "ucayali_pit_0692",
+        "ucayali_pit_0678",
+        "ucayali_pit_0675",
+        "ucayali_pit_0686",
+        "ucayali_pit_0690"
+      ]
+    },
+    {
+      "front_id": "FRENTE-UCAYALI-34",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.272265,
+      "centroid_lat": -8.45276,
+      "alert_count": 6,
+      "total_area_ha": 3.8,
+      "new_2026_count": 6,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "ANP Nacional",
+      "nearest_protected_name": "Parque Nacional Cordillera Azul",
+      "nearest_protected_dist_m": 40350.3,
+      "dist_anp_m": 40350.3,
+      "dist_ccnn_m": null,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 39.6,
+      "top_alert_ids": [
+        "ucayali_pit_0438",
+        "ucayali_pit_0449",
+        "ucayali_pit_0442",
+        "ucayali_pit_0434",
+        "ucayali_pit_0441"
+      ]
+    },
+    {
       "front_id": "FRENTE-UCAYALI-35",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
@@ -13060,7 +12916,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-34",
+      "front_id": "FRENTE-HUEPETUH-35",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -13091,7 +12947,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-48",
+      "front_id": "FRENTE-HUEPETUH-49",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -13146,38 +13002,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-24",
-      "zone_id": "basin_huanuco",
-      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
-      "biome": "amazonia",
-      "centroid_lon": -75.05361,
-      "centroid_lat": -9.633655,
-      "alert_count": 10,
-      "total_area_ha": 3.45,
-      "new_2026_count": 10,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
-      "nearest_protected_dist_m": 13038.0,
-      "dist_anp_m": null,
-      "dist_ccnn_m": 13038.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 39.2,
-      "top_alert_ids": [
-        "huanuco_pit_0478",
-        "huanuco_pit_0501",
-        "huanuco_pit_0495",
-        "huanuco_pit_0506",
-        "huanuco_pit_0502"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUEPETUH-44",
+      "front_id": "FRENTE-HUEPETUH-45",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -13297,6 +13122,37 @@
       ]
     },
     {
+      "front_id": "FRENTE-HUANUCO-24",
+      "zone_id": "basin_huanuco",
+      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
+      "biome": "amazonia",
+      "centroid_lon": -75.05361,
+      "centroid_lat": -9.633655,
+      "alert_count": 9,
+      "total_area_ha": 3.17,
+      "new_2026_count": 9,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
+      "nearest_protected_dist_m": 13038.0,
+      "dist_anp_m": null,
+      "dist_ccnn_m": 13038.0,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 38.9,
+      "top_alert_ids": [
+        "huanuco_pit_0478",
+        "huanuco_pit_0501",
+        "huanuco_pit_0495",
+        "huanuco_pit_0506",
+        "huanuco_pit_0502"
+      ]
+    },
+    {
       "front_id": "FRENTE-LAPAMPA-26",
       "zone_id": "basin_lapampa",
       "zone_name": "Madre de Dios — La Pampa / Malinowski (Z.A. Tambopata)",
@@ -13384,7 +13240,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-37",
+      "front_id": "FRENTE-HUEPETUH-38",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -13619,35 +13475,6 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-48",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
-      "centroid_lon": -75.18451,
-      "centroid_lat": -8.358605,
-      "alert_count": 3,
-      "total_area_ha": 2.65,
-      "new_2026_count": 3,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Kokama Unida Ecologica de Curimana (Ashaninka/Kichwa/Kukama Kukamiria/Shipibo-Konibo)",
-      "nearest_protected_dist_m": 4592.4,
-      "dist_anp_m": null,
-      "dist_ccnn_m": 4592.4,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 38.1,
-      "top_alert_ids": [
-        "ucayali_pit_0234",
-        "ucayali_pit_0267",
-        "ucayali_pit_0256"
-      ]
-    },
-    {
       "front_id": "FRENTE-PALCAZU-08",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
@@ -13741,7 +13568,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-50",
+      "front_id": "FRENTE-UCAYALI-49",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -13802,7 +13629,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-51",
+      "front_id": "FRENTE-UCAYALI-50",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -13860,7 +13687,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-52",
+      "front_id": "FRENTE-UCAYALI-51",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -13891,7 +13718,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-53",
+      "front_id": "FRENTE-UCAYALI-52",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -13922,7 +13749,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-54",
+      "front_id": "FRENTE-UCAYALI-53",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -13951,7 +13778,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-28",
+      "front_id": "FRENTE-HUANUCO-26",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -14013,7 +13840,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-55",
+      "front_id": "FRENTE-UCAYALI-54",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -14042,7 +13869,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-56",
+      "front_id": "FRENTE-UCAYALI-55",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -14073,7 +13900,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-30",
+      "front_id": "FRENTE-HUANUCO-28",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -14101,7 +13928,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-55",
+      "front_id": "FRENTE-HUEPETUH-56",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -14130,7 +13957,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-57",
+      "front_id": "FRENTE-UCAYALI-56",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -14160,7 +13987,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-31",
+      "front_id": "FRENTE-HUANUCO-29",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -14189,7 +14016,34 @@
       ]
     },
     {
-      "front_id": "FRENTE-CAMANTI-04",
+      "front_id": "FRENTE-UCAYALI-57",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.18451,
+      "centroid_lat": -8.358605,
+      "alert_count": 1,
+      "total_area_ha": 2.11,
+      "new_2026_count": 1,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Kokama Unida Ecologica de Curimana (Ashaninka/Kichwa/Kukama Kukamiria/Shipibo-Konibo)",
+      "nearest_protected_dist_m": 4592.4,
+      "dist_anp_m": null,
+      "dist_ccnn_m": 4592.4,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 37.2,
+      "top_alert_ids": [
+        "ucayali_pit_0234"
+      ]
+    },
+    {
+      "front_id": "FRENTE-CAMANTI-03",
       "zone_id": "basin_camanti",
       "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
       "biome": "amazonia",
@@ -14216,7 +14070,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-56",
+      "front_id": "FRENTE-HUEPETUH-57",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -14246,7 +14100,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-33",
+      "front_id": "FRENTE-HUANUCO-32",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -14277,7 +14131,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-57",
+      "front_id": "FRENTE-HUEPETUH-58",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -14305,7 +14159,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-34",
+      "front_id": "FRENTE-HUANUCO-33",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -14362,7 +14216,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-53",
+      "front_id": "FRENTE-HUEPETUH-54",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -14533,7 +14387,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-60",
+      "front_id": "FRENTE-HUEPETUH-61",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -14564,6 +14418,35 @@
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
+      "centroid_lon": -75.263195,
+      "centroid_lat": -8.468645,
+      "alert_count": 3,
+      "total_area_ha": 1.85,
+      "new_2026_count": 3,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "ANP Nacional",
+      "nearest_protected_name": "Parque Nacional Cordillera Azul",
+      "nearest_protected_dist_m": 42012.1,
+      "dist_anp_m": 42012.1,
+      "dist_ccnn_m": null,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 36.8,
+      "top_alert_ids": [
+        "ucayali_pit_0482",
+        "ucayali_pit_0480",
+        "ucayali_pit_0479"
+      ]
+    },
+    {
+      "front_id": "FRENTE-UCAYALI-62",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
       "centroid_lon": -75.179975,
       "centroid_lat": -8.281185,
       "alert_count": 1,
@@ -14587,7 +14470,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-41",
+      "front_id": "FRENTE-HUEPETUH-42",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -14614,37 +14497,6 @@
         "huepetuhe_pit_1097",
         "huepetuhe_pit_1070",
         "huepetuhe_pit_1104"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUANUCO-36",
-      "zone_id": "basin_huanuco",
-      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
-      "biome": "amazonia",
-      "centroid_lon": -75.07369,
-      "centroid_lat": -9.52904,
-      "alert_count": 5,
-      "total_area_ha": 1.84,
-      "new_2026_count": 5,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Santa Martha (Kakataibo)",
-      "nearest_protected_dist_m": 17245.5,
-      "dist_anp_m": null,
-      "dist_ccnn_m": 17245.5,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 36.7,
-      "top_alert_ids": [
-        "huanuco_pit_0151",
-        "huanuco_pit_0156",
-        "huanuco_pit_0146",
-        "huanuco_pit_0154",
-        "huanuco_pit_0152"
       ]
     },
     {
@@ -14676,7 +14528,35 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-62",
+      "front_id": "FRENTE-UCAYALI-63",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.240215,
+      "centroid_lat": -8.488915,
+      "alert_count": 2,
+      "total_area_ha": 1.84,
+      "new_2026_count": 2,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "ANP Nacional",
+      "nearest_protected_name": "Parque Nacional Cordillera Azul",
+      "nearest_protected_dist_m": 44388.0,
+      "dist_anp_m": 44388.0,
+      "dist_ccnn_m": null,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 36.7,
+      "top_alert_ids": [
+        "ucayali_pit_0531",
+        "ucayali_pit_0518"
+      ]
+    },
+    {
+      "front_id": "FRENTE-UCAYALI-64",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -14733,7 +14613,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-63",
+      "front_id": "FRENTE-UCAYALI-65",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -14762,7 +14642,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-38",
+      "front_id": "FRENTE-HUANUCO-36",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -14791,7 +14671,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-61",
+      "front_id": "FRENTE-HUEPETUH-62",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -14822,7 +14702,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-64",
+      "front_id": "FRENTE-UCAYALI-66",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -14851,37 +14731,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-65",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
-      "centroid_lon": -75.29337,
-      "centroid_lat": -8.55044,
-      "alert_count": 4,
-      "total_area_ha": 1.74,
-      "new_2026_count": 4,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Kantash (Awajún)",
-      "nearest_protected_dist_m": 17717.2,
-      "dist_anp_m": 37944.3,
-      "dist_ccnn_m": 17717.2,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 36.5,
-      "top_alert_ids": [
-        "ucayali_pit_0693",
-        "ucayali_pit_0677",
-        "ucayali_pit_0669",
-        "ucayali_pit_0684"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUANUCO-41",
+      "front_id": "FRENTE-HUANUCO-39",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -14910,7 +14760,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-62",
+      "front_id": "FRENTE-HUEPETUH-63",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -15000,6 +14850,36 @@
       ]
     },
     {
+      "front_id": "FRENTE-HUANUCO-43",
+      "zone_id": "basin_huanuco",
+      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
+      "biome": "amazonia",
+      "centroid_lon": -75.07369,
+      "centroid_lat": -9.52904,
+      "alert_count": 4,
+      "total_area_ha": 1.62,
+      "new_2026_count": 4,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Santa Martha (Kakataibo)",
+      "nearest_protected_dist_m": 17245.5,
+      "dist_anp_m": null,
+      "dist_ccnn_m": 17245.5,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 36.3,
+      "top_alert_ids": [
+        "huanuco_pit_0151",
+        "huanuco_pit_0156",
+        "huanuco_pit_0146",
+        "huanuco_pit_0152"
+      ]
+    },
+    {
       "front_id": "FRENTE-PARIAMAN-17",
       "zone_id": "basin_pariamanu",
       "zone_name": "Madre de Dios — Pariamanu / Amarakaeri",
@@ -15027,7 +14907,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-66",
+      "front_id": "FRENTE-UCAYALI-67",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -15114,7 +14994,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-67",
+      "front_id": "FRENTE-UCAYALI-68",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -15143,7 +15023,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-68",
+      "front_id": "FRENTE-UCAYALI-69",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -15255,7 +15135,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-67",
+      "front_id": "FRENTE-HUEPETUH-68",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -15369,7 +15249,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-69",
+      "front_id": "FRENTE-UCAYALI-70",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -15487,6 +15367,35 @@
       ]
     },
     {
+      "front_id": "FRENTE-UCAYALI-71",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.29337,
+      "centroid_lat": -8.55044,
+      "alert_count": 3,
+      "total_area_ha": 1.41,
+      "new_2026_count": 3,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Kantash (Awajún)",
+      "nearest_protected_dist_m": 17717.2,
+      "dist_anp_m": 37944.3,
+      "dist_ccnn_m": 17717.2,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 35.8,
+      "top_alert_ids": [
+        "ucayali_pit_0693",
+        "ucayali_pit_0677",
+        "ucayali_pit_0684"
+      ]
+    },
+    {
       "front_id": "FRENTE-HUANUCO-46",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
@@ -15517,7 +15426,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-72",
+      "front_id": "FRENTE-HUEPETUH-73",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -15543,35 +15452,6 @@
         "huepetuhe_pit_1859",
         "huepetuhe_pit_1857",
         "huepetuhe_pit_1840"
-      ]
-    },
-    {
-      "front_id": "FRENTE-UCAYALI-70",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
-      "centroid_lon": -75.29473,
-      "centroid_lat": -8.427285,
-      "alert_count": 3,
-      "total_area_ha": 1.38,
-      "new_2026_count": 3,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "ANP Nacional",
-      "nearest_protected_name": "Parque Nacional Cordillera Azul",
-      "nearest_protected_dist_m": 39141.9,
-      "dist_anp_m": 39141.9,
-      "dist_ccnn_m": null,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 35.8,
-      "top_alert_ids": [
-        "ucayali_pit_0399",
-        "ucayali_pit_0402",
-        "ucayali_pit_0403"
       ]
     },
     {
@@ -15637,7 +15517,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-71",
+      "front_id": "FRENTE-UCAYALI-72",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -15749,7 +15629,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-74",
+      "front_id": "FRENTE-UCAYALI-75",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -15779,7 +15659,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-75",
+      "front_id": "FRENTE-UCAYALI-76",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -15808,7 +15688,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-15",
+      "front_id": "FRENTE-HUEPETUH-16",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -15839,7 +15719,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-76",
+      "front_id": "FRENTE-HUEPETUH-77",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -15868,7 +15748,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-76",
+      "front_id": "FRENTE-UCAYALI-77",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -15895,37 +15775,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-26",
-      "zone_id": "basin_palcazu",
-      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
-      "biome": "amazonia",
-      "centroid_lon": -75.072,
-      "centroid_lat": -10.064135,
-      "alert_count": 4,
-      "total_area_ha": 1.17,
-      "new_2026_count": 4,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "San José de Santarani (Ashaninka)",
-      "nearest_protected_dist_m": 2964.0,
-      "dist_anp_m": 7419.1,
-      "dist_ccnn_m": 2964.0,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 35.3,
-      "top_alert_ids": [
-        "palcazu_pit_0104",
-        "palcazu_pit_0100",
-        "palcazu_pit_0096",
-        "palcazu_pit_0098"
-      ]
-    },
-    {
-      "front_id": "FRENTE-UCAYALI-77",
+      "front_id": "FRENTE-UCAYALI-78",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -15952,7 +15802,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-78",
+      "front_id": "FRENTE-HUEPETUH-79",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -16008,7 +15858,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-66",
+      "front_id": "FRENTE-HUEPETUH-67",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -16035,7 +15885,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-48",
+      "front_id": "FRENTE-HUANUCO-49",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -16064,7 +15914,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-79",
+      "front_id": "FRENTE-HUEPETUH-80",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -16093,7 +15943,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-50",
+      "front_id": "FRENTE-HUANUCO-51",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -16120,7 +15970,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-78",
+      "front_id": "FRENTE-UCAYALI-79",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -16155,13 +16005,13 @@
       "biome": "amazonia",
       "centroid_lon": -70.569946,
       "centroid_lat": -13.004293,
-      "alert_count": 297,
-      "total_area_ha": 196.82,
-      "new_2026_count": 24,
-      "new_2026_pct": 8.1,
+      "alert_count": 277,
+      "total_area_ha": 188.94,
+      "new_2026_count": 23,
+      "new_2026_pct": 8.3,
       "dredge_count": 1,
-      "no_reinfo_pct": 39.7,
-      "extinguished_or_no_cadastre_pct": 16.5,
+      "no_reinfo_pct": 39.4,
+      "extinguished_or_no_cadastre_pct": 17.7,
       "border_threat": "ZONA_EXTERNA",
       "nearest_protected_type": "Comunidad Nativa",
       "nearest_protected_name": "Barranco Chico (Harakbut)",
@@ -16328,7 +16178,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-79",
+      "front_id": "FRENTE-UCAYALI-80",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -16356,7 +16206,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-52",
+      "front_id": "FRENTE-HUANUCO-53",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -16440,7 +16290,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-80",
+      "front_id": "FRENTE-UCAYALI-81",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -16467,7 +16317,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-81",
+      "front_id": "FRENTE-UCAYALI-82",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -16551,7 +16401,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-53",
+      "front_id": "FRENTE-HUANUCO-54",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -16642,7 +16492,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-73",
+      "front_id": "FRENTE-HUEPETUH-74",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -16670,7 +16520,36 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-54",
+      "front_id": "FRENTE-PALCAZU-29",
+      "zone_id": "basin_palcazu",
+      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
+      "biome": "amazonia",
+      "centroid_lon": -75.072,
+      "centroid_lat": -10.064135,
+      "alert_count": 3,
+      "total_area_ha": 0.96,
+      "new_2026_count": 3,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "San José de Santarani (Ashaninka)",
+      "nearest_protected_dist_m": 2964.0,
+      "dist_anp_m": 7419.1,
+      "dist_ccnn_m": 2964.0,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 34.7,
+      "top_alert_ids": [
+        "palcazu_pit_0104",
+        "palcazu_pit_0100",
+        "palcazu_pit_0098"
+      ]
+    },
+    {
+      "front_id": "FRENTE-HUANUCO-55",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -16727,7 +16606,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-82",
+      "front_id": "FRENTE-UCAYALI-83",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -16780,6 +16659,34 @@
       "top_alert_ids": [
         "huepetuhe_pit_1858",
         "huepetuhe_pit_1831"
+      ]
+    },
+    {
+      "front_id": "FRENTE-UCAYALI-84",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.294185,
+      "centroid_lat": -8.42615,
+      "alert_count": 2,
+      "total_area_ha": 0.91,
+      "new_2026_count": 2,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "ANP Nacional",
+      "nearest_protected_name": "Parque Nacional Cordillera Azul",
+      "nearest_protected_dist_m": 39141.9,
+      "dist_anp_m": 39141.9,
+      "dist_ccnn_m": null,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 34.6,
+      "top_alert_ids": [
+        "ucayali_pit_0399",
+        "ucayali_pit_0403"
       ]
     },
     {
@@ -16842,7 +16749,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-36",
+      "front_id": "FRENTE-PALCAZU-34",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -16870,35 +16777,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-83",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
-      "centroid_lon": -75.284355,
-      "centroid_lat": -8.524705,
-      "alert_count": 2,
-      "total_area_ha": 0.9,
-      "new_2026_count": 2,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "ANP Nacional",
-      "nearest_protected_name": "Parque Nacional Cordillera Azul",
-      "nearest_protected_dist_m": 39466.3,
-      "dist_anp_m": 39466.3,
-      "dist_ccnn_m": null,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 34.5,
-      "top_alert_ids": [
-        "ucayali_pit_0622",
-        "ucayali_pit_0618"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUANUCO-55",
+      "front_id": "FRENTE-HUANUCO-56",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -16982,7 +16861,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-84",
+      "front_id": "FRENTE-UCAYALI-85",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -17011,7 +16890,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-85",
+      "front_id": "FRENTE-UCAYALI-86",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -17066,36 +16945,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-87",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
-      "centroid_lon": -75.290405,
-      "centroid_lat": -8.477715,
-      "alert_count": 3,
-      "total_area_ha": 0.88,
-      "new_2026_count": 3,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "ANP Nacional",
-      "nearest_protected_name": "Parque Nacional Cordillera Azul",
-      "nearest_protected_dist_m": 39153.7,
-      "dist_anp_m": 39153.7,
-      "dist_ccnn_m": null,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 34.5,
-      "top_alert_ids": [
-        "ucayali_pit_0501",
-        "ucayali_pit_0499",
-        "ucayali_pit_0503"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUANUCO-56",
+      "front_id": "FRENTE-HUANUCO-57",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -17124,7 +16974,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-38",
+      "front_id": "FRENTE-PALCAZU-36",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -17180,7 +17030,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-57",
+      "front_id": "FRENTE-HUANUCO-58",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -17209,7 +17059,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-58",
+      "front_id": "FRENTE-HUANUCO-59",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -17404,7 +17254,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-59",
+      "front_id": "FRENTE-HUANUCO-60",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -17432,7 +17282,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-42",
+      "front_id": "FRENTE-PALCAZU-40",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -17459,7 +17309,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-43",
+      "front_id": "FRENTE-PALCAZU-41",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -17567,7 +17417,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-96",
+      "front_id": "FRENTE-HUEPETUH-97",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -17787,7 +17637,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-47",
+      "front_id": "FRENTE-PALCAZU-44",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -17843,7 +17693,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-62",
+      "front_id": "FRENTE-HUANUCO-63",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -17870,7 +17720,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-97",
+      "front_id": "FRENTE-HUEPETUH-98",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -17925,7 +17775,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-64",
+      "front_id": "FRENTE-HUANUCO-65",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -17953,7 +17803,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-49",
+      "front_id": "FRENTE-PALCAZU-47",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -17982,7 +17832,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-50",
+      "front_id": "FRENTE-PALCAZU-48",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -18065,31 +17915,30 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-52",
-      "zone_id": "basin_palcazu",
-      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
+      "front_id": "FRENTE-UCAYALI-102",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
-      "centroid_lon": -75.06738,
-      "centroid_lat": -9.99273,
-      "alert_count": 2,
+      "centroid_lon": -75.284355,
+      "centroid_lat": -8.524705,
+      "alert_count": 1,
       "total_area_ha": 0.6,
-      "new_2026_count": 2,
+      "new_2026_count": 1,
       "new_2026_pct": 100.0,
       "dredge_count": 0,
       "no_reinfo_pct": 100.0,
       "extinguished_or_no_cadastre_pct": 100.0,
       "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Cahuapanas (Ashaninka)",
-      "nearest_protected_dist_m": 4292.7,
-      "dist_anp_m": 9966.6,
-      "dist_ccnn_m": 4292.7,
+      "nearest_protected_type": "ANP Nacional",
+      "nearest_protected_name": "Parque Nacional Cordillera Azul",
+      "nearest_protected_dist_m": 39478.5,
+      "dist_anp_m": 39478.5,
+      "dist_ccnn_m": null,
       "dist_piaci_m": null,
       "dist_patrimonio_m": null,
       "urgency_score": 33.6,
       "top_alert_ids": [
-        "palcazu_pit_0048",
-        "palcazu_pit_0047"
+        "ucayali_pit_0622"
       ]
     },
     {
@@ -18121,7 +17970,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-98",
+      "front_id": "FRENTE-HUEPETUH-99",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -18148,7 +17997,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-102",
+      "front_id": "FRENTE-UCAYALI-103",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -18176,7 +18025,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-65",
+      "front_id": "FRENTE-HUANUCO-66",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -18317,7 +18166,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-57",
+      "front_id": "FRENTE-PALCAZU-53",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -18344,7 +18193,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-104",
+      "front_id": "FRENTE-UCAYALI-105",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -18371,7 +18220,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-60",
+      "front_id": "FRENTE-PALCAZU-56",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -18425,7 +18274,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-101",
+      "front_id": "FRENTE-HUEPETUH-102",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -18452,7 +18301,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-105",
+      "front_id": "FRENTE-UCAYALI-106",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -18479,7 +18328,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-67",
+      "front_id": "FRENTE-PALCAZU-61",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -18506,7 +18355,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-68",
+      "front_id": "FRENTE-HUANUCO-69",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -18534,7 +18383,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-104",
+      "front_id": "FRENTE-HUEPETUH-105",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -18588,7 +18437,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-70",
+      "front_id": "FRENTE-HUANUCO-71",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -18615,7 +18464,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-106",
+      "front_id": "FRENTE-UCAYALI-107",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -18643,7 +18492,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-12",
+      "front_id": "FRENTE-HUEPETUH-13",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -18674,7 +18523,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-107",
+      "front_id": "FRENTE-UCAYALI-108",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -18701,7 +18550,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-72",
+      "front_id": "FRENTE-PALCAZU-66",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -18728,7 +18577,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-105",
+      "front_id": "FRENTE-HUEPETUH-106",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -18755,7 +18604,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-69",
+      "front_id": "FRENTE-HUEPETUH-70",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -18785,7 +18634,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-72",
+      "front_id": "FRENTE-HUANUCO-73",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -18839,7 +18688,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-108",
+      "front_id": "FRENTE-UCAYALI-109",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -18866,7 +18715,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-73",
+      "front_id": "FRENTE-HUANUCO-74",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -18893,7 +18742,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-110",
+      "front_id": "FRENTE-HUEPETUH-111",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -18920,7 +18769,34 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-109",
+      "front_id": "FRENTE-PALCAZU-73",
+      "zone_id": "basin_palcazu",
+      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
+      "biome": "amazonia",
+      "centroid_lon": -75.165375,
+      "centroid_lat": -10.264115,
+      "alert_count": 1,
+      "total_area_ha": 0.39,
+      "new_2026_count": 1,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Shiringamazu (Yanesha)",
+      "nearest_protected_dist_m": 2046.9,
+      "dist_anp_m": 4313.3,
+      "dist_ccnn_m": 2046.9,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 32.8,
+      "top_alert_ids": [
+        "palcazu_pit_0261"
+      ]
+    },
+    {
+      "front_id": "FRENTE-UCAYALI-110",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -18947,7 +18823,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-111",
+      "front_id": "FRENTE-HUEPETUH-112",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -18974,7 +18850,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-110",
+      "front_id": "FRENTE-UCAYALI-111",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -19028,7 +18904,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-74",
+      "front_id": "FRENTE-HUANUCO-75",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -19055,7 +18931,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-75",
+      "front_id": "FRENTE-HUANUCO-76",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -19082,7 +18958,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-83",
+      "front_id": "FRENTE-PALCAZU-78",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -19109,7 +18985,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-76",
+      "front_id": "FRENTE-HUANUCO-77",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -19136,7 +19012,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-85",
+      "front_id": "FRENTE-PALCAZU-81",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -19163,7 +19039,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-112",
+      "front_id": "FRENTE-HUEPETUH-113",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -19217,7 +19093,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-77",
+      "front_id": "FRENTE-HUANUCO-78",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -19244,7 +19120,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-115",
+      "front_id": "FRENTE-HUEPETUH-116",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -19271,7 +19147,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-116",
+      "front_id": "FRENTE-HUEPETUH-117",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -19298,7 +19174,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-112",
+      "front_id": "FRENTE-UCAYALI-113",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -19325,7 +19201,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-79",
+      "front_id": "FRENTE-HUANUCO-80",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -19352,7 +19228,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-82",
+      "front_id": "FRENTE-HUANUCO-83",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -19379,7 +19255,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CAMANTI-15",
+      "front_id": "FRENTE-CAMANTI-14",
       "zone_id": "basin_camanti",
       "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
       "biome": "amazonia",
@@ -19406,7 +19282,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-83",
+      "front_id": "FRENTE-HUANUCO-84",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -19433,7 +19309,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-84",
+      "front_id": "FRENTE-HUANUCO-85",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -19487,7 +19363,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-92",
+      "front_id": "FRENTE-PALCAZU-88",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -19514,7 +19390,61 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-18",
+      "front_id": "FRENTE-PALCAZU-89",
+      "zone_id": "basin_palcazu",
+      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
+      "biome": "amazonia",
+      "centroid_lon": -75.06642,
+      "centroid_lat": -9.993,
+      "alert_count": 1,
+      "total_area_ha": 0.31,
+      "new_2026_count": 1,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Cahuapanas (Ashaninka)",
+      "nearest_protected_dist_m": 4292.7,
+      "dist_anp_m": 10054.1,
+      "dist_ccnn_m": 4292.7,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 32.5,
+      "top_alert_ids": [
+        "palcazu_pit_0048"
+      ]
+    },
+    {
+      "front_id": "FRENTE-UCAYALI-114",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.17652,
+      "centroid_lat": -8.36897,
+      "alert_count": 1,
+      "total_area_ha": 0.31,
+      "new_2026_count": 1,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Kokama Unida Ecologica de Curimana (Ashaninka/Kichwa/Kukama Kukamiria/Shipibo-Konibo)",
+      "nearest_protected_dist_m": 5666.2,
+      "dist_anp_m": null,
+      "dist_ccnn_m": 5666.2,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 32.5,
+      "top_alert_ids": [
+        "ucayali_pit_0267"
+      ]
+    },
+    {
+      "front_id": "FRENTE-HUEPETUH-19",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -19545,7 +19475,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-85",
+      "front_id": "FRENTE-HUANUCO-86",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -19572,7 +19502,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-86",
+      "front_id": "FRENTE-HUANUCO-87",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -19599,34 +19529,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-87",
-      "zone_id": "basin_huanuco",
-      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
-      "biome": "amazonia",
-      "centroid_lon": -75.007445,
-      "centroid_lat": -9.561385,
-      "alert_count": 1,
-      "total_area_ha": 0.3,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Nuevo Unidos de Tahuantinsuyo (Ashaninka)",
-      "nearest_protected_dist_m": 10086.2,
-      "dist_anp_m": null,
-      "dist_ccnn_m": 10086.2,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": 14294.6,
-      "urgency_score": 32.4,
-      "top_alert_ids": [
-        "huanuco_pit_0257"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUEPETUH-117",
+      "front_id": "FRENTE-HUEPETUH-118",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -19653,7 +19556,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-98",
+      "front_id": "FRENTE-PALCAZU-95",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -19680,7 +19583,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-113",
+      "front_id": "FRENTE-UCAYALI-115",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -19707,7 +19610,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-114",
+      "front_id": "FRENTE-UCAYALI-116",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -19734,7 +19637,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-119",
+      "front_id": "FRENTE-HUEPETUH-120",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -19788,7 +19691,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-120",
+      "front_id": "FRENTE-HUEPETUH-121",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -19869,7 +19772,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-115",
+      "front_id": "FRENTE-UCAYALI-117",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -19896,7 +19799,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-116",
+      "front_id": "FRENTE-UCAYALI-118",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -20008,7 +19911,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-123",
+      "front_id": "FRENTE-HUEPETUH-124",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -20116,7 +20019,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-117",
+      "front_id": "FRENTE-UCAYALI-119",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -20143,7 +20046,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-118",
+      "front_id": "FRENTE-UCAYALI-120",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -20197,33 +20100,6 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-124",
-      "zone_id": "basin_huepetuhe",
-      "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
-      "biome": "amazonia",
-      "centroid_lon": -70.4183,
-      "centroid_lat": -12.903425,
-      "alert_count": 1,
-      "total_area_ha": 0.25,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Barranco Chico (Harakbut)",
-      "nearest_protected_dist_m": 6619.9,
-      "dist_anp_m": 21019.6,
-      "dist_ccnn_m": 6619.9,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 32.2,
-      "top_alert_ids": [
-        "huepetuhe_pit_1195"
-      ]
-    },
-    {
       "front_id": "FRENTE-LAPAMPA-70",
       "zone_id": "basin_lapampa",
       "zone_name": "Madre de Dios — La Pampa / Malinowski (Z.A. Tambopata)",
@@ -20251,7 +20127,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-111",
+      "front_id": "FRENTE-PALCAZU-110",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -20278,7 +20154,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-119",
+      "front_id": "FRENTE-UCAYALI-121",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -20305,7 +20181,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-120",
+      "front_id": "FRENTE-UCAYALI-122",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -20332,7 +20208,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-121",
+      "front_id": "FRENTE-UCAYALI-123",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -20413,7 +20289,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-122",
+      "front_id": "FRENTE-UCAYALI-124",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -20440,7 +20316,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-123",
+      "front_id": "FRENTE-UCAYALI-125",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -20495,33 +20371,6 @@
     },
     {
       "front_id": "FRENTE-HUANUCO-96",
-      "zone_id": "basin_huanuco",
-      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
-      "biome": "amazonia",
-      "centroid_lon": -75.069685,
-      "centroid_lat": -9.560205,
-      "alert_count": 1,
-      "total_area_ha": 0.22,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Puerto Nuevo (Kakataibo)",
-      "nearest_protected_dist_m": 29880.6,
-      "dist_anp_m": null,
-      "dist_ccnn_m": 29880.6,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 32.1,
-      "top_alert_ids": [
-        "huanuco_pit_0253"
-      ]
-    },
-    {
-      "front_id": "FRENTE-HUANUCO-97",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -20629,7 +20478,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-124",
+      "front_id": "FRENTE-UCAYALI-126",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -20656,7 +20505,34 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-125",
+      "front_id": "FRENTE-UCAYALI-127",
+      "zone_id": "basin_ucayali",
+      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
+      "biome": "amazonia",
+      "centroid_lon": -75.28982,
+      "centroid_lat": -8.48115,
+      "alert_count": 1,
+      "total_area_ha": 0.22,
+      "new_2026_count": 1,
+      "new_2026_pct": 100.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 100.0,
+      "extinguished_or_no_cadastre_pct": 100.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "ANP Nacional",
+      "nearest_protected_name": "Parque Nacional Cordillera Azul",
+      "nearest_protected_dist_m": 39199.1,
+      "dist_anp_m": 39199.1,
+      "dist_ccnn_m": null,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 32.1,
+      "top_alert_ids": [
+        "ucayali_pit_0503"
+      ]
+    },
+    {
+      "front_id": "FRENTE-UCAYALI-128",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -20680,33 +20556,6 @@
       "urgency_score": 32.1,
       "top_alert_ids": [
         "ucayali_pit_0645"
-      ]
-    },
-    {
-      "front_id": "FRENTE-UCAYALI-126",
-      "zone_id": "basin_ucayali",
-      "zone_name": "Ucayali — Río Aguaytía / Curimaná",
-      "biome": "amazonia",
-      "centroid_lon": -75.14641,
-      "centroid_lat": -8.36563,
-      "alert_count": 1,
-      "total_area_ha": 0.22,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Kokama Unida Ecologica de Curimana (Ashaninka/Kichwa/Kukama Kukamiria/Shipibo-Konibo)",
-      "nearest_protected_dist_m": 5902.6,
-      "dist_anp_m": null,
-      "dist_ccnn_m": 5902.6,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 32.1,
-      "top_alert_ids": [
-        "ucayali_pit_0254"
       ]
     },
     {
@@ -20737,7 +20586,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-99",
+      "front_id": "FRENTE-HUANUCO-98",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -20791,7 +20640,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-101",
+      "front_id": "FRENTE-HUANUCO-100",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -20818,7 +20667,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUANUCO-102",
+      "front_id": "FRENTE-HUANUCO-101",
       "zone_id": "basin_huanuco",
       "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
       "biome": "amazonia",
@@ -20845,7 +20694,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-PALCAZU-128",
+      "front_id": "FRENTE-PALCAZU-125",
       "zone_id": "basin_palcazu",
       "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
       "biome": "amazonia",
@@ -20869,33 +20718,6 @@
       "urgency_score": 32.0,
       "top_alert_ids": [
         "palcazu_pit_0088"
-      ]
-    },
-    {
-      "front_id": "FRENTE-PALCAZU-129",
-      "zone_id": "basin_palcazu",
-      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
-      "biome": "amazonia",
-      "centroid_lon": -75.337285,
-      "centroid_lat": -10.09355,
-      "alert_count": 1,
-      "total_area_ha": 0.2,
-      "new_2026_count": 1,
-      "new_2026_pct": 100.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 100.0,
-      "extinguished_or_no_cadastre_pct": 100.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Alto Lagarto (Yanesha)",
-      "nearest_protected_dist_m": 6472.8,
-      "dist_anp_m": 7951.4,
-      "dist_ccnn_m": 6472.8,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 32.0,
-      "top_alert_ids": [
-        "palcazu_pit_0124"
       ]
     },
     {
@@ -20926,7 +20748,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-UCAYALI-127",
+      "front_id": "FRENTE-UCAYALI-129",
       "zone_id": "basin_ucayali",
       "zone_name": "Ucayali — Río Aguaytía / Curimaná",
       "biome": "amazonia",
@@ -20980,7 +20802,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CAMANTI-16",
+      "front_id": "FRENTE-CAMANTI-15",
       "zone_id": "basin_camanti",
       "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
       "biome": "amazonia",
@@ -21121,7 +20943,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-29",
+      "front_id": "FRENTE-HUEPETUH-30",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -21148,7 +20970,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-54",
+      "front_id": "FRENTE-HUEPETUH-55",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -21178,7 +21000,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-50",
+      "front_id": "FRENTE-HUEPETUH-51",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -21332,7 +21154,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-25",
+      "front_id": "FRENTE-HUEPETUH-26",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -21359,7 +21181,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-43",
+      "front_id": "FRENTE-HUEPETUH-44",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -21421,7 +21243,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-49",
+      "front_id": "FRENTE-HUEPETUH-50",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -21514,7 +21336,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-59",
+      "front_id": "FRENTE-HUEPETUH-60",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -21844,7 +21666,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-46",
+      "front_id": "FRENTE-HUEPETUH-47",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -22549,7 +22371,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-75",
+      "front_id": "FRENTE-HUEPETUH-76",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -22608,7 +22430,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-19",
+      "front_id": "FRENTE-HUEPETUH-20",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -22754,7 +22576,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-58",
+      "front_id": "FRENTE-HUEPETUH-59",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -23207,7 +23029,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-107",
+      "front_id": "FRENTE-HUEPETUH-108",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -23709,7 +23531,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-80",
+      "front_id": "FRENTE-HUEPETUH-81",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -24544,7 +24366,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-122",
+      "front_id": "FRENTE-HUEPETUH-123",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -24707,7 +24529,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-95",
+      "front_id": "FRENTE-HUEPETUH-96",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -27415,7 +27237,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CAMANTI-17",
+      "front_id": "FRENTE-CAMANTI-16",
       "zone_id": "basin_camanti",
       "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
       "biome": "amazonia",
@@ -27442,7 +27264,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CAMANTI-18",
+      "front_id": "FRENTE-CAMANTI-17",
       "zone_id": "basin_camanti",
       "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
       "biome": "amazonia",
@@ -27469,7 +27291,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CAMANTI-19",
+      "front_id": "FRENTE-CAMANTI-18",
       "zone_id": "basin_camanti",
       "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
       "biome": "amazonia",
@@ -27634,7 +27456,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-35",
+      "front_id": "FRENTE-HUEPETUH-36",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -27726,36 +27548,6 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-81",
-      "zone_id": "basin_huepetuhe",
-      "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
-      "biome": "amazonia",
-      "centroid_lon": -70.510883,
-      "centroid_lat": -13.050525,
-      "alert_count": 4,
-      "total_area_ha": 1.07,
-      "new_2026_count": 0,
-      "new_2026_pct": 0.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 50.0,
-      "extinguished_or_no_cadastre_pct": 0.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "Comunidad Nativa",
-      "nearest_protected_name": "Barranco Chico (Harakbut)",
-      "nearest_protected_dist_m": 12331.7,
-      "dist_anp_m": 19768.9,
-      "dist_ccnn_m": 12331.7,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 14.0,
-      "top_alert_ids": [
-        "huepetuhe_pit_2026",
-        "huepetuhe_pit_2031",
-        "huepetuhe_pit_1998",
-        "huepetuhe_pit_2002"
-      ]
-    },
-    {
       "front_id": "FRENTE-CHALA-10",
       "zone_id": "arid_chala",
       "zone_name": "Arequipa / Ayacucho — Chala / Relave / Calpa",
@@ -27815,7 +27607,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-45",
+      "front_id": "FRENTE-HUEPETUH-46",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -27870,7 +27662,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-47",
+      "front_id": "FRENTE-HUEPETUH-48",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -28045,6 +27837,35 @@
       ]
     },
     {
+      "front_id": "FRENTE-HUEPETUH-94",
+      "zone_id": "basin_huepetuhe",
+      "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
+      "biome": "amazonia",
+      "centroid_lon": -70.50529,
+      "centroid_lat": -13.040255,
+      "alert_count": 3,
+      "total_area_ha": 0.81,
+      "new_2026_count": 0,
+      "new_2026_pct": 0.0,
+      "dredge_count": 0,
+      "no_reinfo_pct": 33.3,
+      "extinguished_or_no_cadastre_pct": 0.0,
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected_type": "Comunidad Nativa",
+      "nearest_protected_name": "Barranco Chico (Harakbut)",
+      "nearest_protected_dist_m": 12331.7,
+      "dist_anp_m": 19811.6,
+      "dist_ccnn_m": 12331.7,
+      "dist_piaci_m": null,
+      "dist_patrimonio_m": null,
+      "urgency_score": 11.3,
+      "top_alert_ids": [
+        "huepetuhe_pit_2026",
+        "huepetuhe_pit_1998",
+        "huepetuhe_pit_2002"
+      ]
+    },
+    {
       "front_id": "FRENTE-ANANEA-03",
       "zone_id": "arid_ananea",
       "zone_name": "Puno — Ananea / La Rinconada (Puna Altiplánica)",
@@ -28073,7 +27894,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-CAMANTI-05",
+      "front_id": "FRENTE-CAMANTI-04",
       "zone_id": "basin_camanti",
       "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
       "biome": "amazonia",
@@ -28127,7 +27948,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-77",
+      "front_id": "FRENTE-HUEPETUH-78",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -28405,7 +28226,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-102",
+      "front_id": "FRENTE-HUEPETUH-103",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -28568,7 +28389,7 @@
       ]
     },
     {
-      "front_id": "FRENTE-HUEPETUH-121",
+      "front_id": "FRENTE-HUEPETUH-122",
       "zone_id": "basin_huepetuhe",
       "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
       "biome": "amazonia",
@@ -28646,33 +28467,6 @@
       "urgency_score": 5.2,
       "top_alert_ids": [
         "pariamanu_pit_0054"
-      ]
-    },
-    {
-      "front_id": "FRENTE-CAMANTI-20",
-      "zone_id": "basin_camanti",
-      "zone_name": "Cusco / Puno — Camanti / San Gabán (Inambari)",
-      "biome": "amazonia",
-      "centroid_lon": -70.84122,
-      "centroid_lat": -13.186515,
-      "alert_count": 1,
-      "total_area_ha": 0.23,
-      "new_2026_count": 0,
-      "new_2026_pct": 0.0,
-      "dredge_count": 0,
-      "no_reinfo_pct": 0.0,
-      "extinguished_or_no_cadastre_pct": 0.0,
-      "border_threat": "ZONA_EXTERNA",
-      "nearest_protected_type": "ANP Nacional",
-      "nearest_protected_name": "Reserva Comunal Amarakaeri",
-      "nearest_protected_dist_m": 10559.9,
-      "dist_anp_m": 10559.9,
-      "dist_ccnn_m": null,
-      "dist_piaci_m": null,
-      "dist_patrimonio_m": null,
-      "urgency_score": 5.1,
-      "top_alert_ids": [
-        "camanti_pit_0049"
       ]
     },
     {

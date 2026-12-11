@@ -326,3 +326,96 @@ def test_fusion_classifier_and_quarterly_helper():
     assert probs is not None and len(probs) == 2
     assert probs[0] > 0.70, f"Mina sintética debe puntuar alto, got {probs[0]}"
     assert probs[1] < 0.30, f"Chacra sintética debe puntuar bajo, got {probs[1]}"
+
+
+def test_v22_tighter_slope_18_and_meander_40m_buffer(tmp_path: Path):
+    from src.validation_summary import build_validation_summary, recalibrate_published_alerts
+
+    # 1. Amazonia 19° steep piedmont slope must now be rejected (<18° cutoff in v2.2)
+    base_vv = np.full((3, 64, 64), 0.16, dtype=np.float32)
+    base_vh = np.full((3, 64, 64), 0.05, dtype=np.float32)
+    curr_vv = base_vv.copy()
+    curr_vh = base_vh.copy()
+    curr_vh[:, 6:14, 6:14] = 0.014    # 19° piedmont slope -> rejected
+    curr_vh[:, 6:14, 24:32] = 0.014   # 3 px (30 m) from JRC river -> rejected by 40 m meander buffer
+    curr_vh[:, 44:54, 44:54] = 0.014  # flat inland pit -> kept
+
+    slope = np.full((64, 64), 5.0, dtype=np.float32)
+    slope[6:14, 6:14] = 19.0
+    jrc_occ = np.zeros((64, 64), dtype=np.uint8)
+    jrc_occ[6:14, 19:22] = 50  # river edge at col 21 -> cols 22..25 are within 40 m (4 px)
+
+    _, pit_mask, _ = detect_window(base_vv, base_vh, curr_vv, curr_vh, jrc_occ=jrc_occ, slope_deg=slope)
+    assert pit_mask[10, 10] == 0.0, "Ladera de 19° en selva alta debe rechazarse (corte v2.2 = 18°)"
+    assert pit_mask[10, 24] == 0.0, "Margen a 30 m de cauce JRC debe rechazarse (buffer v2.2 = 40 m)"
+    assert pit_mask[49, 49] == 1.0, "Poza plana tierra adentro debe detectarse"
+
+    # 2. Recalibration + validation summary on synthetic GeoJSON
+    gj = tmp_path / "alerts.geojson"
+    fc = {
+        "type": "FeatureCollection",
+        "metadata": {"total_alerts": 3},
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {
+                    "id": "steep_1",
+                    "zone_id": "basin_camanti",
+                    "biome": "amazonia",
+                    "alert_type": "poza_o_tala_persistente",
+                    "slope_deg": 20.5,
+                    "dist_to_river_m": 500.0,
+                    "area_ha": 0.5,
+                    "lat": -13.1,
+                    "lon": -70.8,
+                },
+                "geometry": {"type": "Point", "coordinates": [-70.8, -13.1]},
+            },
+            {
+                "type": "Feature",
+                "properties": {
+                    "id": "meander_1",
+                    "zone_id": "basin_lapampa",
+                    "biome": "amazonia",
+                    "alert_type": "poza_o_tala_persistente",
+                    "slope_deg": 3.0,
+                    "dist_to_river_m": 30.0,
+                    "s2_bsi": 0.01,
+                    "fusion_mining_prob": 0.2,
+                    "pre_triage_class": "CAMBIO_COBERTURA_POR_VERIFICAR",
+                    "area_ha": 0.4,
+                    "lat": -12.9,
+                    "lon": -70.0,
+                },
+                "geometry": {"type": "Point", "coordinates": [-70.0, -12.9]},
+            },
+            {
+                "type": "Feature",
+                "properties": {
+                    "id": "mine_1",
+                    "zone_id": "basin_lapampa",
+                    "biome": "amazonia",
+                    "alert_type": "poza_o_tala_persistente",
+                    "slope_deg": 4.0,
+                    "dist_to_river_m": 800.0,
+                    "confidence_score": 85,
+                    "pre_triage_class": "MINERIA_ALUVIAL_CANDIDATA",
+                    "area_ha": 1.2,
+                    "lat": -12.95,
+                    "lon": -69.95,
+                },
+                "geometry": {"type": "Point", "coordinates": [-69.95, -12.95]},
+            },
+        ],
+    }
+    gj.write_text(json.dumps(fc), encoding="utf-8")
+    rec = recalibrate_published_alerts(gj)
+    assert rec["before_count"] == 3 and rec["after_count"] == 2
+    assert rec["removed_steep_this_run"] == 1 and rec["retagged_meander_this_run"] == 1
+
+    out_val = tmp_path / "validation_summary.json"
+    val = build_validation_summary(gj, out_path=out_val)
+    assert out_val.exists()
+    assert val["total_alerts"] == 2
+    assert val["physical_filters"]["slope_max_deg_amazonia"] == 18.0
+    assert len(val["biome_profiles"]) == 4

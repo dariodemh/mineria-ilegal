@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-12-11T16:12:36.299058+00:00",
+  "version": "2.2",
+  "total_alerts": 7356,
+  "total_area_ha": 8364.5,
+  "physical_filters": {
+    "slope_max_deg_amazonia": 18.0,
+    "slope_max_deg_arid": 30.0,
+    "river_meander_buffer_m": 40,
+    "removed_steep_layover_alerts": 116,
+    "retagged_meander_alerts": 9
+  },
+  "benchmarks": {
+    "amazonia_pilot": {
+      "label": "Amazonía — Control Panguana / Yuyapichis",
+      "n_points": 10,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "counts": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5
+      },
+      "passed_gate": true
+    },
+    "arid_andean": {
+      "label": "Andes y Costa — Ananea / Secocha / Chala / Nasca",
+      "n_points": 12,
+      "recall": 0.8333,
+      "false_positive_rate": 0.1667,
+      "counts": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 1,
+        "tn": 5
+      },
+      "passed_gate": false
+    }
+  },
+  "fusion_loso_cv": {
+    "model": "SWIR+NIR+RGB+SAR+DEM+CNN Multimodal Fusion MLP (32-16-1)",
+    "training_samples": 2307,
+    "pos_samples": 564,
+    "neg_samples": 1743,
+    "metrics": {
+      "loso_cv_precision": 0.9841,
+      "loso_cv_recall": 0.9876,
+      "loso_cv_f1": 0.9858,
+      "per_basin_acc": {
+        "basin_camanti": 1.0,
+        "basin_huanuco": 1.0,
+        "basin_huepetuhe": 0.9851,
+        "basin_lapampa": 0.9862,
+        "basin_pariamanu": 1.0
+      }
+    }
+  },
+  "biome_profiles": [
+    {
+      "id": "selva_baja",
+      "name": "Selva baja aluvial",
+      "zones_hint": "Madre de Dios (La Pampa, Huepetuhe, Pariamanu), Huánuco, Ucayali, Nanay, Tigre",
+      "reliability_tier": "Alta en tajos ≥ 0.3 ha",
+      "stats": {
+        "alerts": 5601,
+        "area_ha": 6934.1,
+        "high_conf": 1409,
+        "med_conf": 388,
+        "low_conf": 3804,
+        "tagged_probable_noise": 3231,
+        "median_conf": 32.0
+      },
+      "honest_note": "Mayor respaldo cuantitativo (fusión SWIR+SAR+DEM+CNN validada por validación cruzada entre cuencas). Riesgo residual: erosión rápida de meandros fluviales y chacras recién quemadas; mitigado con buffer JRC de 40 m y verificación visual en la cortina."
+    },
+    {
+      "id": "selva_alta",
+      "name": "Selva alta y piedemonte escarpado",
+      "zones_hint": "Camanti, Palcazú, Condorcanqui, Santiago",
+      "reliability_tier": "Media (requiere inspección visual)",
+      "stats": {
+        "alerts": 459,
+        "area_ha": 330.94,
+        "high_conf": 35,
+        "med_conf": 54,
+        "low_conf": 370,
+        "tagged_probable_noise": 176,
+        "median_conf": 25.0
+      },
+      "honest_note": "La auditoría a 3 m detectó falsos positivos por layover radar y deslizamientos en quebradas > 18°. En v2.2 endurecimos el corte DEM de 24° a 18° (eliminando alertas de ladera) y ampliamos el buffer fluvial a 40 m."
+    },
+    {
+      "id": "andes_costa",
+      "name": "Andes y costa árida",
+      "zones_hint": "Ananea, Pataz, Huamachuco, Algamarca, Suyo, Secocha, Chala, Nasca",
+      "reliability_tier": "Media-alta en relaveras / plantas",
+      "stats": {
+        "alerts": 1276,
+        "area_ha": 1098.64,
+        "high_conf": 739,
+        "med_conf": 529,
+        "low_conf": 8,
+        "tagged_probable_noise": 0,
+        "median_conf": 70.0
+      },
+      "honest_note": "Motor paralelo ΔVV+ + NDWI/BSI con filtro de nieve (NDSI) y lomas costeras. Obras civiles, galpones agrícolas o cambios de humedad pueden disparar ΔVV+: contrastar siempre con la cortina Esri Wayback / S2."
+    },
+    {
+      "id": "dragas_fluviales",
+      "name": "Posibles dragas fluviales (CA-CFAR)",
+      "zones_hint": "Cauces amazónicos en pasada única VV",
+      "reliability_tier": "Indicativa (móvil)",
+      "stats": {
+        "alerts": 20,
+        "area_ha": 0.82,
+        "high_conf": 16,
+        "med_conf": 0,
+        "low_conf": 4,
+        "tagged_probable_noise": 4,
+        "median_conf": 72.0
+      },
+      "honest_note": "El radar detecta retornos metálicos sobre el río en una fecha puntual; al desplazarse las embarcaciones, una imagen óptica tomada semanas después no confirma ni descarta la draga. Requiere cruce óptico ±48 h o reporte en campo."
+    }
+  ],
+  "disclosure": "Transparencia metodológica: los benchmarks deterministas (N=22) y la validación cruzada LOSO del clasificador de fusión (N=2,307 polígonos en 5 cuencas) miden desempeño sobre sitios controlados, no una precisión censal certificada sobre las 7,300+ alertas del país. Cada punto del mapa es una alerta satelital priorizada para verificación visual, periodística o en campo."
+}

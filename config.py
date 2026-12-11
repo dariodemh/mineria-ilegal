@@ -218,7 +218,8 @@ ARID_MIN_AREA_HA = 0.40
 
 # Filtros anti-falsos-positivos de producción (JRC-GSW + ESA WorldCover + Copernicus DEM 30 m + CNN AMW + puertos)
 JRC_RIVER_OCCURRENCE_MIN = 10
-SLOPE_MAX_DEG_AMAZONIA = 24.0   # excluye laderas escarpadas / layover SAR / deslizamientos en selva alta
+RIVER_MEANDER_BUFFER_PX = 4     # radio 40 m (+20 m sobre v2.0) alrededor del cauce JRC/base para suprimir meandros dinámicos
+SLOPE_MAX_DEG_AMAZONIA = 18.0   # excluye laderas escarpadas / layover SAR / deslizamientos en selva alta (calibrado con auditoría 3 m)
 SLOPE_MAX_DEG_ARID = 30.0       # excluye paredes de cañón con layover SAR en Pataz / Secocha / Ananea
 CNN_MINING_HIGH_PROB = 0.65     # umbral alto de confirmación CNN (Earthrise / AMW v2.6_rgb_ir MIT)
 CNN_MINING_LOW_PROB = 0.25      # umbral bajo para degradar claros agrícolas secos en Amazonía

@@ -268,12 +268,9 @@ def _classify_pre_triage(rec: dict[str, Any]) -> str:
     fus_p = _valid_num(rec.get("fusion_mining_prob"))
 
     # Strong lateral riverbank erosion / meander migration directly into active river channel (post-2021)
-    if (
-        dist_r is not None
-        and dist_r <= 85.0
-        and dvh is not None
-        and dvh <= -7.0
-        and (bsi is None or bsi <= 0.025)
+    if dist_r is not None and (
+        (dist_r <= 85.0 and dvh is not None and dvh <= -7.0 and (bsi is None or bsi <= 0.025))
+        or (dist_r <= 45.0 and (bsi is None or bsi <= 0.03) and (fus_p is None or fus_p < 0.55))
     ):
         return "EROSION_O_MARGEN_FLUVIAL"
 
