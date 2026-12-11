@@ -19,3 +19,18 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Third-Party Satellite Imagery & Data Scope Notice
+
+The MIT License above applies strictly to the source code and documentation in
+this repository. It does NOT grant rights to any proprietary third-party
+satellite imagery or external API datasets.
+
+In particular, optional modules in `src/planet_*.py` connect to the Planet Labs
+API using a user-supplied `PL_API_KEY`. Any imagery, tiles, excerpts, or
+non-commercial illustrative figures retrieved via a Planet Education & Research
+account remain © Planet Labs PBC (All Rights Reserved / Non-Commercial Research
+only) and are strictly excluded from the MIT License. Raw Planet imagery, tiles,
+and API keys must never be committed to this repository or redistributed.

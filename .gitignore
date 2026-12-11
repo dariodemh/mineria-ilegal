@@ -7,9 +7,11 @@ data/processed/
 data/legal/
 data/reference/
 data/models/
+data/planet/
 outputs/*.tif
 outputs/alerts_*.geojson
 outputs/manifest_*.json
+outputs/planet_audit/
 pipeline_state.json
 *.log
 .DS_Store

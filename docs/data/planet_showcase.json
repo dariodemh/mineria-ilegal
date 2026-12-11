@@ -1,0 +1,600 @@
+{
+  "generated_at": "2026-12-11T05:50:46.528847+00:00",
+  "attribution": "© Planet Labs PBC — Education & Research (Uso ilustrativo no comercial, excluido de licencia MIT)",
+  "cases": [
+    {
+      "id": "huanuco_pit_0047",
+      "zone_id": "basin_huanuco",
+      "zone_name": "Huánuco — Puerto Inca (Yuyapichis / Pachitea)",
+      "biome": "amazonia",
+      "alert_type": "poza_o_tala_persistente",
+      "area_ha": 0.84,
+      "window_width_m": 360,
+      "lon": -74.820867,
+      "lat": -9.47456,
+      "delta_vh_db": -4.8,
+      "fusion_mining_prob": 0.0,
+      "legal_status": "sernanp_anp_nacional_definitiva | sernanp_zona_amortiguamiento",
+      "catastro_estado": "None",
+      "reinfo_nearby": false,
+      "novelty_status": "POSIBLE_FOCO_NUEVO_2026",
+      "front_id": "FRENTE-HUANUCO-22",
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected": "ANP Nacional: Reserva Comunal El Sira (DENTRO 0m)",
+      "before_date": "2024-08",
+      "after_date": "2026-10-05",
+      "scene_id": "20261005_151933_95_2558",
+      "instrument": "PSB.SD",
+      "estimated_onset_month": "2026-11",
+      "exg_drop": 0.1686,
+      "before_img": "planet_showcase/huanuco_pit_0047_before.webp",
+      "after_img": "planet_showcase/huanuco_pit_0047_after.webp",
+      "sar_img": "planet_showcase/huanuco_pit_0047_sar.webp",
+      "timeline": [
+        {
+          "date": "2024-08",
+          "label": "2024-08",
+          "img": "planet_showcase/huanuco_pit_0047_t_2024-08.webp"
+        },
+        {
+          "date": "2025-02",
+          "label": "2025-02",
+          "img": "planet_showcase/huanuco_pit_0047_t_2025-02.webp"
+        },
+        {
+          "date": "2025-08",
+          "label": "2025-08",
+          "img": "planet_showcase/huanuco_pit_0047_t_2025-08.webp"
+        },
+        {
+          "date": "2026-02",
+          "label": "2026-02",
+          "img": "planet_showcase/huanuco_pit_0047_t_2026-02.webp"
+        },
+        {
+          "date": "2026-07",
+          "label": "2026-07",
+          "img": "planet_showcase/huanuco_pit_0047_t_2026-07.webp"
+        },
+        {
+          "date": "2026-11",
+          "label": "2026-11",
+          "img": "planet_showcase/huanuco_pit_0047_t_2026-11.webp"
+        },
+        {
+          "date": "2026-10-05",
+          "label": "3m · 2026-10-05",
+          "img": "planet_showcase/huanuco_pit_0047_after.webp"
+        }
+      ]
+    },
+    {
+      "id": "nanay_pit_0049",
+      "zone_id": "basin_nanay",
+      "zone_name": "Loreto — Alto y Medio Río Nanay (Iquitos)",
+      "biome": "amazonia",
+      "alert_type": "poza_o_tala_persistente",
+      "area_ha": 0.22,
+      "window_width_m": 240,
+      "lon": -73.48925,
+      "lat": -3.887985,
+      "delta_vh_db": -4.11,
+      "fusion_mining_prob": 0.0,
+      "legal_status": "sernanp_anp_nacional_definitiva",
+      "catastro_estado": "None",
+      "reinfo_nearby": false,
+      "novelty_status": "POSIBLE_FOCO_NUEVO_2026",
+      "front_id": "FRENTE-NANAY-23",
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected": "ANP Nacional: Reserva Nacional Allpahuayo Mishana (DENTRO 0m)",
+      "before_date": "2024-08",
+      "after_date": "2026-08-12",
+      "scene_id": "20260812_160202_85_251f",
+      "instrument": "PSB.SD",
+      "estimated_onset_month": "2026-02",
+      "exg_drop": 0.151,
+      "before_img": "planet_showcase/nanay_pit_0049_before.webp",
+      "after_img": "planet_showcase/nanay_pit_0049_after.webp",
+      "sar_img": "planet_showcase/nanay_pit_0049_sar.webp",
+      "timeline": [
+        {
+          "date": "2024-08",
+          "label": "2024-08",
+          "img": "planet_showcase/nanay_pit_0049_t_2024-08.webp"
+        },
+        {
+          "date": "2025-02",
+          "label": "2025-02",
+          "img": "planet_showcase/nanay_pit_0049_t_2025-02.webp"
+        },
+        {
+          "date": "2025-08",
+          "label": "2025-08",
+          "img": "planet_showcase/nanay_pit_0049_t_2025-08.webp"
+        },
+        {
+          "date": "2026-02",
+          "label": "2026-02",
+          "img": "planet_showcase/nanay_pit_0049_t_2026-02.webp"
+        },
+        {
+          "date": "2026-07",
+          "label": "2026-07",
+          "img": "planet_showcase/nanay_pit_0049_t_2026-07.webp"
+        },
+        {
+          "date": "2026-11",
+          "label": "2026-11",
+          "img": "planet_showcase/nanay_pit_0049_t_2026-11.webp"
+        },
+        {
+          "date": "2026-08-12",
+          "label": "3m · 2026-08-12",
+          "img": "planet_showcase/nanay_pit_0049_after.webp"
+        }
+      ]
+    },
+    {
+      "id": "ard_nasca_inf_0107",
+      "zone_id": "arid_nasca",
+      "zone_name": "Ica / Ayacucho — Corredor Nasca / Ingenio (Desierto + Patrimonio)",
+      "biome": "arid_andean",
+      "alert_type": "infraestructura_o_desmonte_arido",
+      "area_ha": 1.76,
+      "window_width_m": 556,
+      "lon": -74.990065,
+      "lat": -14.942195,
+      "delta_vh_db": 6.92,
+      "fusion_mining_prob": null,
+      "legal_status": "sernanp_qhapaq_nan | sigda_monumentos_arqueologicos",
+      "catastro_estado": "None",
+      "reinfo_nearby": true,
+      "novelty_status": "CORREDOR_ANDINO_ARIDO",
+      "front_id": "FRENTE-NASCA-01",
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected": "Patrimonio Cultural: Qhapaq Nan (Paredones de Nasca - Acarí) (DENTRO 0m)",
+      "before_date": "2024-08",
+      "after_date": "2026-10-30",
+      "scene_id": "20261030_151300_77_2570",
+      "instrument": "PSB.SD",
+      "estimated_onset_month": null,
+      "exg_drop": 0.0,
+      "before_img": "planet_showcase/ard_nasca_inf_0107_before.webp",
+      "after_img": "planet_showcase/ard_nasca_inf_0107_after.webp",
+      "sar_img": "planet_showcase/ard_nasca_inf_0107_sar.webp",
+      "timeline": [
+        {
+          "date": "2024-08",
+          "label": "2024-08",
+          "img": "planet_showcase/ard_nasca_inf_0107_t_2024-08.webp"
+        },
+        {
+          "date": "2025-02",
+          "label": "2025-02",
+          "img": "planet_showcase/ard_nasca_inf_0107_t_2025-02.webp"
+        },
+        {
+          "date": "2025-08",
+          "label": "2025-08",
+          "img": "planet_showcase/ard_nasca_inf_0107_t_2025-08.webp"
+        },
+        {
+          "date": "2026-02",
+          "label": "2026-02",
+          "img": "planet_showcase/ard_nasca_inf_0107_t_2026-02.webp"
+        },
+        {
+          "date": "2026-07",
+          "label": "2026-07",
+          "img": "planet_showcase/ard_nasca_inf_0107_t_2026-07.webp"
+        },
+        {
+          "date": "2026-11",
+          "label": "2026-11",
+          "img": "planet_showcase/ard_nasca_inf_0107_t_2026-11.webp"
+        },
+        {
+          "date": "2026-10-30",
+          "label": "3m · 2026-10-30",
+          "img": "planet_showcase/ard_nasca_inf_0107_after.webp"
+        }
+      ]
+    },
+    {
+      "id": "condorcanq_pit_0061",
+      "zone_id": "basin_condorcanqui",
+      "zone_name": "Amazonas — Condorcanqui (Cenepa / Nieva / Marañón)",
+      "biome": "amazonia",
+      "alert_type": "poza_o_tala_persistente",
+      "area_ha": 10.51,
+      "window_width_m": 900,
+      "lon": -77.891,
+      "lat": -4.567455,
+      "delta_vh_db": -9.16,
+      "fusion_mining_prob": 0.998,
+      "legal_status": "sernanp_comunidades_nativas",
+      "catastro_estado": "None",
+      "reinfo_nearby": false,
+      "novelty_status": "POSIBLE_FOCO_NUEVO_2026",
+      "front_id": "FRENTE-CONDORCA-04",
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected": "Comunidad Nativa: Canampa (Awajún) (DENTRO 0m)",
+      "before_date": "2024-08",
+      "after_date": "2026-08-28",
+      "scene_id": "20260828_153608_21_255f",
+      "instrument": "PSB.SD",
+      "estimated_onset_month": "2025-02",
+      "exg_drop": 0.2196,
+      "before_img": "planet_showcase/condorcanq_pit_0061_before.webp",
+      "after_img": "planet_showcase/condorcanq_pit_0061_after.webp",
+      "sar_img": "planet_showcase/condorcanq_pit_0061_sar.webp",
+      "timeline": [
+        {
+          "date": "2024-08",
+          "label": "2024-08",
+          "img": "planet_showcase/condorcanq_pit_0061_t_2024-08.webp"
+        },
+        {
+          "date": "2025-02",
+          "label": "2025-02",
+          "img": "planet_showcase/condorcanq_pit_0061_t_2025-02.webp"
+        },
+        {
+          "date": "2025-08",
+          "label": "2025-08",
+          "img": "planet_showcase/condorcanq_pit_0061_t_2025-08.webp"
+        },
+        {
+          "date": "2026-02",
+          "label": "2026-02",
+          "img": "planet_showcase/condorcanq_pit_0061_t_2026-02.webp"
+        },
+        {
+          "date": "2026-07",
+          "label": "2026-07",
+          "img": "planet_showcase/condorcanq_pit_0061_t_2026-07.webp"
+        },
+        {
+          "date": "2026-11",
+          "label": "2026-11",
+          "img": "planet_showcase/condorcanq_pit_0061_t_2026-11.webp"
+        },
+        {
+          "date": "2026-08-28",
+          "label": "3m · 2026-08-28",
+          "img": "planet_showcase/condorcanq_pit_0061_after.webp"
+        }
+      ]
+    },
+    {
+      "id": "huepetuhe_pit_1527",
+      "zone_id": "basin_huepetuhe",
+      "zone_name": "Madre de Dios — Huepetuhe / Pukiri / Caychive",
+      "biome": "amazonia",
+      "alert_type": "poza_o_tala_persistente",
+      "area_ha": 5.07,
+      "window_width_m": 868,
+      "lon": -70.21078,
+      "lat": -12.964315,
+      "delta_vh_db": -4.52,
+      "fusion_mining_prob": 0.998,
+      "legal_status": "serfor_concesiones_forestales | sernanp_zona_amortiguamiento",
+      "catastro_estado": "None",
+      "reinfo_nearby": false,
+      "novelty_status": "POSIBLE_FOCO_NUEVO_2026",
+      "front_id": "FRENTE-HUEPETUH-01",
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected": "Comunidad Nativa: Arazaire (Harakbut) (DENTRO 0m)",
+      "before_date": "2024-08",
+      "after_date": "2026-08-28",
+      "scene_id": "20260828_153805_25_24e9",
+      "instrument": "PSB.SD",
+      "estimated_onset_month": "2026-11",
+      "exg_drop": 0.1451,
+      "before_img": "planet_showcase/huepetuhe_pit_1527_before.webp",
+      "after_img": "planet_showcase/huepetuhe_pit_1527_after.webp",
+      "sar_img": "planet_showcase/huepetuhe_pit_1527_sar.webp",
+      "timeline": [
+        {
+          "date": "2024-08",
+          "label": "2024-08",
+          "img": "planet_showcase/huepetuhe_pit_1527_t_2024-08.webp"
+        },
+        {
+          "date": "2025-02",
+          "label": "2025-02",
+          "img": "planet_showcase/huepetuhe_pit_1527_t_2025-02.webp"
+        },
+        {
+          "date": "2025-08",
+          "label": "2025-08",
+          "img": "planet_showcase/huepetuhe_pit_1527_t_2025-08.webp"
+        },
+        {
+          "date": "2026-02",
+          "label": "2026-02",
+          "img": "planet_showcase/huepetuhe_pit_1527_t_2026-02.webp"
+        },
+        {
+          "date": "2026-07",
+          "label": "2026-07",
+          "img": "planet_showcase/huepetuhe_pit_1527_t_2026-07.webp"
+        },
+        {
+          "date": "2026-11",
+          "label": "2026-11",
+          "img": "planet_showcase/huepetuhe_pit_1527_t_2026-11.webp"
+        },
+        {
+          "date": "2026-08-28",
+          "label": "3m · 2026-08-28",
+          "img": "planet_showcase/huepetuhe_pit_1527_after.webp"
+        }
+      ]
+    },
+    {
+      "id": "lapampa_pit_0569",
+      "zone_id": "basin_lapampa",
+      "zone_name": "Madre de Dios — La Pampa / Malinowski (Z.A. Tambopata)",
+      "biome": "amazonia",
+      "alert_type": "poza_o_tala_persistente",
+      "area_ha": 3.88,
+      "window_width_m": 868,
+      "lon": -69.829085,
+      "lat": -12.92859,
+      "delta_vh_db": -5.64,
+      "fusion_mining_prob": 0.999,
+      "legal_status": "serfor_concesiones_forestales | sernanp_zona_amortiguamiento",
+      "catastro_estado": "None",
+      "reinfo_nearby": false,
+      "novelty_status": "POSIBLE_FOCO_NUEVO_2026",
+      "front_id": "FRENTE-LAPAMPA-18",
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected": "ANP Nacional: Reserva Nacional Tambopata (a 9798m)",
+      "before_date": "2024-08",
+      "after_date": "2026-08-28",
+      "scene_id": "20260828_153149_53_254a",
+      "instrument": "PSB.SD",
+      "estimated_onset_month": "2026-07",
+      "exg_drop": 0.1647,
+      "before_img": "planet_showcase/lapampa_pit_0569_before.webp",
+      "after_img": "planet_showcase/lapampa_pit_0569_after.webp",
+      "sar_img": "planet_showcase/lapampa_pit_0569_sar.webp",
+      "timeline": [
+        {
+          "date": "2024-08",
+          "label": "2024-08",
+          "img": "planet_showcase/lapampa_pit_0569_t_2024-08.webp"
+        },
+        {
+          "date": "2025-02",
+          "label": "2025-02",
+          "img": "planet_showcase/lapampa_pit_0569_t_2025-02.webp"
+        },
+        {
+          "date": "2025-08",
+          "label": "2025-08",
+          "img": "planet_showcase/lapampa_pit_0569_t_2025-08.webp"
+        },
+        {
+          "date": "2026-02",
+          "label": "2026-02",
+          "img": "planet_showcase/lapampa_pit_0569_t_2026-02.webp"
+        },
+        {
+          "date": "2026-07",
+          "label": "2026-07",
+          "img": "planet_showcase/lapampa_pit_0569_t_2026-07.webp"
+        },
+        {
+          "date": "2026-11",
+          "label": "2026-11",
+          "img": "planet_showcase/lapampa_pit_0569_t_2026-11.webp"
+        },
+        {
+          "date": "2026-08-28",
+          "label": "3m · 2026-08-28",
+          "img": "planet_showcase/lapampa_pit_0569_after.webp"
+        }
+      ]
+    },
+    {
+      "id": "palcazu_pit_0191",
+      "zone_id": "basin_palcazu",
+      "zone_name": "Pasco — Río Palcazú / Oxapampa (Z.A. Yanachaga)",
+      "biome": "amazonia",
+      "alert_type": "poza_o_tala_persistente",
+      "area_ha": 0.72,
+      "window_width_m": 385,
+      "lon": -75.293,
+      "lat": -10.17354,
+      "delta_vh_db": -4.88,
+      "fusion_mining_prob": 0.999,
+      "legal_status": "sernanp_comunidades_nativas | sernanp_zona_amortiguamiento",
+      "catastro_estado": "None",
+      "reinfo_nearby": false,
+      "novelty_status": "POSIBLE_FOCO_NUEVO_2026",
+      "front_id": "FRENTE-PALCAZU-06",
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected": "ANP Nacional: Reserva Comunal Yanesha (DENTRO 0m)",
+      "before_date": "2024-08",
+      "after_date": "2026-08-15",
+      "scene_id": "20260815_151758_16_2575",
+      "instrument": "PSB.SD",
+      "estimated_onset_month": "2026-11",
+      "exg_drop": 0.2078,
+      "before_img": "planet_showcase/palcazu_pit_0191_before.webp",
+      "after_img": "planet_showcase/palcazu_pit_0191_after.webp",
+      "sar_img": "planet_showcase/palcazu_pit_0191_sar.webp",
+      "timeline": [
+        {
+          "date": "2024-08",
+          "label": "2024-08",
+          "img": "planet_showcase/palcazu_pit_0191_t_2024-08.webp"
+        },
+        {
+          "date": "2025-02",
+          "label": "2025-02",
+          "img": "planet_showcase/palcazu_pit_0191_t_2025-02.webp"
+        },
+        {
+          "date": "2025-08",
+          "label": "2025-08",
+          "img": "planet_showcase/palcazu_pit_0191_t_2025-08.webp"
+        },
+        {
+          "date": "2026-02",
+          "label": "2026-02",
+          "img": "planet_showcase/palcazu_pit_0191_t_2026-02.webp"
+        },
+        {
+          "date": "2026-07",
+          "label": "2026-07",
+          "img": "planet_showcase/palcazu_pit_0191_t_2026-07.webp"
+        },
+        {
+          "date": "2026-11",
+          "label": "2026-11",
+          "img": "planet_showcase/palcazu_pit_0191_t_2026-11.webp"
+        },
+        {
+          "date": "2026-08-15",
+          "label": "3m · 2026-08-15",
+          "img": "planet_showcase/palcazu_pit_0191_after.webp"
+        }
+      ]
+    },
+    {
+      "id": "santiago_pit_0035",
+      "zone_id": "basin_santiago",
+      "zone_name": "Amazonas — Río Santiago / Galilea (Territorio Wampis)",
+      "biome": "amazonia",
+      "alert_type": "poza_o_tala_persistente",
+      "area_ha": 0.66,
+      "window_width_m": 384,
+      "lon": -77.83502,
+      "lat": -4.200625,
+      "delta_vh_db": -6.04,
+      "fusion_mining_prob": 0.84,
+      "legal_status": "sernanp_comunidades_nativas | sernanp_zona_amortiguamiento",
+      "catastro_estado": "None",
+      "reinfo_nearby": false,
+      "novelty_status": "POSIBLE_FOCO_NUEVO_2026",
+      "front_id": "FRENTE-SANTIAGO-14",
+      "border_threat": "INVASION_ACTIVA",
+      "nearest_protected": "Comunidad Nativa: Yujagkim (Awajún) (DENTRO 0m)",
+      "before_date": "2024-08",
+      "after_date": "2026-08-28",
+      "scene_id": "20260828_153601_89_255f",
+      "instrument": "PSB.SD",
+      "estimated_onset_month": "2025-02",
+      "exg_drop": 0.1412,
+      "before_img": "planet_showcase/santiago_pit_0035_before.webp",
+      "after_img": "planet_showcase/santiago_pit_0035_after.webp",
+      "sar_img": "planet_showcase/santiago_pit_0035_sar.webp",
+      "timeline": [
+        {
+          "date": "2024-08",
+          "label": "2024-08",
+          "img": "planet_showcase/santiago_pit_0035_t_2024-08.webp"
+        },
+        {
+          "date": "2025-02",
+          "label": "2025-02",
+          "img": "planet_showcase/santiago_pit_0035_t_2025-02.webp"
+        },
+        {
+          "date": "2025-08",
+          "label": "2025-08",
+          "img": "planet_showcase/santiago_pit_0035_t_2025-08.webp"
+        },
+        {
+          "date": "2026-02",
+          "label": "2026-02",
+          "img": "planet_showcase/santiago_pit_0035_t_2026-02.webp"
+        },
+        {
+          "date": "2026-07",
+          "label": "2026-07",
+          "img": "planet_showcase/santiago_pit_0035_t_2026-07.webp"
+        },
+        {
+          "date": "2026-11",
+          "label": "2026-11",
+          "img": "planet_showcase/santiago_pit_0035_t_2026-11.webp"
+        },
+        {
+          "date": "2026-08-28",
+          "label": "3m · 2026-08-28",
+          "img": "planet_showcase/santiago_pit_0035_after.webp"
+        }
+      ]
+    },
+    {
+      "id": "pariamanu_pit_0065",
+      "zone_id": "basin_pariamanu",
+      "zone_name": "Madre de Dios — Pariamanu / Amarakaeri",
+      "biome": "amazonia",
+      "alert_type": "poza_o_tala_persistente",
+      "area_ha": 1.62,
+      "window_width_m": 553,
+      "lon": -70.498105,
+      "lat": -12.557815,
+      "delta_vh_db": -4.63,
+      "fusion_mining_prob": 0.005,
+      "legal_status": "sernanp_zona_amortiguamiento",
+      "catastro_estado": "None",
+      "reinfo_nearby": false,
+      "novelty_status": "POSIBLE_FOCO_NUEVO_2026",
+      "front_id": "FRENTE-PARIAMAN-17",
+      "border_threat": "ZONA_EXTERNA",
+      "nearest_protected": "Comunidad Nativa: Masenawa (Harakbut) (a 2389m)",
+      "before_date": "2024-08",
+      "after_date": "2026-09-05",
+      "scene_id": "20260905_150031_28_255a",
+      "instrument": "PSB.SD",
+      "estimated_onset_month": "2026-02",
+      "exg_drop": 0.1294,
+      "before_img": "planet_showcase/pariamanu_pit_0065_before.webp",
+      "after_img": "planet_showcase/pariamanu_pit_0065_after.webp",
+      "sar_img": "planet_showcase/pariamanu_pit_0065_sar.webp",
+      "timeline": [
+        {
+          "date": "2024-08",
+          "label": "2024-08",
+          "img": "planet_showcase/pariamanu_pit_0065_t_2024-08.webp"
+        },
+        {
+          "date": "2025-02",
+          "label": "2025-02",
+          "img": "planet_showcase/pariamanu_pit_0065_t_2025-02.webp"
+        },
+        {
+          "date": "2025-08",
+          "label": "2025-08",
+          "img": "planet_showcase/pariamanu_pit_0065_t_2025-08.webp"
+        },
+        {
+          "date": "2026-02",
+          "label": "2026-02",
+          "img": "planet_showcase/pariamanu_pit_0065_t_2026-02.webp"
+        },
+        {
+          "date": "2026-07",
+          "label": "2026-07",
+          "img": "planet_showcase/pariamanu_pit_0065_t_2026-07.webp"
+        },
+        {
+          "date": "2026-11",
+          "label": "2026-11",
+          "img": "planet_showcase/pariamanu_pit_0065_t_2026-11.webp"
+        },
+        {
+          "date": "2026-09-05",
+          "label": "3m · 2026-09-05",
+          "img": "planet_showcase/pariamanu_pit_0065_after.webp"
+        }
+      ]
+    }
+  ]
+}

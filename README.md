@@ -102,5 +102,6 @@ python -m http.server 8080 -d docs
 - **Catálogo histórico y pesos CNN (MIT):** [Amazon Mining Watch](https://amazonminingwatch.org/) y [`earthrise-media/mining-detector`](https://github.com/earthrise-media/mining-detector) (Earth Genome / Pulitzer Center / Amazon Conservation).
 - **Inspiración de enmascaramiento topográfico SAR:** [`SERVIR-Amazonia/rami-peru`](https://github.com/SERVIR-Amazonia/rami-peru).
 - **Capas oficiales del Perú:** SERNANP (ANP, ACR, ACP, Zonas de Amortiguamiento, Comunidades Nativas, Reservas Indígenas, Qhapaq Ñan, Ecosistemas Frágiles), INGEMMET / GEOCATMIN (Catastro Minero, padrón REINFO, Pasivos Ambientales Mineros, Corredor Minero de Madre de Dios D.L. 1100), SERFOR (Concesiones Forestales) y Ministerio de Cultura (SIGDA — Monumentos Arqueológicos).
+- **Verificación opcional a 3 m (`src/planet_*.py`, `run_weekly_forensics.py`):** módulos opcionales bajo licencia MIT que consumen una `PL_API_KEY` local del usuario (excluida de Git). Cualquier imagen o figura ilustrativa obtenida con una cuenta **Planet Education & Research** queda excluida de MIT, sujeta a uso estrictamente **no comercial de investigación** y atribución obligatoria **`© Planet Labs PBC`**.
 
-Publicado bajo licencia **[MIT](LICENSE)** — Proyecto mantenido por [Dario Morales](https://dariomorales.com).
+Publicado bajo licencia **[MIT](LICENSE)** (código fuente) — Proyecto mantenido por [Dario Morales](https://dariomorales.com).

@@ -286,8 +286,48 @@
     color: var(--link);
   }
   .selected-wrap .card { border: 0; background: transparent; flex-direction: row; flex-wrap: wrap; gap: 1.25rem; }
-  .selected-wrap .card img { width: 280px; max-width: 100%; height: 280px; border: 1px solid var(--border); border-radius: 4px; }
+  .selected-wrap .card > img { width: 280px; max-width: 100%; height: 280px; border: 1px solid var(--border); border-radius: 4px; }
+  .selected-wrap .sel-visual { width: 340px; max-width: 100%; flex-shrink: 0; display: flex; flex-direction: column; gap: 0.45rem; }
   .selected-wrap .card-body { padding: 0; min-width: 260px; flex: 1; }
+  .tl-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    padding: 0.35rem 0.9rem 0.55rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .sel-visual .tl-bar { padding: 0.35rem 0 0.2rem; border-bottom: 0; }
+  .sel-visual .sc-sliders { padding: 0.35rem 0 0; }
+  .tl-play {
+    background: #232323;
+    color: #fff;
+    border: 1px solid #3a3a3a;
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.72rem;
+    cursor: pointer;
+  }
+  .tl-play:hover { border-color: var(--link); }
+  .tl-pills { display: flex; flex-wrap: wrap; gap: 0.25rem; flex: 1; }
+  .tl-pill {
+    background: #141414;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.15rem 0.42rem;
+    font: 0.68rem ui-monospace, Consolas, monospace;
+    cursor: pointer;
+  }
+  .tl-pill.active { background: #1d3545; color: #fff; border-color: var(--link); }
+  .vis-mode-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.73rem;
+    color: var(--muted);
+  }
   .detail-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -315,6 +355,162 @@
     color: var(--muted);
   }
 
+  /* --- Public 3 m Showcase (Before / After Curtain Slider) --- */
+  .section-lead {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: -0.55rem 0 1.15rem;
+    max-width: 58rem;
+  }
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.15rem;
+  }
+  .sc-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .curtain-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #0d0d0d;
+    overflow: hidden;
+    user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    border-bottom: 1px solid var(--border);
+  }
+  .curtain-box img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .curtain-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #f1f1f1;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+  }
+  .curtain-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #161616ee;
+    border: 1.5px solid #f1f1f1;
+    color: #fff;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .curtain-tag {
+    position: absolute;
+    top: 8px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(16, 16, 16, 0.82);
+    font-size: 0.72rem;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .curtain-tag.left { left: 8px; color: #9ae6b4; }
+  .curtain-tag.right { right: 8px; color: #90cdf4; }
+  .sc-sliders {
+    padding: 0.6rem 0.9rem 0.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .sc-sliders label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .sc-sliders input[type="range"] {
+    flex: 1;
+    accent-color: var(--link);
+  }
+
+  /* --- Active Mining Fronts & Protected Border Radar --- */
+  .fronts-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 0.9rem;
+  }
+  .fronts-kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    font-size: 0.78rem;
+  }
+  .fkpi {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    color: #ccc;
+  }
+  .fkpi strong { color: #fff; }
+  .fronts-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow-x: auto;
+    background: var(--surface);
+  }
+  table.fronts-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  table.fronts-table th, table.fronts-table td {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.fronts-table th {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    background: #141414;
+  }
+  table.fronts-table tr:last-child td { border-bottom: 0; }
+  .threat-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .tb-inv { background: rgba(210, 112, 93, 0.2); color: #f6a192; border: 1px solid rgba(210, 112, 93, 0.45); }
+  .tb-imm { background: rgba(200, 164, 92, 0.2); color: #ecd298; border: 1px solid rgba(200, 164, 92, 0.45); }
+  .tb-app { background: rgba(91, 164, 202, 0.18); color: #9ad2f0; border: 1px solid rgba(91, 164, 202, 0.4); }
+  .tb-ext { background: rgba(138, 138, 138, 0.15); color: #b5b5b5; border: 1px solid #3a3a3a; }
+
   footer {
     margin-top: 3.5rem;
     padding-top: 1.25rem;
@@ -330,6 +526,8 @@
   <nav>
     <a href="https://dariomorales.com">← dariomorales.com</a>
     <div class="nav-links">
+      <a href="#casos-3m">Comparador 3 m</a>
+      <a href="#radar-frentes">Radar de frentes</a>
       <span id="meta-updated">Cargando…</span>
       <a href="data/alerts_forensic.geojson" download>Descargar GeoJSON</a>
       <a href="https://github.com/dariodemh/mineria-ilegal" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
@@ -493,9 +691,61 @@
     <div id="selected-card"></div>
   </section>
 
+  <section id="casos-3m" hidden>
+    <div class="gallery-head">
+      <h2>Casos destacados en 3 m (Antes / Después 2024 ↔ 2026)</h2>
+      <span id="showcase-count" class="gallery-count"></span>
+    </div>
+    <p class="section-lead">
+      Arrastra la cortina sobre cada imagen para comparar agosto 2024 frente a capturas SuperDove de 3 m (2026) y juzgar el cambio con tus propios ojos, o superpón la detección radar de Sentinel-1. Figuras ilustrativas estáticas de investigación no comercial (<strong>© Planet Labs PBC</strong>, excluidas de licencia MIT).
+    </p>
+    <div id="showcase-grid" class="showcase-grid"></div>
+  </section>
+
+  <section id="radar-frentes" hidden>
+    <div class="gallery-head">
+      <h2>Radar de frentes activos y fronteras protegidas</h2>
+      <span id="fronts-count" class="gallery-count"></span>
+    </div>
+    <p class="section-lead">
+      Agrupación espacial de alertas (radio 1.2 km) cruzada con la distancia exacta en metros a Áreas Naturales Protegidas (SERNANP), Comunidades Nativas, Reservas Indígenas/PIACI, Qhapaq Ñan y zonas arqueológicas (SIGDA). Datos 100% abiertos (Copernicus + Estado peruano).
+    </p>
+    <div class="fronts-bar">
+      <div id="fronts-kpis" class="fronts-kpis"></div>
+      <div class="field" style="flex-direction:row;align-items:center;gap:0.5rem">
+        <label for="filter-threat" style="margin:0">Amenaza:</label>
+        <select id="filter-threat">
+          <option value="all">Todos los frentes</option>
+          <option value="INVASION_ACTIVA">Invasión activa (0 m)</option>
+          <option value="AMENAZA_INMINENTE">Amenaza inminente (≤ 500 m)</option>
+          <option value="APROXIMACION">Aproximación (500 m – 2 km)</option>
+        </select>
+      </div>
+    </div>
+    <div class="fronts-table-wrap">
+      <table class="fronts-table">
+        <thead>
+          <tr>
+            <th>Frente / Corredor</th>
+            <th>Frontera</th>
+            <th>Territorio protegido más cercano</th>
+            <th>Área / Alertas</th>
+            <th>REINFO / Catastro</th>
+            <th>Urgencia</th>
+            <th>Mapa</th>
+          </tr>
+        </thead>
+        <tbody id="fronts-tbody"></tbody>
+      </table>
+    </div>
+    <div id="fronts-more-wrap" class="load-more-wrap" hidden>
+      <button id="btn-fronts-more" type="button" class="ctrl-btn">Mostrar más frentes</button>
+    </div>
+  </section>
+
   <section>
     <div class="gallery-head">
-      <h2>Fichas visuales</h2>
+      <h2>Fichas visuales (Sentinel-1/2 · 10 m)</h2>
       <span id="gallery-count" class="gallery-count"></span>
     </div>
     <div id="gallery" class="gallery"></div>
@@ -509,7 +759,7 @@
       <strong>Alcance y límites.</strong> Estas detecciones son alertas satelitales indicativas (10 m de resolución) para priorizar verificación técnica, periodística o en campo. No constituyen prueba judicial ni imputación contra personas, comunidades o titulares mineros. La superposición con el Catastro Minero es referencial y no acredita vigencia ni autorización de actividades.
     </p>
     <p>
-      Datos y modelos abiertos: Copernicus Sentinel-1, Sentinel-2, Copernicus DEM 30 m, JRC Global Surface Water y ESA WorldCover vía Microsoft Planetary Computer; catálogo, pistas y pesos CNN MIT de <a href="https://github.com/earthrise-media/mining-detector" target="_blank" rel="noopener noreferrer">Earthrise / Amazon Mining Watch</a>; capas públicas de SERNANP, INGEMMET/GEOCATMIN (Catastro Minero, REINFO, Pasivos Ambientales, Corredor Minero D.L. 1100), SERFOR y Ministerio de Cultura (SIGDA). Código bajo licencia <a href="https://github.com/dariodemh/mineria-ilegal/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>.
+      Datos y modelos abiertos: Copernicus Sentinel-1, Sentinel-2, Copernicus DEM 30 m, JRC Global Surface Water y ESA WorldCover vía Microsoft Planetary Computer; catálogo, pistas y pesos CNN MIT de <a href="https://github.com/earthrise-media/mining-detector" target="_blank" rel="noopener noreferrer">Earthrise / Amazon Mining Watch</a>; capas públicas de SERNANP, INGEMMET/GEOCATMIN (Catastro Minero, REINFO, Pasivos Ambientales, Corredor Minero D.L. 1100), SERFOR y Ministerio de Cultura (SIGDA). Código fuente bajo licencia <a href="https://github.com/dariodemh/mineria-ilegal/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>. Las figuras ilustrativas a 3 m de la sección <em>Casos destacados</em> son <strong>© Planet Labs PBC</strong> (Programa Education &amp; Research, uso estrictamente no comercial de investigación) y quedan excluidas de la licencia MIT.
     </p>
   </footer>
 
@@ -533,6 +783,8 @@
       let visibleLimit = PAGE_SIZE;
       let allFeatures = [];
       let lastFiltered = [];
+      let showcaseById = {};
+      let activePlayTimers = [];
       let polygonLayer = L.featureGroup().addTo(map);
       let overviewMarkerLayer = L.featureGroup().addTo(map);
 
@@ -771,8 +1023,9 @@
               ${verdictBlock}
               ${opusExtra}
               <div class="card-foot">
-                <button type="button" class="link-btn mono" onclick="window._focusAlert(${p.lat}, ${p.lon})">${p.lat}, ${p.lon}</button>
-                <span style="display:flex;gap:0.85rem;align-items:center">
+                <button type="button" class="link-btn mono" onclick="window._focusAlert(${p.lat}, ${p.lon}, '${escapeHtml(p.id)}')">${p.lat}, ${p.lon}</button>
+                <span style="display:flex;gap:0.85rem;align-items:center;flex-wrap:wrap">
+                  ${detailed ? `<a href="https://browser.dataspace.copernicus.eu/?zoom=15&lat=${p.lat}&lng=${p.lon}&datasetId=S2_L2A_CDAS" target="_blank" rel="noopener noreferrer">Serie 2024–2026 (Copernicus) ↗</a>` : ''}
                   ${detailed && p.reinfo_nearby ? `<a href="https://pad.minem.gob.pe/REINFO_WEB/Index.aspx" target="_blank" rel="noopener noreferrer">Verificar REINFO ↗</a>` : ''}
                   <a href="${gmaps}" target="_blank" rel="noopener noreferrer">Google Satélite ↗</a>
                 </span>
@@ -781,9 +1034,207 @@
           </article>`;
       }
 
+      function stopAllPlayTimers() {
+        activePlayTimers.forEach(t => clearInterval(t));
+        activePlayTimers = [];
+      }
+
+      function bindCurtainInteractions(container) {
+        const box = container.querySelector('.curtain-box');
+        if (!box) return;
+        const setPos = (pct) => {
+          const v = Math.max(0, Math.min(100, pct));
+          const bef = box.querySelector('.sc-before');
+          const div = box.querySelector('.curtain-divider');
+          const rng = container.querySelector('.sc-curtain-range');
+          if (bef) bef.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+          if (div) div.style.left = `${v}%`;
+          if (rng && Math.abs(Number(rng.value) - v) > 0.5) rng.value = String(Math.round(v));
+        };
+        const rng = container.querySelector('.sc-curtain-range');
+        if (rng) rng.addEventListener('input', () => setPos(Number(rng.value)));
+        const sarRng = container.querySelector('.sc-sar-range');
+        if (sarRng) {
+          sarRng.addEventListener('input', () => {
+            const sar = box.querySelector('.sc-sar');
+            if (sar) sar.style.opacity = (Number(sarRng.value) / 100).toFixed(2);
+          });
+        }
+        let dragging = false;
+        const updateEvt = (e) => {
+          const rect = box.getBoundingClientRect();
+          const cx = e.touches ? e.touches[0].clientX : e.clientX;
+          setPos(((cx - rect.left) / rect.width) * 100);
+        };
+        box.addEventListener('pointerdown', (e) => { dragging = true; box.setPointerCapture(e.pointerId); updateEvt(e); });
+        box.addEventListener('pointermove', (e) => { if (dragging) updateEvt(e); });
+        box.addEventListener('pointerup', () => { dragging = false; });
+        box.addEventListener('pointercancel', () => { dragging = false; });
+
+        // Multi-period timeline pills + Play timelapse button
+        const pills = Array.from(container.querySelectorAll('.tl-pill'));
+        const playBtn = container.querySelector('.tl-play');
+        const afterImg = box.querySelector('.sc-after');
+        const rightTag = box.querySelector('.curtain-tag.right');
+        if (pills.length && afterImg) {
+          let curIdx = pills.length - 1;
+          let timer = null;
+          const selectIdx = (idx) => {
+            curIdx = ((idx % pills.length) + pills.length) % pills.length;
+            pills.forEach((b, k) => b.classList.toggle('active', k === curIdx));
+            const p = pills[curIdx];
+            afterImg.src = p.dataset.img;
+            if (rightTag) rightTag.textContent = p.dataset.label;
+          };
+          pills.forEach((btn, idx) => {
+            btn.addEventListener('click', () => {
+              if (timer) { clearInterval(timer); timer = null; if (playBtn) playBtn.textContent = '▶ Play'; }
+              selectIdx(idx);
+            });
+          });
+          if (playBtn) {
+            playBtn.addEventListener('click', () => {
+              if (timer) {
+                clearInterval(timer);
+                timer = null;
+                playBtn.textContent = '▶ Play';
+                return;
+              }
+              setPos(0); // reveal full period view while playing 2024 -> 2026
+              selectIdx(0);
+              playBtn.textContent = '⏸ Pausa';
+              timer = setInterval(() => selectIdx(curIdx + 1), 900);
+              activePlayTimers.push(timer);
+            });
+          }
+        }
+      }
+
+      function buildInteractiveVisualHtml(p, sc) {
+        if (sc) {
+          const tl = sc.timeline || [];
+          const last = tl.length ? tl[tl.length - 1] : { label: `3m · ${sc.after_date}`, img: sc.after_img };
+          const tlHtml = tl.length ? `
+            <div class="tl-bar">
+              <button type="button" class="tl-play" title="Reproducir evolución 2024 → 2026">▶ Play</button>
+              <div class="tl-pills">
+                ${tl.map((t, k) => `<button type="button" class="tl-pill ${k === tl.length - 1 ? 'active' : ''}" data-img="${escapeHtml(t.img)}" data-label="${escapeHtml(t.label)}">${escapeHtml(t.date)}</button>`).join('')}
+              </div>
+            </div>` : '';
+          return `
+            <div class="sel-visual" data-has-3m="1">
+              <div class="vis-mode-row">
+                <strong style="color:#90cdf4">PlanetScope 3 m · 2024 ↔ 2026</strong>
+                ${p.patch_url ? `<button type="button" class="link-btn sel-toggle-4p">Ver 4 paneles S2</button>` : ''}
+              </div>
+              <div class="curtain-box">
+                <img class="sc-after" src="${escapeHtml(last.img)}" alt="${escapeHtml(p.id)} actual">
+                <img class="sc-before" src="${escapeHtml(sc.before_img)}" alt="${escapeHtml(p.id)} 2024" style="clip-path:inset(0 50% 0 0)">
+                <img class="sc-sar" src="${escapeHtml(sc.sar_img)}" alt="${escapeHtml(p.id)} SAR" style="opacity:0">
+                <div class="curtain-divider" style="left:50%"><div class="curtain-knob">↔</div></div>
+                <span class="curtain-tag left">${escapeHtml(sc.before_date)}</span>
+                <span class="curtain-tag right">${escapeHtml(last.label)}</span>
+              </div>
+              ${tlHtml}
+              <div class="sc-sliders">
+                <label><span>Cortina 2024 ↔ actual</span><input class="sc-curtain-range" type="range" min="0" max="100" value="50"></label>
+                <label><span>Radar Sentinel-1</span><input class="sc-sar-range" type="range" min="0" max="80" value="0"></label>
+              </div>
+              ${p.patch_url ? `<img class="sel-4p-img" src="${escapeHtml(p.patch_url)}" alt="4 paneles" hidden style="width:100%;height:auto;border:1px solid var(--border);border-radius:4px">` : ''}
+            </div>`;
+        }
+        if (p.patch_url) {
+          const isSpecialP2 = ['posible_draga_cfar', 'posible_relavera_o_poza_arida'].includes(p.alert_type);
+          const leftLbl = isSpecialP2 ? (p.alert_type === 'posible_draga_cfar' ? 'CFAR VV' : 'Relavera') : 'S2 2024';
+          return `
+            <div class="sel-visual" data-patch-slice="${escapeHtml(p.patch_url)}">
+              <div class="vis-mode-row">
+                <strong style="color:#ccc">Comparador Sentinel (10 m)</strong>
+                <button type="button" class="link-btn sel-toggle-4p">Ver 4 paneles</button>
+              </div>
+              <div class="curtain-box">
+                <img class="sc-after" src="${escapeHtml(p.patch_url)}" alt="${escapeHtml(p.id)} S2 2026">
+                <img class="sc-before" src="${escapeHtml(p.patch_url)}" alt="${escapeHtml(p.id)} antes" style="clip-path:inset(0 50% 0 0)">
+                <img class="sc-sar" src="${escapeHtml(p.patch_url)}" alt="${escapeHtml(p.id)} SAR" style="opacity:0">
+                <div class="curtain-divider" style="left:50%"><div class="curtain-knob">↔</div></div>
+                <span class="curtain-tag left">${leftLbl}</span>
+                <span class="curtain-tag right">S2 2026</span>
+              </div>
+              <div class="sc-sliders">
+                <label><span>Cortina ${leftLbl} ↔ S2 2026</span><input class="sc-curtain-range" type="range" min="0" max="100" value="50"></label>
+                <label><span>Radar Sentinel-1</span><input class="sc-sar-range" type="range" min="0" max="80" value="0"></label>
+              </div>
+              <img class="sel-4p-img" src="${escapeHtml(p.patch_url)}" alt="4 paneles" hidden style="width:100%;height:auto;border:1px solid var(--border);border-radius:4px">
+            </div>`;
+        }
+        return '';
+      }
+
+      function hydratePatchSlices(container) {
+        const vis = container.querySelector('[data-patch-slice]');
+        if (!vis) return;
+        const url = vis.dataset.patchSlice;
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          const hw = Math.floor(img.width / 2);
+          const hh = Math.floor(img.height / 2);
+          const slice = (sx, sy) => {
+            const c = document.createElement('canvas');
+            c.width = hw;
+            c.height = hh;
+            const ctx = c.getContext('2d');
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(img, sx, sy, hw, hh, 0, 0, hw, hh);
+            return c.toDataURL('image/png');
+          };
+          const sarUrl = slice(0, 0);
+          const beforeUrl = slice(hw, 0);
+          const afterUrl = slice(0, hh);
+          const bEl = vis.querySelector('.sc-before');
+          const aEl = vis.querySelector('.sc-after');
+          const sEl = vis.querySelector('.sc-sar');
+          if (bEl) bEl.src = beforeUrl;
+          if (aEl) aEl.src = afterUrl;
+          if (sEl) sEl.src = sarUrl;
+        };
+        img.src = url;
+      }
+
       function selectFeature(f) {
+        stopAllPlayTimers();
         const sec = document.getElementById('selected-section');
-        document.getElementById('selected-card').innerHTML = buildCardHtml(f, true);
+        const holder = document.getElementById('selected-card');
+        const p = f.properties || {};
+        holder.innerHTML = buildCardHtml(f, true);
+        const cardEl = holder.querySelector('.card');
+        if (cardEl) {
+          const oldImg = cardEl.querySelector(':scope > img');
+          const sc = showcaseById[p.id] || null;
+          const visHtml = buildInteractiveVisualHtml(p, sc);
+          if (visHtml) {
+            if (oldImg) oldImg.remove();
+            cardEl.insertAdjacentHTML('afterbegin', visHtml);
+            const visEl = cardEl.querySelector('.sel-visual');
+            bindCurtainInteractions(visEl);
+            hydratePatchSlices(visEl);
+            const tBtn = visEl.querySelector('.sel-toggle-4p');
+            if (tBtn) {
+              tBtn.addEventListener('click', () => {
+                const cBox = visEl.querySelector('.curtain-box');
+                const sl = visEl.querySelector('.sc-sliders');
+                const tl = visEl.querySelector('.tl-bar');
+                const p4 = visEl.querySelector('.sel-4p-img');
+                const showing4p = !p4.hidden;
+                p4.hidden = showing4p;
+                cBox.hidden = !showing4p;
+                if (sl) sl.hidden = !showing4p;
+                if (tl) tl.hidden = !showing4p;
+                tBtn.textContent = showing4p ? 'Ver 4 paneles' : 'Volver al slider';
+              });
+            }
+          }
+        }
         sec.hidden = false;
       }
 
@@ -904,8 +1355,12 @@
         gallery.innerHTML = slice.map(f => buildCardHtml(f, false)).join('');
       }
 
-      window._focusAlert = (lat, lon) => {
+      window._focusAlert = (lat, lon, alertId = null) => {
         map.flyTo([lat, lon], 15, { duration: 0.65 });
+        if (alertId) {
+          const found = allFeatures.find(f => f.properties && f.properties.id === alertId);
+          if (found) selectFeature(found);
+        }
         document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
 
@@ -960,6 +1415,142 @@
         document.getElementById('meta-updated').textContent = 'Sin datos';
       }
       render();
+
+      /* --- Public 3 m Showcase (interactive 2024 <-> 2026 curtain slider + multi-period timeline) --- */
+      async function loadShowcase3m() {
+        try {
+          const r = await fetch('data/planet_showcase.json');
+          if (!r.ok) return;
+          const scData = await r.json();
+          const cases = scData.cases || [];
+          if (!cases.length) return;
+          showcaseById = {};
+          cases.forEach(c => { showcaseById[c.id] = c; });
+          document.getElementById('casos-3m').hidden = false;
+          document.getElementById('showcase-count').textContent = `${cases.length} casos verificados a 3 m · arrastra la cortina o presiona ▶ Play`;
+
+          const grid = document.getElementById('showcase-grid');
+          grid.innerHTML = cases.map(c => {
+            const gmaps = `https://www.google.com/maps/@${c.lat},${c.lon},16z/data=!3m1!1e3`;
+            const onsetTxt = c.estimated_onset_month ? `Aparición est.: ${c.estimated_onset_month}` : `Ventana ${c.window_width_m} m`;
+            const reinfoTxt = c.reinfo_nearby ? 'Con REINFO ≤500 m' : 'Sin REINFO ≤500 m';
+            const tl = c.timeline || [];
+            const last = tl.length ? tl[tl.length - 1] : { label: `3m · ${c.after_date}`, img: c.after_img };
+            const tlBar = tl.length ? `
+              <div class="tl-bar">
+                <button type="button" class="tl-play" title="Reproducir evolución 2024 → 2026">▶ Play</button>
+                <div class="tl-pills">
+                  ${tl.map((t, k) => `<button type="button" class="tl-pill ${k === tl.length - 1 ? 'active' : ''}" data-img="${escapeHtml(t.img)}" data-label="${escapeHtml(t.label)}">${escapeHtml(t.date)}</button>`).join('')}
+                </div>
+              </div>` : '';
+            return `
+              <article class="sc-card">
+                <div class="curtain-box">
+                  <img class="sc-after" src="${escapeHtml(last.img)}" alt="${escapeHtml(c.id)} actual" loading="lazy">
+                  <img class="sc-before" src="${escapeHtml(c.before_img)}" alt="${escapeHtml(c.id)} base" loading="lazy" style="clip-path:inset(0 50% 0 0)">
+                  <img class="sc-sar" src="${escapeHtml(c.sar_img)}" alt="${escapeHtml(c.id)} SAR" loading="lazy" style="opacity:0">
+                  <div class="curtain-divider" style="left:50%"><div class="curtain-knob">↔</div></div>
+                  <span class="curtain-tag left">${escapeHtml(c.before_date)}</span>
+                  <span class="curtain-tag right">${escapeHtml(last.label)}</span>
+                </div>
+                ${tlBar}
+                <div class="sc-sliders">
+                  <label><span>2024 ↔ actual</span><input class="sc-curtain-range" type="range" min="0" max="100" value="50"></label>
+                  <label><span>Radar Sentinel-1</span><input class="sc-sar-range" type="range" min="0" max="80" value="0"></label>
+                </div>
+                <div class="card-body">
+                  <div class="card-top">
+                    <span class="card-id mono">${escapeHtml(c.id)}</span>
+                    <span class="card-area">${c.area_ha} ha</span>
+                  </div>
+                  <p class="card-zone">${escapeHtml(c.zone_name)}</p>
+                  <p class="card-meta">${escapeHtml(onsetTxt)} · ${escapeHtml(reinfoTxt)}${c.fusion_mining_prob != null ? ` · Fusión ${Math.round(c.fusion_mining_prob * 100)}%` : ''}</p>
+                  <p class="card-legal">${escapeHtml(c.nearest_protected || fmtLegal(c.legal_status))}</p>
+                  <p class="card-meta mono">Escena ${escapeHtml(c.scene_id)} (${escapeHtml(c.instrument)})</p>
+                  <div class="card-foot">
+                    <button type="button" class="link-btn" onclick="window._focusAlert(${c.lat}, ${c.lon}, '${escapeHtml(c.id)}')">Ver en mapa →</button>
+                    <a href="${gmaps}" target="_blank" rel="noopener noreferrer">Google Satélite ↗</a>
+                  </div>
+                </div>
+              </article>`;
+          }).join('');
+
+          grid.querySelectorAll('.sc-card').forEach(card => bindCurtainInteractions(card));
+        } catch (err) {
+          console.warn('Showcase 3m unavailable:', err);
+        }
+      }
+
+      /* --- Active Mining Fronts & Protected Border Radar (100% open data) --- */
+      let allFronts = [];
+      let frontsLimit = 20;
+
+      function renderFronts() {
+        const th = document.getElementById('filter-threat').value;
+        const zVal = document.getElementById('filter-zone').value;
+        const rows = allFronts.filter(f => {
+          if (th !== 'all' && f.border_threat !== th) return false;
+          if (zVal !== 'all' && f.zone_id !== zVal) return false;
+          return true;
+        });
+        document.getElementById('fronts-count').textContent =
+          `Mostrando ${Math.min(frontsLimit, rows.length)} de ${rows.length.toLocaleString('es-PE')} frentes`;
+        document.getElementById('fronts-more-wrap').hidden = frontsLimit >= rows.length;
+
+        const badgeMap = {
+          INVASION_ACTIVA: ['tb-inv', 'Invasión activa (0 m)'],
+          AMENAZA_INMINENTE: ['tb-imm', 'Amenaza ≤ 500 m'],
+          APROXIMACION: ['tb-app', 'Aproximación ≤ 2 km'],
+          ZONA_EXTERNA: ['tb-ext', 'Zona externa']
+        };
+        const tbody = document.getElementById('fronts-tbody');
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:1.5rem">Sin frentes con el filtro actual.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.slice(0, frontsLimit).map(f => {
+          const [bcls, blbl] = badgeMap[f.border_threat] || ['tb-ext', f.border_threat];
+          const distStr = f.nearest_protected_dist_m === 0 ? 'DENTRO (0 m)' : (f.nearest_protected_dist_m != null ? `a ${Math.round(f.nearest_protected_dist_m).toLocaleString('es-PE')} m` : '—');
+          const nearTxt = f.nearest_protected_name
+            ? `<strong>${escapeHtml(f.nearest_protected_name)}</strong><br><span style="color:var(--muted)">${escapeHtml(f.nearest_protected_type || '')} · ${distStr}</span>`
+            : '<span style="color:var(--muted)">Sin frontera cercana (&gt;13 km)</span>';
+          return `
+            <tr>
+              <td><strong class="mono">${escapeHtml(f.front_id)}</strong><br><span style="color:var(--muted)">${escapeHtml(f.zone_name)}</span></td>
+              <td><span class="threat-badge ${bcls}">${blbl}</span></td>
+              <td>${nearTxt}</td>
+              <td><strong>${f.total_area_ha} ha</strong><br><span style="color:var(--muted)">${f.alert_count} alertas · ${f.new_2026_pct}% nuevo 2026</span></td>
+              <td>${f.no_reinfo_pct}% sin REINFO<br><span style="color:var(--muted)">${f.extinguished_or_no_cadastre_pct}% ext./sin catastro</span></td>
+              <td><strong>${Math.round(f.urgency_score)}</strong>/100</td>
+              <td><button type="button" class="link-btn" onclick="window._focusAlert(${f.centroid_lat}, ${f.centroid_lon})">Ver →</button></td>
+            </tr>`;
+        }).join('');
+      }
+
+      async function loadFrontsRadar() {
+        try {
+          const r = await fetch('data/mining_fronts.json');
+          if (!r.ok) return;
+          const fd = await r.json();
+          allFronts = fd.fronts || [];
+          if (!allFronts.length) return;
+          document.getElementById('radar-frentes').hidden = false;
+          document.getElementById('fronts-kpis').innerHTML = `
+            <span class="fkpi"><strong>${fd.total_fronts.toLocaleString('es-PE')}</strong> frentes</span>
+            <span class="fkpi" style="border-color:rgba(210,112,93,0.45)"><strong>${fd.invasion_activa}</strong> en invasión activa (0 m)</span>
+            <span class="fkpi" style="border-color:rgba(200,164,92,0.45)"><strong>${fd.amenaza_inminente_500m}</strong> a ≤ 500 m</span>
+            <span class="fkpi"><strong>${fd.aproximacion_2km}</strong> a ≤ 2 km</span>`;
+          document.getElementById('filter-threat').addEventListener('change', () => { frontsLimit = 20; renderFronts(); });
+          document.getElementById('filter-zone').addEventListener('change', () => { frontsLimit = 20; renderFronts(); });
+          document.getElementById('btn-fronts-more').addEventListener('click', () => { frontsLimit += 25; renderFronts(); });
+          renderFronts();
+        } catch (err) {
+          console.warn('Mining fronts radar unavailable:', err);
+        }
+      }
+
+      loadShowcase3m();
+      loadFrontsRadar();
     })();
   </script>
 </body>
