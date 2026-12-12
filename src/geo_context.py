@@ -23,6 +23,9 @@ from src.sar_io import STAC_URL, build_metric_grid
 
 OVERPASS_MIRRORS = (
     "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
 )
 
 # Curated Peruvian Amazon settlements/river ports inside study basins (fallback if Overpass rate-limits)
@@ -310,7 +313,7 @@ def download_osm_settlements_ports(zone: ZoneConfig) -> Path:
                 data=urllib.parse.urlencode({"data": query}).encode("utf-8"),
                 headers={"User-Agent": "amazonia-sar-forensics/1.1"},
             )
-            with urllib.request.urlopen(req, timeout=5) as resp:
+            with urllib.request.urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             for el in data.get("elements", []):
                 lat = el.get("lat") or el.get("center", {}).get("lat")
